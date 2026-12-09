@@ -1,257 +1,145 @@
-* {
-  box-sizing: border-box;
-}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Running | Caroline Lassueur</title>
 
-body {
-  margin: 0;
-  background: #f4f4f4;
-  color: #252525;
-  font: 15px system-ui, sans-serif;
-}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-main {
-  max-width: 1000px;
-  margin: 32px auto;
-  background: white;
-  padding: 32px;
-  border-radius: 10px;
-}
+    <!-- W3.CSS -->
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css" />
 
-header {
-  color: #b51d2b;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
+    <!-- Font -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Montserrat"
+    />
 
-h1 {
-  font-size: 32px;
-  margin: 12px 0;
-}
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
 
-h2 {
-  font-size: 19px;
-  margin-top: 28px;
-}
+    <!-- Your shared stylesheet -->
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
 
-.actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
+  <body class="w3-black">
+    <!-- Sidebar: visible on medium and large screens -->
+    <nav class="w3-sidebar w3-bar-block w3-small w3-hide-small w3-center">
+      <a href="/" class="w3-bar-item w3-button w3-padding-large w3-hover-black">
+        <i class="fa-solid fa-house w3-xxlarge"></i>
+        <p>HOME</p>
+      </a>
 
-button {
-  padding: 12px 16px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  background: white;
-  cursor: pointer;
-  font: inherit;
-}
+      <a
+        href="#results"
+        class="w3-bar-item w3-button w3-padding-large w3-hover-black"
+      >
+        <i class="fa-solid fa-list-ol w3-xxlarge"></i>
+        <p>RESULT EXTRACTION</p>
+      </a>
 
-button:first-child {
-  background: #b51d2b;
-  color: white;
-  border-color: #b51d2b;
-}
+      <a
+        href="#courses"
+        class="w3-bar-item w3-button w3-padding-large w3-hover-black"
+      >
+        <i class="fa-regular fa-map w3-xxlarge"></i>
+        <p>COURSES</p>
+      </a>
+    </nav>
 
-button:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
+    <!-- Navigation bar: visible on small screens -->
+    <nav class="w3-top w3-hide-large w3-hide-medium">
+      <div
+        class="w3-bar w3-black w3-opacity w3-hover-opacity-off w3-center w3-small"
+      >
+        <a href="/" class="w3-bar-item w3-button mobile-nav-third"> HOME </a>
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
-}
+        <a href="#results" class="w3-bar-item w3-button mobile-nav-third">
+          RESULT EXTRACTION
+        </a>
 
-th,
-td {
-  padding: 8px;
-  text-align: center;
-}
+        <a href="#courses" class="w3-bar-item w3-button mobile-nav-third">
+          COURSES
+        </a>
+      </div>
+    </nav>
 
-th {
-  background: #333;
-  color: white;
-  font-weight: normal;
-}
+    <!-- Page content -->
+    <main class="w3-padding-large" id="main">
+      <!-- Running courses -->
+      <section class="w3-content w3-text-grey w3-padding-64" id="courses">
+        <h2 class="w3-text-light-grey">Running courses</h2>
 
-td:first-child,
-th:first-child {
-  text-align: left;
-}
+        <hr class="w3-opacity section-divider" />
 
-tbody tr:nth-child(odd) {
-  background: #ececec;
-}
+        <p>Explore a collection of running courses and routes.</p>
 
-textarea,
-pre {
-  width: 100%;
-  padding: 12px;
-  background: #fafafa;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  white-space: pre-wrap;
-}
+        <a
+          href="/running/courses/"
+          class="w3-button w3-light-grey w3-padding-large w3-section"
+        >
+          <i class="fa-regular fa-map w3-margin-right"></i>
+          View running courses
+        </a>
+      </section>
 
-#status {
-  font-weight: 600;
-}
+      <!-- Race result extractors -->
+      <section class="w3-content w3-text-grey w3-padding-64" id="results">
+        <h2 class="w3-text-light-grey">Race results</h2>
 
-input {
-  font: inherit;
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  flex: 1;
-  min-width: 220px;
-}
+        <hr class="w3-opacity section-divider" />
 
-a {
-  color: #a51d2b;
-}
+        <p>
+          Tools for finding and extracting race results. Select a results
+          service below to open the corresponding tool.
+        </p>
 
-#extraList li {
-  margin: 8px 0;
-}
+        <div class="w3-row-padding result-row">
+          <!-- my.raceresult -->
+          <div class="w3-third w3-margin-bottom">
+            <a class="result-card" href="/running/results/raceresult/">
+              <i class="fa-solid fa-trophy w3-xxlarge w3-text-light-grey"></i>
 
-#extraList button {
-  padding: 4px 8px;
-  font-size: 12px;
-}
+              <h3 class="w3-text-light-grey">my.raceresult</h3>
 
-#extraStatus {
-  font-size: 13px;
-}
+              <p>Extract results from my.raceresult event pages.</p>
 
-/* Tabellen der anderen parkrun-Standorte */
+              <p class="w3-text-light-grey">Open tool &rarr;</p>
+            </a>
+          </div>
 
-.parkruns-table .parkruns-header td {
-  background: #333;
-  color: white;
-  font-weight: normal;
-}
+          <!-- BR-Timing -->
+          <div class="w3-third w3-margin-bottom">
+            <a class="result-card" href="/running/results/br-timing/">
+              <i class="fa-regular fa-clock w3-xxlarge w3-text-light-grey"></i>
 
-.parkruns-table tbody tr:not(.parkruns-header):nth-child(even) {
-  background: #ececec;
-}
+              <h3 class="w3-text-light-grey">BR-Timing</h3>
 
-.parkruns-table td:nth-last-child(-n + 3) {
-  text-align: center;
-}
+              <p>Extract results from BR-Timing event pages.</p>
 
-/* Fortschrittsanzeige */
+              <p class="w3-text-light-grey">Open tool &rarr;</p>
+            </a>
+          </div>
 
-.update-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  flex-wrap: wrap;
-}
+          <!-- parkrun -->
+          <div class="w3-third w3-margin-bottom">
+            <a class="result-card" href="/running/ResultExtractors/parkruns/">
+              <i class="fa-solid fa-users w3-xxlarge w3-text-light-grey"></i>
 
-.update-row #run {
-  flex: none;
-}
+              <h3 class="w3-text-light-grey">Parkruns</h3>
 
-.update-row #run:disabled {
-  opacity: 0.85;
-}
+              <p>
+                Extract parkrun results for TSG 1861 KL runners and walkers.
+              </p>
 
-.update-row aside {
-  flex: 1;
-  min-width: min(100%, 300px);
-  background: #fff1df;
-  border: 1px solid #efd4b4;
-  border-radius: 8px;
-  padding: 12px;
-  color: #75451f;
-}
-
-.activity-heading {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 14px;
-}
-
-#activityProgress {
-  width: 100%;
-  height: 8px;
-  accent-color: #d88b36;
-  margin: 10px 0;
-}
-
-#activityLog {
-  max-height: 180px;
-  overflow: auto;
-  font: 12px/1.6 system-ui, sans-serif;
-  overflow-wrap: anywhere;
-}
-
-#activityLog .warning {
-  color: #a32626;
-}
-
-#activityLog .ok {
-  color: #42603c;
-}
-
-#activity[data-state="done"] {
-  background: #edf5eb;
-  border-color: #cddfc7;
-  color: #355333;
-}
-
-#activity[data-state="warning"] {
-  background: #fff1df;
-}
-
-#activity[data-state="running"] #activityTitle:before {
-  content: "";
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border: 2px solid #d88b36;
-  border-right-color: transparent;
-  border-radius: 50%;
-  margin-right: 8px;
-  animation: activity-spin 0.8s linear infinite;
-}
-
-@keyframes activity-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #activity[data-state="running"] #activityTitle:before {
-    animation: none;
-  }
-}
-
-/* Hinweis zur Webversion */
-
-.notice {
-  padding: 14px 16px;
-  background: #fff3dc;
-  border-left: 4px solid #d88b36;
-  border-radius: 4px;
-  line-height: 1.5;
-}
-
-/* Kleine Bildschirme */
-
-@media (max-width: 600px) {
-  main {
-    margin: 0;
-    padding: 20px;
-  }
-
-  table {
-    display: block;
-    overflow-x: auto;
-  }
-}
+              <p class="w3-text-light-grey">Open tool &rarr;</p>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
