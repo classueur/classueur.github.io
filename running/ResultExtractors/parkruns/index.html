@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>TSG 1861 KL Parkrun Results</title>
+
+    <link rel="stylesheet" href="styleParkrun.css" />
+  </head>
+
+  <body>
+    <main>
+      <!-- Header -->
+
+      <header>TSG 1861 KAISERSLAUTERN · LAUFABTEILUNG</header>
+
+      <h1>TSG 1861 Kaiserslautern: Parkrun Results</h1>
+
+      <p>
+        Diese Seite enthält ein Tool, das ich für die Laufabteilung der TSG 1861
+        Kaiserslautern entwickelt habe, um parkrun-Ergebnisse auszuwerten.
+      </p>
+      <p><b>Bestleistungen abrufen, vergleichen und exportieren</b>.</p>
+
+      <!-- Hinweis -->
+
+      <div class="notice">
+        <p>
+          <strong>Hinweis:</strong>
+          Diese Seite dient zur Veranschaulichung des Tools. Ein automatischer
+          Abruf von parkrun-Ergebnissen ist hier unter Berücksichtigung der
+          Zugangs- und Datenschutzrichtlinien von parkrun nicht verfügbar.
+        </p>
+
+        <p>
+          Sie können das Tool testen, indem Sie die gespeicherten HTML-Dateien
+          der Ergebnisseiten von <strong>bis zu zwei Läufer*innen</strong>
+          hochladen.
+        </p>
+
+        <p>Wenn Sie das vollständige Tool für Ihren Verein nutzen möchten:</p>
+
+        <ol>
+          <li>
+            Beantragen Sie bei parkrun eine Genehmigung für den Zugriff auf die
+            benötigten Ergebnisdaten Ihres Vereins – gegebenenfalls über die
+            parkrun-API.
+          </li>
+
+          <li>
+            Kontaktieren Sie mich bezüglich der hierfür benötigten
+            Browser-Erweiterung.
+          </li>
+        </ol>
+      </div>
+      <br />
+      <br />
+
+      <!-- Aktualisierung und Fortschritt -->
+
+      <div class="update-row">
+        <button id="run">Ergebnisse aktualisieren</button>
+
+        <aside id="activity" data-state="idle">
+          <div class="activity-heading">
+            <strong id="activityTitle" role="status">
+              Bereit zur Aktualisierung
+            </strong>
+
+            <span id="activityCount"></span>
+          </div>
+
+          <progress id="activityProgress" max="1" value="0"></progress>
+
+          <div id="activityLog" role="log" aria-live="polite" tabindex="0">
+            Noch keine Abfrage.
+          </div>
+        </aside>
+      </div>
+
+      <!-- Läuferinnen und Läufer -->
+
+      <section>
+        <h2>Läufer*innen</h2>
+
+        <p>
+          Läufer*innen können per parkrun-ID oder Profil-URL hinzugefügt werden.
+          Alternativ können gespeicherte HTML-Profile unten importiert werden.
+          Hinzugefügte Läufer*innen können jederzeit wieder entfernt werden.
+        </p>
+
+        <form id="extraForm" class="actions">
+          <input
+            id="extraInput"
+            required
+            placeholder="parkrun-ID oder Profil-URL"
+          />
+
+          <button id="add">Hinzufügen</button>
+        </form>
+
+        <p id="extraStatus" role="status"></p>
+
+        <ul id="extraList"></ul>
+      </section>
+
+      <!-- Import gespeicherter HTML-Dateien -->
+
+      <section>
+        <h2>HTML-Dateien importieren</h2>
+
+        <p>
+          Manuell gespeicherte Gesamtprofile (/all/) und standortspezifische
+          Profile auswählen. Verarbeitung lokal, ohne Netzwerkzugriff. Nur
+          Dateien verwenden, deren Nutzung erlaubt ist.
+        </p>
+
+        <input id="importFiles" type="file" accept=".html,.htm" multiple />
+
+        <button id="importRun">HTML importieren</button>
+
+        <p id="importStatus" role="status"></p>
+      </section>
+
+      <p id="status" hidden></p>
+
+      <!-- Änderungen -->
+
+      <h2>Änderungen</h2>
+
+      <pre id="changes">Noch keine Abfrage.</pre>
+
+      <!-- Seewoog -->
+
+      <h2>Ergebnisse Seewoog Parkruns</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Wer</th>
+            <th>Anzahl parkruns</th>
+            <th>PB</th>
+            <th>alterskorrigierte Leistung</th>
+            <th colspan="2">Beste Platzierung: M-F/GES</th>
+          </tr>
+        </thead>
+
+        <tbody id="rows"></tbody>
+      </table>
+
+      <h2>HTML code – Seewoog</h2>
+
+      <div class="actions">
+        <button id="copy" disabled>HTML kopieren</button>
+
+        <button id="csv" disabled>CSV herunterladen</button>
+      </div>
+
+      <textarea id="html" readonly rows="12"></textarea>
+
+      <!-- Andere parkruns -->
+
+      <section>
+        <h2>Ergebnisse andere Parkruns</h2>
+
+        <p id="otherStatus" hidden></p>
+
+        <pre id="otherChanges"></pre>
+
+        <button id="otherOverride" hidden>
+          Unvollständigen Export freigeben
+        </button>
+
+        <table id="otherTable" class="parkruns-table"></table>
+
+        <h2>HTML code – andere Parkruns</h2>
+
+        <div class="actions">
+          <button id="otherCopy" disabled>HTML kopieren</button>
+
+          <button id="otherCsv" disabled>CSV herunterladen</button>
+        </div>
+
+        <textarea id="otherHtml" readonly rows="12"></textarea>
+      </section>
+    </main>
+
+    <!-- JavaScript -->
+
+    <script src="app.js"></script>
+  </body>
+</html>
