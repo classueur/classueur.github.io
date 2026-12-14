@@ -1456,6 +1456,8 @@ $('importRun').onclick = async () => {
     for (const input of inputs) {
       try {
         if (input.history) {
+          // Complete results history
+
           const results = parseHistory(input.doc, input.id);
 
           for (const result of results) {
@@ -1472,6 +1474,8 @@ $('importRun').onclick = async () => {
             map.set(key, result);
           }
         } else if (input.doc.querySelector('#event-summary')) {
+          // Summary by location
+
           const results = parseVenueSummary(input.doc, input.id);
 
           for (const result of results) {
@@ -1488,28 +1492,9 @@ $('importRun').onclick = async () => {
 
             map.set(key, result);
           }
-                } else if (input.doc.querySelector('#event-summary')) {
-          const results = parseVenueSummary(input.doc, input.id);
-
-          for (const result of results) {
-            const map =
-              result.slug === 'seewoog' ? sea : other;
-
-            const key =
-              result.slug === 'seewoog'
-                ? result.id
-                : otherKey(result);
-
-            const old = map.get(key);
-
-            // Keep the age grading from the complete history,
-            // if that history has already been imported.
-            result.age = old?.age ?? null;
-
-            map.set(key, result);
-          }
-
         } else {
+          // Location-specific profile
+
           if (!input.slug) {
             throw Error(
               'Standort nicht erkannt; ' + 'Dateiname muss Standort enthalten'
@@ -1532,6 +1517,8 @@ $('importRun').onclick = async () => {
             gender: genderOnly(input.doc),
           });
         }
+
+        // Add the runner to the list after a successful import.
 
         if (!extras.some((e) => e.id === input.id)) {
           const heading = [
