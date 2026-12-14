@@ -1424,11 +1424,18 @@ $('importRun').onclick = async () => {
           /(?:\/|_)([a-z0-9-]+)(?:\/|_)parkrunner(?:\/|_)\d+/i
         );
 
-        const history = [...doc.querySelectorAll('table thead')].some(
-          (tableHead) =>
-            /standort|event/i.test(tableHead.textContent) &&
-            /laufdatum|run date|event date/i.test(tableHead.textContent)
-        );
+        const history = [...doc.querySelectorAll('table')].some((table) => {
+          const headings = [...table.querySelectorAll('thead th')].map(
+            (heading) => norm(heading.textContent)
+          );
+
+          return (
+            headings.length === 7 &&
+            /standort|event/.test(headings[0]) &&
+            /laufdatum|run date|event date/.test(headings[1]) &&
+            /zeit|time/.test(headings[4])
+          );
+        });
 
         inputs.push({
           file,
