@@ -1,3 +1,4 @@
+
 /* ==================================================
    FARBEN UND GRUNDEINSTELLUNGEN
    ================================================== */
@@ -31,9 +32,10 @@ main {
   padding: 30px 24px;
 }
 
+
 /* ==================================================
-     ÜBERSCHRIFTEN
-     ================================================== */
+   ÜBERSCHRIFTEN
+   ================================================== */
 
 h1.main-title {
   font-size: 32px;
@@ -55,9 +57,10 @@ h3 {
   margin-top: 30px;
 }
 
+
 /* ==================================================
-     LINKS
-     ================================================== */
+   LINKS
+   ================================================== */
 
 a {
   color: inherit;
@@ -68,9 +71,10 @@ a:hover {
   text-decoration: underline;
 }
 
+
 /* ==================================================
-     ABSCHNITTE / BOXEN
-     ================================================== */
+   ABSCHNITTE / BOXEN
+   ================================================== */
 
 section {
   background: var(--section-background);
@@ -78,22 +82,42 @@ section {
   border-radius: 6px;
   padding: 24px;
   margin: 20px 0;
+  min-width: 0;
 }
 
 section > :last-child {
   margin-bottom: 0;
 }
 
+
 /* ==================================================
-     BESCHRIFTUNGEN UND EINGABEFELDER
-     ================================================== */
+   ZWEISPALTIGER BEREICH
+   ================================================== */
+
+.top-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+  margin: 20px 0;
+}
+
+.top-grid > section {
+  margin: 0;
+  min-width: 0;
+}
+
+
+/* ==================================================
+   BESCHRIFTUNGEN UND EINGABEFELDER
+   ================================================== */
 
 label {
   display: block;
   margin: 15px 0;
 }
 
-input:not([type='checkbox']),
+input:not([type="checkbox"]),
 textarea {
   display: block;
   width: 100%;
@@ -123,21 +147,30 @@ textarea {
   resize: vertical;
 }
 
+input[type="file"] {
+  cursor: pointer;
+  min-width: 0;
+}
+
+
+/* ==================================================
+   VEREINS- UND NAMENSLISTEN
+   ================================================== */
+
 #clubs {
-  min-height: 110px;
+  height: 90px;
+  min-height: 70px;
 }
 
 #names {
-  min-height: 180px;
+  height: 130px;
+  min-height: 90px;
 }
 
-input[type='file'] {
-  cursor: pointer;
-}
 
 /* ==================================================
-     ERLÄUTERUNGEN
-     ================================================== */
+   ERLÄUTERUNGEN
+   ================================================== */
 
 .storage-info {
   color: #bbbbbb;
@@ -145,9 +178,10 @@ input[type='file'] {
   margin: 8px 0 0;
 }
 
+
 /* ==================================================
-     DISTANZ UND HÖHENMETER
-     ================================================== */
+   DISTANZ UND HÖHENMETER
+   ================================================== */
 
 .distance-fields {
   display: grid;
@@ -157,11 +191,13 @@ input[type='file'] {
 
 .distance-fields label {
   margin: 15px 0;
+  min-width: 0;
 }
 
+
 /* ==================================================
-     CHECKBOXEN
-     ================================================== */
+   CHECKBOXEN
+   ================================================== */
 
 .checkbox-label {
   display: flex;
@@ -169,16 +205,17 @@ input[type='file'] {
   gap: 8px;
 }
 
-input[type='checkbox'] {
+input[type="checkbox"] {
   width: 16px;
   height: 16px;
   accent-color: var(--accent);
   cursor: pointer;
 }
 
+
 /* ==================================================
-     BUTTONS UND ICONS
-     ================================================== */
+   BUTTONS UND ICONS
+   ================================================== */
 
 button {
   display: inline-block;
@@ -210,9 +247,10 @@ button i {
   margin-right: 5px;
 }
 
+
 /* ==================================================
-     RESET-BUTTON
-     ================================================== */
+   RESET-BUTTON
+   ================================================== */
 
 .reset-button {
   background: #555555;
@@ -223,9 +261,10 @@ button i {
   background: #707070;
 }
 
+
 /* ==================================================
-     HINWEISE – ROSA
-     ================================================== */
+   HINWEISE – ROSA
+   ================================================== */
 
 .hinweis {
   background: #fce8e8;
@@ -237,9 +276,10 @@ button i {
   font-size: 14px;
 }
 
+
 /* ==================================================
-     HINWEISE IM IMPORTABSCHNITT – ORANGE
-     ================================================== */
+   HINWEISE IM IMPORTABSCHNITT – ORANGE
+   ================================================== */
 
 .import-section .hinweis,
 #log {
@@ -248,9 +288,14 @@ button i {
   border: 1px solid #e5bd79;
 }
 
+.import-section .hinweis {
+  margin: 20px 0 0;
+}
+
+
 /* ==================================================
-     AKTIVITÄTSPROTOKOLL
-     ================================================== */
+   AKTIVITÄTSPROTOKOLL
+   ================================================== */
 
 #log {
   border-radius: 4px;
@@ -264,9 +309,10 @@ button i {
   font: 13px/1.5 Arial, Helvetica, sans-serif;
 }
 
+
 /* ==================================================
-     TABELLEN – ALLGEMEIN
-     ================================================== */
+   TABELLEN – ALLGEMEIN
+   ================================================== */
 
 table {
   width: 100%;
@@ -299,9 +345,10 @@ tbody tr:nth-child(even) {
   background: var(--table-white);
 }
 
+
 /* ==================================================
-     BEARBEITBARE ERGEBNISTABELLE
-     ================================================== */
+   BEARBEITBARE ERGEBNISTABELLE
+   ================================================== */
 
 .scroll {
   width: 100%;
@@ -364,9 +411,10 @@ tbody tr:nth-child(even) {
   margin-right: 0;
 }
 
+
 /* ==================================================
-     VORSCHAU DER ERGEBNISSE
-     ================================================== */
+   VORSCHAU DER ERGEBNISSE
+   ================================================== */
 
 #preview {
   background: #ffffff;
@@ -412,9 +460,10 @@ tbody tr:nth-child(even) {
   margin: 16px 0 0;
 }
 
+
 /* ==================================================
-     WETTKAMPF-TAGS
-     ================================================== */
+   WETTKAMPF-TAGS
+   ================================================== */
 
 .race-tag {
   display: inline-block;
@@ -429,9 +478,10 @@ tbody tr:nth-child(even) {
   font-weight: bold;
 }
 
+
 /* ==================================================
-     ERGEBNISLINK
-     ================================================== */
+   ERGEBNISLINK
+   ================================================== */
 
 .race-link {
   color: #333333;
@@ -445,9 +495,10 @@ tbody tr:nth-child(even) {
   text-decoration: underline;
 }
 
+
 /* ==================================================
-     HTML-CODE
-     ================================================== */
+   HTML-CODE
+   ================================================== */
 
 #code {
   min-height: 400px;
@@ -462,11 +513,26 @@ tbody tr:nth-child(even) {
   resize: vertical;
 }
 
+
 /* ==================================================
-     MOBILE ANSICHT
-     ================================================== */
+   TABLETS – EINSPALTIGER BEREICH
+   ================================================== */
+
+@media (max-width: 850px) {
+
+  .top-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* ==================================================
+   MOBILE ANSICHT
+   ================================================== */
 
 @media (max-width: 700px) {
+
   main {
     padding: 18px 12px;
   }
@@ -482,6 +548,15 @@ tbody tr:nth-child(even) {
   section {
     padding: 16px;
     margin: 15px 0;
+  }
+
+  .top-grid {
+    gap: 15px;
+    margin: 15px 0;
+  }
+
+  .top-grid > section {
+    margin: 0;
   }
 
   .distance-fields {
@@ -500,4 +575,5 @@ tbody tr:nth-child(even) {
   button {
     padding: 10px 14px;
   }
+
 }
