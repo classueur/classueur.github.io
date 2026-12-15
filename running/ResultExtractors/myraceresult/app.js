@@ -1,5 +1,5 @@
 // ==================================================
-// Hilfsfunktionen
+// HILFSFUNKTIONEN
 // ==================================================
 
 const $ = (id) => document.getElementById(id);
@@ -18,88 +18,45 @@ const esc = (s) =>
   );
 
 const norm = (s) =>
-  s
+  String(s ?? '')
     .toLowerCase()
     .normalize('NFKC')
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
 
-// ==================================================
-// TSG-Vereinsnamen
-// ==================================================
-
-const defaults = `TSG Kaiserslautern
-TSG 1861 Kaiserslautern
-TSG 1861 KL
-TSG KL
-TSG Kaiserslautern Laufabteilung
-TSG 1861 Kaiserslautern e.V.`;
-
-$('clubs').value = localStorage.getItem('rr-clubs') || defaults;
+const log = (s) => ($('log').textContent = s);
 
 // ==================================================
-// TSG-Läufer*innen
+// VEREINE UND LÄUFER*INNEN
 // ==================================================
 
-const defaultNames = `Alois Berg
-Andrea Scheck
-Caroline Lassueur
-Chiara Schwarz
-Gunter Malle
-Manfred Stülpner
-Markus Däuwel
-Marvin Schulte
-Matthias Göttel
-Maximilian Schmitt
-Sascha Henninger
-Sascha Jeric
-Thorsten Weber
-Udo Kaiser
-Ute Hodapp-Malle
-Werner Nesseler`;
+try {
+  $('clubs').value = localStorage.getItem('rr-clubs-custom') || '';
 
-const savedNames = localStorage.getItem('rr-names');
-
-const oldNames = `Andrea Scheck
-Caroline Lassueur
-Chiara Schwarz
-Gunter Malle
-Markus Däuwel
-Maximilian Schmitt
-Sascha Henninger
-Sascha Jeric
-Udo Kaiser
-Ute Hodapp-Malle`;
-
-$('names').value =
-  savedNames === null || savedNames.trim() === oldNames
-    ? defaultNames
-    : savedNames
-        .split(/\r?\n/)
-        .filter(
-          (name) =>
-            ![
-              'Marius Wendland',
-              'Marina Amico',
-              'Helene Bauer',
-              'Oliver Griebel',
-            ].includes(name.trim())
-        )
-        .join('\n');
+  $('names').value = localStorage.getItem('rr-names-custom') || '';
+} catch {}
 
 $('save').onclick = () => {
-  localStorage.setItem('rr-clubs', $('clubs').value);
-  localStorage.setItem('rr-names', $('names').value);
-  log('Liste gespeichert.');
+  try {
+    localStorage.setItem('rr-clubs-custom', $('clubs').value);
+
+    localStorage.setItem('rr-names-custom', $('names').value);
+
+    log('Listen lokal im Browser gespeichert.');
+  } catch (e) {
+    log('Listen konnten nicht gespeichert werden: ' + e.message);
+  }
 };
 
 // ==================================================
-// Ergebnisspeicher und Tabellenstruktur
+// ERGEBNISSPEICHER UND TABELLENSTRUKTUR
 // ==================================================
 
 let rows = [];
 
-const log = (s) => ($('log').textContent = s);
+let importVersion = 0;
+
+let copyTimer;
 
 const fields = [
   'name',
@@ -114,7 +71,7 @@ const fields = [
 const heads = ['Wer', 'Was', 'Zeit', 'AK', 'Pl. AK', 'M-F', 'GES'];
 
 // ==================================================
-// Identifikation der TSG-Läufer*innen
+// IDENTIFIKATION DER LÄUFER*INNEN
 // ==================================================
 
 function match(name, club) {
@@ -140,7 +97,7 @@ function match(name, club) {
 }
 
 // ==================================================
-// Formatierung von Zeiten und Namen
+// FORMATIERUNG VON ZEITEN UND NAMEN
 // ==================================================
 
 function time(s) {
@@ -168,12 +125,78 @@ function nameFix(s) {
 }
 
 // ==================================================
-// Erkennung von Ergebniszeilen
+// DISTANZEN UND HÖHENMETER ERGÄNZEN
+// ==================================================
+
+function distanceKey(s) {
+  return String(s).trim().toLowerCase().replace(/\s+/g, '').replace(/,/g, '.');
+}
+
+function supplementRows() {
+  const standard = $('distance').value.trim();
+
+  const hm = $('elevation').value.trim();
+
+  const validHM = hm !== '' && Number.isInteger(Number(hm)) && Number(hm) >= 0;
+
+  let changed = 0;
+
+  for (const r of rows) {
+    const before = r.distance || '';
+
+    let d = before.trim();
+
+    // Fehlende Distanz ergänzen.
+
+    if (!d || d === '–') {
+      d = standard;
+    }
+
+    // Höhenmeter nur bei passender Distanz ergänzen.
+    // Bereits vorhandene Höhenmeter bleiben erhalten.
+
+    if (
+      d &&
+      standard &&
+      validHM &&
+      !/\b(?:HM|Höhenmeter)\b/i.test(d) &&
+      distanceKey(d) === distanceKey(standard)
+    ) {
+      d += ', ' + hm + ' HM';
+    }
+
+    // Angaben in der tatsächlichen Tabelle speichern.
+
+    if (d !== before) {
+      r.distance = d;
+
+      changed++;
+    }
+  }
+
+  return changed;
+}
+
+$('supplement').onclick = () => {
+  const n = supplementRows();
+
+  render();
+
+  $('supplement-status').textContent = n
+    ? `${n} Ergebniszeile(n) ergänzt.`
+    : 'Keine fehlenden passenden Angaben ergänzt. ' +
+      'Bitte Standarddistanz und Höhenmeter prüfen.';
+};
+
+// ==================================================
+// ERKENNUNG VON ERGEBNISZEILEN
 // ==================================================
 
 function parseLines(lines) {
   let all = [];
+
   let contest = '';
+
   let counts = {};
 
   for (let line of lines) {
@@ -184,12 +207,16 @@ function parseLines(lines) {
     // Wettkampf / Distanz erkennen
 
     if (
-      !/^\d+\.?\s/.test(line) &&
+      (!/^\d+\.?\s/.test(line) || /^\d+(?:[,.]\d+)?\s*km\s*$/i.test(line)) &&
       /\b(?:km|\d{3,5}\s*m)\b/i.test(line) &&
       !line.includes('Zeit')
     ) {
+      if (contest !== line) {
+        counts = {};
+      }
+
       contest = line;
-      counts = {};
+
       continue;
     }
 
@@ -233,22 +260,25 @@ function parseLines(lines) {
 
     // Geschlechterplatzierung berechnen
 
-    let g = r.ak.startsWith('M') ? 'M' : 'W';
+    let g = r.ak.toUpperCase().startsWith('M') ? 'M' : 'W';
 
     r.gender = String((counts[g] = (counts[g] || 0) + 1));
 
     // Distanz erkennen
 
-    r.distance =
-      contest.match(/(\d+(?:[,.]\d+)?)\s*km/i)?.[0] ||
-      (contest.match(/(\d{3,5})\s*m\b/i)
-        ? String(Number(contest.match(/(\d{3,5})\s*m\b/i)[1]) / 1000).replace(
-            '.',
-            ','
-          ) + ' km'
-        : $('distance').value);
+    let km = contest.match(/(\d+(?:[,.]\d+)?)\s*km/i);
 
-    // TSG-Zugehörigkeit prüfen
+    let metres = contest.match(/(\d{3,5})\s*m\b/i);
+
+    if (km) {
+      r.distance = km[1].replace('.', ',') + ' km';
+    } else if (metres) {
+      r.distance = String(Number(metres[1]) / 1000).replace('.', ',') + ' km';
+    } else {
+      r.distance = '';
+    }
+
+    // Vereins- oder Namensübereinstimmung prüfen
 
     r.reason = match(r.name, r.club);
 
@@ -259,7 +289,7 @@ function parseLines(lines) {
 }
 
 // ==================================================
-// PDF-Dateien lesen (PDF.js)
+// PDF-DATEIEN LESEN (PDF.js)
 // ==================================================
 
 async function pdfLines(data) {
@@ -274,148 +304,163 @@ async function pdfLines(data) {
 
   let lines = [];
 
-  for (let i = 1; i <= doc.numPages; i++) {
-    let p = await doc.getPage(i);
-    let c = await p.getTextContent();
+  try {
+    for (let i = 1; i <= doc.numPages; i++) {
+      let p = await doc.getPage(i);
 
-    let groups = [];
+      let c = await p.getTextContent();
 
-    for (let item of c.items) {
-      if (!item.str?.trim()) continue;
+      let groups = [];
 
-      let y = item.transform[5];
+      for (let item of c.items) {
+        if (!item.str?.trim()) continue;
 
-      let g = groups.find((g) => Math.abs(g.y - y) < 2);
+        let y = item.transform[5];
 
-      if (!g) {
-        groups.push((g = { y, items: [] }));
+        let g = groups.find((g) => Math.abs(g.y - y) < 2);
+
+        if (!g) {
+          groups.push(
+            (g = {
+              y,
+              items: [],
+            })
+          );
+        }
+
+        g.items.push(item);
       }
 
-      g.items.push(item);
-    }
+      for (let g of groups.sort((a, b) => b.y - a.y)) {
+        let end = null;
 
-    for (let g of groups.sort((a, b) => b.y - a.y)) {
-      let end = null;
-      let s = '';
+        let s = '';
 
-      for (let t of g.items.sort((a, b) => a.transform[4] - b.transform[4])) {
-        let x = t.transform[4];
+        for (let t of g.items.sort((a, b) => a.transform[4] - b.transform[4])) {
+          let x = t.transform[4];
 
-        s += (end === null ? '' : x - end > 8 ? '  ' : ' ') + t.str.trim();
+          s += (end === null ? '' : x - end > 8 ? '  ' : ' ') + t.str.trim();
 
-        end = x + t.width;
+          end = x + t.width;
+        }
+
+        lines.push(s);
       }
-
-      lines.push(s);
     }
+
+    return lines;
+  } finally {
+    await doc.destroy();
   }
-
-  return lines;
 }
 
 async function loadPDF(data) {
   let lines = await pdfLines(data);
+
   let all = parseLines(lines);
 
-  if (!$('title').value) {
-    $('title').value = lines[0] || '';
-  }
-
   return {
+    title: lines.find((x) => x.trim()) || '',
     all,
     matched: all.filter((r) => r.reason),
   };
 }
 
 // ==================================================
-// Lokaler PDF-Import
+// LOKALER PDF-IMPORT
 // ==================================================
 
 $('import').onclick = async () => {
+  const currentImport = ++importVersion;
+
+  $('import').disabled = true;
+
   try {
     let files = [...$('pdf').files];
 
     if (!files.length) {
-      throw Error('Bitte PDF auswählen.');
+      throw Error('Bitte mindestens eine PDF-Datei auswählen.');
+    }
+
+    if (!$('clubs').value.trim() && !$('names').value.trim()) {
+      throw Error(
+        'Bitte mindestens einen Vereinsnamen ' + 'oder einen Namen eingeben.'
+      );
     }
 
     let out = [];
+
     let total = 0;
 
-    for (let f of files) {
-      log('Lese ' + f.name);
+    let detectedTitle = '';
+
+    for (let i = 0; i < files.length; i++) {
+      let f = files[i];
+
+      log(`Lese Datei ${i + 1} von ${files.length}:\n` + f.name);
 
       let a = await loadPDF(new Uint8Array(await f.arrayBuffer()));
+
+      if (currentImport !== importVersion) {
+        return;
+      }
+
+      if (!detectedTitle) {
+        detectedTitle = a.title;
+      }
 
       total += a.all.length;
 
       out.push(...a.matched);
     }
 
+    if (currentImport !== importVersion) {
+      return;
+    }
+
+    if (!$('title').value) {
+      $('title').value = detectedTitle;
+    }
+
     rows = out;
 
+    // Vorhandene Veranstaltungsdaten übernehmen.
+
+    supplementRows();
+
     render();
 
-    log(
-      `${total} erkannte Ergebniszeilen; ` +
-        `${rows.length} TSG-Treffer. ` +
-        `PDF-Format und berechnete M-F-Plätze prüfen. ` +
-        `Nicht erkannte Zeilen können fehlen.`
-    );
-  } catch (e) {
-    log('Import fehlgeschlagen: ' + e.message);
-  }
-};
+    $('supplement-status').textContent = '';
 
-// ==================================================
-// Online-Import von my.raceresult.com
-// ==================================================
+    // Importprotokoll
 
-$('online').onclick = async () => {
-  try {
-    let u = new URL($('url').value);
-
-    if (u.protocol !== 'https:' || u.hostname !== 'my.raceresult.com') {
-      throw Error('Bitte eine HTTPS-URL von my.raceresult.com eingeben.');
-    }
-
-    log('Prüfe direkten Zugriff …');
-
-    let res = await fetch(u, {
-      credentials: 'omit',
-    });
-
-    if (!res.ok) {
-      throw Error('HTTP ' + res.status);
-    }
-
-    let type = res.headers.get('content-type') || '';
-
-    if (!type.includes('pdf')) {
-      throw Error(
-        'Diese URL liefert keine direkt lesbare PDF-Ergebnisliste. ' +
-          'Dynamische Ergebnislisten sind noch nicht unterstützt.'
+    if (total) {
+      log(
+        `${total} erkannte Ergebniszeilen; ` +
+          `${rows.length} Treffer.\n` +
+          'PDF-Format und berechnete M-F-Plätze prüfen. ' +
+          'Nicht erkannte Zeilen können fehlen.'
+      );
+    } else {
+      log(
+        'Keine Ergebniszeilen erkannt.\n' +
+          'Das PDF-Format wird möglicherweise ' +
+          'noch nicht unterstützt.'
       );
     }
-
-    let a = await loadPDF(new Uint8Array(await res.arrayBuffer()));
-
-    rows = a.matched;
-
-    render();
-
-    log(`${rows.length} Treffer. Bitte prüfen.`);
   } catch (e) {
-    log(
-      'URL-Import nicht möglich: ' +
-        e.message +
-        ' Bitte PDF-Ergebnisliste herunterladen und importieren.'
-    );
+    if (currentImport === importVersion) {
+      log('Import fehlgeschlagen: ' + e.message);
+    }
+  } finally {
+    if (currentImport === importVersion) {
+      $('import').disabled = false;
+    }
   }
 };
 
 // ==================================================
-// Bearbeitbare Ergebnistabelle
+// BEARBEITBARE ERGEBNISTABELLE
 // ==================================================
 
 function render() {
@@ -435,13 +480,18 @@ function render() {
           <input
             data-i="${i}"
             data-k="${k}"
-            value="${esc(r[k])}">
+            value="${esc(r[k])}"
+            ${k === 'distance' ? 'placeholder="Distanz, HM"' : ''}>
         </td>`
             )
             .join('') +
           `<td>${esc(r.reason)}</td>` +
           `<td>
-        <button data-remove="${i}">×</button>
+        <button data-remove="${i}"
+                title="Zeile entfernen"
+                aria-label="Zeile entfernen">
+          <i class="fa-solid fa-trash-can"></i>
+        </button>
       </td>` +
           '</tr>'
       )
@@ -466,8 +516,10 @@ $('edit').oninput = (e) => {
 // Ergebniszeile entfernen
 
 $('edit').onclick = (e) => {
-  if (e.target.dataset.remove !== undefined) {
-    rows.splice(Number(e.target.dataset.remove), 1);
+  const button = e.target.closest('button[data-remove]');
+
+  if (button) {
+    rows.splice(Number(button.dataset.remove), 1);
 
     render();
   }
@@ -476,126 +528,250 @@ $('edit').onclick = (e) => {
 // Ergebniszeile hinzufügen
 
 $('add').onclick = () => {
-  rows.push({
-    distance: $('distance').value,
+  const r = {
+    name: '',
+    distance: $('distance').value.trim(),
+    time: '',
+    ak: '',
+    akrank: '',
+    gender: '',
+    overall: '',
     reason: 'Manuell',
-  });
+  };
+
+  const hm = $('elevation').value.trim();
+
+  if (
+    r.distance &&
+    hm !== '' &&
+    Number.isInteger(Number(hm)) &&
+    Number(hm) >= 0 &&
+    !/\b(?:HM|Höhenmeter)\b/i.test(r.distance)
+  ) {
+    r.distance += ', ' + hm + ' HM';
+  }
+
+  rows.push(r);
 
   render();
 };
 
 // ==================================================
-// WordPress-HTML generieren
+// ERGEBNISLINK
+// ==================================================
+
+// Ein einzelner Ergebnislink.
+// Die Bezeichnung "Ergebnisse" wird automatisch ergänzt.
+
+function readLinks() {
+  const raw = $('links').value.trim();
+
+  if (!raw) return [];
+
+  try {
+    const url = new URL(raw);
+
+    if (!['http:', 'https:'].includes(url.protocol)) {
+      return [];
+    }
+
+    return [
+      {
+        label: 'Ergebnisse',
+        url: url.href,
+      },
+    ];
+  } catch {
+    return [];
+  }
+}
+
+// ==================================================
+// LINKSYMBOL
+// ==================================================
+
+// Eigenständiges SVG-Symbol.
+// Keine Font-Awesome-Abhängigkeit im exportierten HTML.
+
+const linkIcon =
+  '<svg xmlns="http://www.w3.org/2000/svg"' +
+  ' width="15" height="15"' +
+  ' viewBox="0 0 24 24"' +
+  ' fill="none" stroke="currentColor"' +
+  ' stroke-width="2"' +
+  ' stroke-linecap="round"' +
+  ' stroke-linejoin="round"' +
+  ' style="vertical-align:-2px;margin-right:4px"' +
+  ' aria-hidden="true">' +
+  '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>' +
+  '<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>' +
+  '</svg>';
+
+// ==================================================
+// HTML-CODE GENERIEREN
 // ==================================================
 
 function output() {
-  let html =
-    '<table class="race-results-table" ' +
-    'style="width:100%;border-collapse:collapse;font-size:14px">' +
-    '<thead>' +
-    '<tr style="background:#333;color:#fff">' +
-    ['Wer', 'Was', 'Zeit', 'AK']
-      .map((h) => `<td style="padding:7px">${h}</td>`)
-      .join('') +
-    '<td colspan="3" style="padding:7px">' +
-    'Platz: AK/M-F/GES' +
-    '</td>' +
-    '</tr>' +
-    '</thead>' +
-    '<tbody>' +
-    rows
-      .map(
-        (r, i) =>
-          `<tr style="background:${i % 2 ? '#fff' : '#ececec'};${
-            $('podium').checked && [1, 2, 3].includes(Number(r.akrank))
-              ? 'font-weight:bold'
-              : ''
-          }">` +
-          fields
-            .map(
-              (k) =>
-                `<td style="padding:7px">${esc(
-                  r[k] || (k === 'distance' ? $('distance').value : '–')
-                )}</td>`
-            )
-            .join('') +
-          '</tr>'
-      )
-      .join('') +
-    '</tbody>' +
-    '</table>' +
-    '<p>' +
-    // Wettkampf-Tags
+  // Tabellenkopf
 
-    $('tags')
-      .value.split(',')
-      .filter((x) => x.trim())
-      .map(
-        (x) =>
-          `<span class="race-tag"
-          style="display:inline-block;
-                 background:#f5f5f5;
-                 border:1px solid #ccc;
-                 border-radius:4px;
-                 padding:6px 10px;
-                 text-transform:uppercase;
-                 font-size:12px;
-                 font-weight:bold;
-                 margin-right:8px">${esc(x.trim())}</span>`
-      )
-      .join('') +
-    // Ergebnislinks mit Font Awesome
+  let html = [
+    '<table class="race-results-table"',
+    '       style="width:100%;border-collapse:collapse;font-size:14px">',
 
-    $('links')
-      .value.split('\n')
-      .map((l) => {
-        let [label, url] = l.split('|').map((x) => x.trim());
+    '  <thead>',
+    '    <tr style="background:#333;color:#fff">',
 
-        if (!url || !/^https?:\/\//i.test(url)) {
-          return '';
-        }
+    ...['Wer', 'Was', 'Zeit', 'AK'].map(
+      (h) => `      <td style="padding:7px">${h}</td>`
+    ),
 
-        return `<a class="race-link"
-          style="font-weight:bold;color:inherit"
-          href="${esc(url)}"
-          target="_blank"
-          rel="noopener noreferrer"><i class="fa-solid fa-link"></i> ${esc(
-            label
-          )}</a>`;
-      })
-      .filter(Boolean)
-      .join(' · ') +
-    '</p>';
+    '      <td colspan="3" style="padding:7px">Platz: AK/M-F/GES</td>',
 
-  // WordPress-Vorschau
+    '    </tr>',
+    '  </thead>',
 
-  $('preview').innerHTML = '<h4>' + esc($('title').value) + '</h4>' + html;
+    '',
+    '  <tbody>',
+  ];
 
-  // HTML-Code zum Kopieren
+  // Ergebniszeilen
 
-  $('code').value = html;
+  rows.forEach((r, i) => {
+    const style =
+      'background:' +
+      (i % 2 ? '#fff' : '#ececec') +
+      ($('podium').checked && [1, 2, 3].includes(Number(r.akrank))
+        ? ';font-weight:bold'
+        : '');
+
+    html.push(`    <tr style="${style}">`);
+
+    fields.forEach((k) => {
+      html.push(`      <td style="padding:7px">${esc(r[k] || '–')}</td>`);
+    });
+
+    html.push('    </tr>');
+
+    // Leerzeile zwischen den Ergebniszeilen
+
+    if (i < rows.length - 1) {
+      html.push('');
+    }
+  });
+
+  // Tabelle abschließen
+
+  html.push('  </tbody>', '</table>');
+
+  // Wettkampf-Tags
+
+  const tags = $('tags')
+    .value.split(',')
+    .map((x) => x.trim())
+    .filter(Boolean);
+
+  // Ergebnislink
+
+  const links = readLinks();
+
+  // Tags und Ergebnislink unter der Tabelle
+
+  if (tags.length || links.length) {
+    html.push('', '<p>');
+
+    // Tags einfügen
+
+    tags.forEach((tag) => {
+      html.push(
+        '  <span class="race-tag"',
+
+        '        style="display:inline-block;background:#f5f5f5;border:1px solid #ccc;',
+
+        '               border-radius:4px;padding:6px 10px;text-transform:uppercase;',
+
+        '               font-size:12px;font-weight:bold;margin-right:8px">',
+
+        `    ${esc(tag)}`,
+
+        '  </span>'
+      );
+    });
+
+    // Ergebnislink mit Linksymbol einfügen
+
+    links.forEach((link, i) => {
+      if (i > 0) {
+        html.push('  ·');
+      }
+
+      html.push(
+        '  <a class="race-link"',
+
+        '     style="display:inline-block;font-weight:bold;color:inherit;margin-right:8px"',
+
+        `     href="${esc(link.url)}"`,
+
+        '     target="_blank" rel="noopener noreferrer">',
+
+        `    ${linkIcon} ${esc(link.label)}`,
+
+        '  </a>'
+      );
+    });
+
+    html.push('</p>');
+  }
+
+  // HTML-Zeilen zusammenfügen
+
+  const formattedHTML = html.join('\n');
+
+  // Vorschau
+
+  $('preview').innerHTML =
+    ($('title').value.trim() ? '<h4>' + esc($('title').value) + '</h4>' : '') +
+    formattedHTML;
+
+  // Formatierten HTML-Code zum Kopieren anzeigen
+
+  $('code').value = formattedHTML;
 }
 
 // ==================================================
-// Vorschau automatisch aktualisieren
+// VORSCHAU AUTOMATISCH AKTUALISIEREN
 // ==================================================
 
-for (let id of ['title', 'distance', 'tags', 'links', 'podium']) {
+for (const id of ['title', 'tags', 'links', 'podium']) {
   $(id).oninput = output;
 }
 
+// Hinweis bei Änderungen von Distanz und Höhenmetern
+
+for (const id of ['distance', 'elevation']) {
+  $(id).oninput = () => {
+    $('supplement-status').textContent =
+      'Zum Ergänzen der Tabelle bitte ' + '„Fehlende Angaben ergänzen“ wählen.';
+  };
+}
+
 // ==================================================
-// HTML-Code kopieren
+// HTML-CODE KOPIEREN
 // ==================================================
 
 $('copy').onclick = async () => {
   try {
     await navigator.clipboard.writeText($('code').value);
 
-    $('copy').textContent = 'HTML kopiert';
+    $('copy').innerHTML = '<i class="fa-solid fa-check"></i> HTML kopiert';
 
-    setTimeout(() => ($('copy').textContent = 'HTML kopieren'), 1500);
+    clearTimeout(copyTimer);
+
+    copyTimer = setTimeout(() => {
+      $('copy').innerHTML = '<i class="fa-solid fa-copy"></i> HTML kopieren';
+    }, 1500);
   } catch {
+    $('code').focus();
+
     $('code').select();
 
     log('Bitte markierten HTML-Code manuell kopieren.');
@@ -603,7 +779,51 @@ $('copy').onclick = async () => {
 };
 
 // ==================================================
-// Initialisierung
+// ERGEBNISSE ZURÜCKSETZEN
+// ==================================================
+
+$('reset').onclick = () => {
+  // Laufenden Import ungültig machen
+
+  importVersion++;
+
+  $('import').disabled = false;
+
+  // Importierte Ergebnisse löschen
+
+  rows = [];
+
+  // PDF-Dateiauswahl zurücksetzen
+
+  $('pdf').value = '';
+
+  // Veranstaltungsdaten zurücksetzen
+
+  for (const id of ['title', 'distance', 'elevation', 'tags', 'links']) {
+    $(id).value = '';
+  }
+
+  $('podium').checked = true;
+
+  $('supplement-status').textContent = '';
+
+  // Kopier-Button zurücksetzen
+
+  clearTimeout(copyTimer);
+
+  $('copy').innerHTML = '<i class="fa-solid fa-copy"></i> HTML kopieren';
+
+  // Tabellen und HTML-Code aktualisieren
+
+  render();
+
+  // Aktivitätsprotokoll zurücksetzen
+
+  log('Bereit.');
+};
+
+// ==================================================
+// INITIALISIERUNG
 // ==================================================
 
 render();
