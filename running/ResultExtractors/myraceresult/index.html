@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>my.raceresult.com – Ergebnisauswertung</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <main>
+      <h1 class="main-title">
+        <a
+          href="https://my.raceresult.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >my.raceresult.com</a
+        >
+        – ERGEBNISAUSWERTUNG
+      </h1>
+
+      <!-- ERGEBNISSE IMPORTIEREN -->
+
+      <section>
+        <h3>ERGEBNISSE IMPORTIEREN</h3>
+
+        <label>
+          URL der Veranstaltung oder Ergebnisliste
+
+          <input
+            id="url"
+            type="url"
+            placeholder="https://my.raceresult.com/…/results"
+          />
+        </label>
+
+        <button id="online">URL auswerten</button>
+
+        <label>
+          PDF-Ergebnislisten
+
+          <input id="pdf" type="file" accept="application/pdf" multiple />
+        </label>
+
+        <button id="import">PDF importieren</button>
+
+        <pre id="log" aria-live="polite">Bereit.</pre>
+      </section>
+
+      <!-- VEREINE UND LÄUFER*INNEN -->
+
+      <section>
+        <h3>VEREINE UND LÄUFER*INNEN</h3>
+
+        <label>
+          Vereinsnamen (eine Variante pro Zeile)
+
+          <textarea id="clubs" placeholder="Vereinsnamen eingeben"></textarea>
+        </label>
+
+        <label>
+          Läufer*innen (optional, ein Name pro Zeile)
+
+          <textarea id="names" placeholder="Vorname Nachname"></textarea>
+        </label>
+
+        <button id="save">Listen speichern</button>
+      </section>
+
+      <!-- VERANSTALTUNGSDATEN -->
+
+      <section>
+        <h3>VERANSTALTUNGSDATEN</h3>
+
+        <label>
+          Titel (mit Datum)
+
+          <input id="title" />
+        </label>
+
+        <label>
+          Wettkampf / Distanz (Standardwert)
+
+          <input id="distance" placeholder="7,6 km" />
+        </label>
+
+        <label>
+          Tags (durch Komma getrennt)
+
+          <input id="tags" value="Volkslauf" />
+        </label>
+
+        <label>
+          Ergebnislinks (je Zeile: Bezeichnung | URL)
+
+          <textarea id="links"></textarea>
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="podium" checked />
+
+          AK-Podium fett markieren
+        </label>
+      </section>
+
+      <!-- ERGEBNISSE BEARBEITEN -->
+
+      <section>
+        <h3>ERGEBNISSE BEARBEITEN</h3>
+
+        <p class="hinweis">
+          Namensübereinstimmungen ohne Vereinsnachweis bitte prüfen. Fehlende
+          Platzierungen bleiben leer.
+        </p>
+
+        <div class="scroll">
+          <table id="edit"></table>
+        </div>
+
+        <button id="add">Zeile hinzufügen</button>
+      </section>
+
+      <!-- VORSCHAU UND HTML-CODE -->
+
+      <section>
+        <h3>VORSCHAU</h3>
+
+        <div id="preview"></div>
+
+        <h3 class="code-heading">HTML-CODE</h3>
+
+        <button id="copy">HTML kopieren</button>
+
+        <textarea id="code" readonly rows="12"></textarea>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
