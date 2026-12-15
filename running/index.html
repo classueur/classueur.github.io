@@ -12,7 +12,7 @@
     <!-- Font -->
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css?family=Montserrat"
+      href="https://fonts.googleapis.com/css?family=Montserrat:400,600,700,800"
     />
 
     <!-- Icons -->
@@ -21,12 +21,220 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
     />
 
-    <!-- Your shared stylesheet -->
+    <!-- Shared stylesheet -->
     <link rel="stylesheet" href="/css/style.css" />
+
+    <!-- Additional styles for the Running page -->
+    <style>
+      /* ==================================================
+         MAIN TITLE
+         ================================================== */
+
+      .running-header {
+        padding: 40px 0 0;
+        margin-bottom: 0;
+      }
+
+      .running-header .running-title {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 64px;
+        font-weight: 400;
+        letter-spacing: 6px;
+        margin: 0;
+      }
+
+      /* ==================================================
+         SECTION HEADINGS AND FULL-WIDTH DIVIDERS
+         ================================================== */
+
+      #results h2,
+      #courses h2 {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 400;
+        margin-bottom: 16px;
+      }
+
+      #results .section-divider,
+      #courses .section-divider {
+        display: block;
+        width: 100%;
+        max-width: none;
+        height: 0;
+        border: 0;
+        border-top: 1px solid #888888;
+        margin: 0 0 24px;
+        opacity: 1;
+      }
+
+      /* ==================================================
+         RESULT EXTRACTION GRID
+         ================================================== */
+
+      #results .result-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        align-items: stretch;
+        margin-top: 28px;
+      }
+
+      /* ==================================================
+         INDIVIDUAL RESULT EXTRACTION CARDS
+         ================================================== */
+
+      #results .result-grid .result-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+        min-height: 235px;
+
+        background: #181818;
+        border: 1px solid #444444;
+        border-radius: 8px;
+
+        padding: 22px 18px;
+        margin: 0;
+
+        text-align: left;
+        text-decoration: none;
+        color: #aaaaaa;
+        cursor: default;
+
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+      }
+
+      #results .result-grid .result-card:hover {
+        background: #222222;
+        border-color: #777777;
+      }
+
+      /* ==================================================
+         CARD ICONS
+         ================================================== */
+
+      #results .result-card .result-card-icon {
+        display: block;
+        font-size: 32px;
+        color: #eeeeee;
+        margin-bottom: 18px;
+      }
+
+      /* ==================================================
+         CARD TITLES
+         ================================================== */
+
+      #results .result-card .result-card-title {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 21px;
+        font-weight: 800;
+        line-height: 1.4;
+
+        color: #eeeeee;
+        text-decoration: none;
+
+        margin: 0 0 12px;
+      }
+
+      /* ==================================================
+         CARD DESCRIPTIONS
+         ================================================== */
+
+      #results .result-card .result-card-description {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 14px;
+        line-height: 1.7;
+
+        color: #aaaaaa;
+        text-decoration: none;
+
+        margin: 0 0 20px;
+      }
+
+      /* ==================================================
+         OPEN TOOL LINKS
+         ================================================== */
+
+      #results .result-card a.result-tool-link {
+        display: inline-block;
+
+        font-family: 'Montserrat', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+
+        color: #eeeeee;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+
+        margin-top: auto;
+        padding-top: 8px;
+
+        cursor: pointer;
+      }
+
+      #results .result-card a.result-tool-link:hover {
+        color: #ffffff;
+        opacity: 0.75;
+      }
+
+      /* ==================================================
+         MEDIUM-SIZED SCREENS
+         ================================================== */
+
+      @media (min-width: 601px) and (max-width: 900px) {
+        #results .result-grid {
+          gap: 12px;
+        }
+
+        #results .result-grid .result-card {
+          padding: 18px 12px;
+        }
+
+        #results .result-card .result-card-title {
+          font-size: 18px;
+        }
+      }
+
+      /* ==================================================
+         MOBILE DISPLAY
+         ================================================== */
+
+      @media (max-width: 600px) {
+        .running-header {
+          padding-top: 55px;
+        }
+
+        .running-header .running-title {
+          font-size: 42px;
+          letter-spacing: 4px;
+        }
+
+        #results .result-grid {
+          grid-template-columns: 1fr;
+          gap: 15px;
+        }
+
+        #results .result-grid .result-card {
+          min-height: 0;
+          padding: 22px;
+        }
+
+        #results .result-card .result-card-title {
+          font-size: 22px;
+        }
+      }
+    </style>
   </head>
 
   <body class="w3-black">
-    <!-- Sidebar: visible on medium and large screens -->
+    <!-- ==================================================
+         SIDEBAR
+         Visible on medium and large screens
+         ================================================== -->
+
     <nav class="w3-sidebar w3-bar-block w3-small w3-hide-small w3-center">
       <a href="/" class="w3-bar-item w3-button w3-padding-large w3-hover-black">
         <i class="fa-solid fa-house w3-xxlarge"></i>
@@ -50,7 +258,11 @@
       </a>
     </nav>
 
-    <!-- Navigation bar: visible on small screens -->
+    <!-- ==================================================
+         MOBILE NAVIGATION
+         Visible on small screens
+         ================================================== -->
+
     <nav class="w3-top w3-hide-large w3-hide-medium">
       <div
         class="w3-bar w3-black w3-opacity w3-hover-opacity-off w3-center w3-small"
@@ -67,13 +279,117 @@
       </div>
     </nav>
 
-    <!-- Page content -->
-    <main class="w3-padding-large" id="main">
-      <!-- Running courses -->
-      <section class="w3-content w3-text-grey w3-padding-64" id="courses">
-        <h2 class="w3-text-light-grey">Running courses</h2>
+    <!-- ==================================================
+         PAGE CONTENT
+         ================================================== -->
 
-        <hr class="w3-opacity section-divider" />
+    <main class="w3-padding-large" id="main">
+      <!-- ==================================================
+           MAIN TITLE
+           ================================================== -->
+
+      <header class="w3-container w3-center running-header">
+        <h1 class="w3-text-light-grey running-title">RUNNING</h1>
+      </header>
+
+      <!-- ==================================================
+           RESULT EXTRACTION
+           ================================================== -->
+
+      <section class="w3-content w3-text-grey w3-padding-64" id="results">
+        <h2 class="w3-text-light-grey">RESULT EXTRACTION</h2>
+
+        <hr class="section-divider" />
+
+        <p>
+          Tools for finding and extracting race results. Select a results
+          service below to open the corresponding tool.
+        </p>
+
+        <!-- ==================================================
+             THREE RESULT EXTRACTION CARDS
+             ================================================== -->
+
+        <div class="result-grid">
+          <!-- my.raceresult -->
+
+          <div class="result-card">
+            <i
+              class="fa-solid fa-trophy result-card-icon"
+              aria-hidden="true"
+            ></i>
+
+            <h3 class="result-card-title">my.raceresult</h3>
+
+            <p class="result-card-description">
+              Extract results from my.raceresult event pages.
+            </p>
+
+            <a
+              class="result-tool-link"
+              href="/running/ResultExtractors/myraceresult/"
+              aria-label="Open my.raceresult extraction tool"
+            >
+              Open tool &rarr;
+            </a>
+          </div>
+
+          <!-- runtix / BR-Timing -->
+
+          <div class="result-card">
+            <i
+              class="fa-regular fa-clock result-card-icon"
+              aria-hidden="true"
+            ></i>
+
+            <h3 class="result-card-title">runtix / BR-Timing</h3>
+
+            <p class="result-card-description">
+              Extract results from BR-Timing event pages.
+            </p>
+
+            <a
+              class="result-tool-link"
+              href="/running/ResultExtractors/br-timing/"
+              aria-label="Open runtix / BR-Timing extraction tool"
+            >
+              Open tool &rarr;
+            </a>
+          </div>
+
+          <!-- Parkruns -->
+
+          <div class="result-card">
+            <i
+              class="fa-solid fa-users result-card-icon"
+              aria-hidden="true"
+            ></i>
+
+            <h3 class="result-card-title">Parkruns</h3>
+
+            <p class="result-card-description">
+              Extract parkrun results for TSG 1861 KL runners and walkers.
+            </p>
+
+            <a
+              class="result-tool-link"
+              href="/running/ResultExtractors/parkruns/"
+              aria-label="Open parkrun extraction tool"
+            >
+              Open tool &rarr;
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================
+           RUNNING COURSES
+           ================================================== -->
+
+      <section class="w3-content w3-text-grey w3-padding-64" id="courses">
+        <h2 class="w3-text-light-grey">RUNNING COURSES</h2>
+
+        <hr class="section-divider" />
 
         <p>Explore a collection of running courses and routes.</p>
 
@@ -85,62 +401,6 @@
           View running courses
         </a>
       </section>
-
-      <!-- Race result extractors -->
-      <section class="w3-content w3-text-grey w3-padding-64" id="results">
-        <h2 class="w3-text-light-grey">Race results</h2>
-
-        <hr class="w3-opacity section-divider" />
-
-        <p>
-          Tools for finding and extracting race results. Select a results
-          service below to open the corresponding tool.
-        </p>
-
-        <div class="w3-row-padding result-row">
-          <!-- my.raceresult -->
-          <div class="w3-third w3-margin-bottom">
-            <a class="result-card" href="/running/ResultExtractors/myraceresult/">
-              <i class="fa-solid fa-trophy w3-xxlarge w3-text-light-grey"></i>
-
-              <h3 class="w3-text-light-grey">my.raceresult</h3>
-
-              <p>Extract results from my.raceresult event pages.</p>
-
-              <p class="w3-text-light-grey">Open tool &rarr;</p>
-            </a>
-          </div>
-
-          <!-- BR-Timing -->
-          <div class="w3-third w3-margin-bottom">
-            <a class="result-card" href="/running/ResultExtractors/br-timing/">
-              <i class="fa-regular fa-clock w3-xxlarge w3-text-light-grey"></i>
-
-              <h3 class="w3-text-light-grey">BR-Timing</h3>
-
-              <p>Extract results from BR-Timing event pages.</p>
-
-              <p class="w3-text-light-grey">Open tool &rarr;</p>
-            </a>
-          </div>
-
-          <!-- parkrun -->
-          <div class="w3-third w3-margin-bottom">
-            <a class="result-card" href="/running/ResultExtractors/parkruns/">
-              <i class="fa-solid fa-users w3-xxlarge w3-text-light-grey"></i>
-
-              <h3 class="w3-text-light-grey">Parkruns</h3>
-
-              <p>
-                Extract parkrun results for TSG 1861 KL runners and walkers.
-              </p>
-
-              <p class="w3-text-light-grey">Open tool &rarr;</p>
-            </a>
-          </div>
-        </div>
-      </section>
     </main>
   </body>
 </html>
-

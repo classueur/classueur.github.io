@@ -236,8 +236,8 @@ a {
 
 .notice {
   padding: 14px 16px;
-  background: #fce8e8; /* Light pink */
-  border-left: 4px solid #b51d2b;
+  background: #fff3dc;
+  border-left: 4px solid #d88b36;
   border-radius: 4px;
   line-height: 1.5;
 }

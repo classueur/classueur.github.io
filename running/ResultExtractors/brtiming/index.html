@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>runtix / BR-timing – Ergebnisauswertung</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <main>
+      <h1 class="main-title">
+        <a href="https://runtix.com/" target="_blank" rel="noopener noreferrer"
+          >runtix</a
+        >
+        /
+        <a
+          href="https://www.br-timing.de/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >BR-timing</a
+        >
+        – ERGEBNISAUSWERTUNG
+      </h1>
+
+      <div class="top-grid">
+        <section class="import-section">
+          <h3>ERGEBNISSE IMPORTIEREN</h3>
+
+          <label>
+            HTML- oder PDF-Ergebnislisten
+            <input
+              id="html"
+              type="file"
+              accept=".html,.htm,.pdf,text/html,application/pdf"
+              multiple
+            />
+          </label>
+
+          <button id="import">
+            <i class="fa-solid fa-file-import"></i> Dateien importieren
+          </button>
+
+          <button id="reset" class="reset-button">
+            <i class="fa-solid fa-rotate-left"></i> Zurücksetzen
+          </button>
+
+          <p class="hinweis">
+            Bitte geben Sie vor dem Import im nebenstehenden bzw. nachfolgenden
+            Abschnitt mindestens einen Vereinsnamen oder einen Namen ein. Wählen
+            Sie auf runtix.com den gewünschten Wettbewerb und möglichst den
+            Listentyp „Gesamt“ aus. Speichern Sie anschließend die vollständige
+            Ergebnisliste als HTML- oder PDF-Datei. Die Verarbeitung erfolgt
+            lokal im Browser.
+          </p>
+
+          <pre id="log" aria-live="polite">Bereit.</pre>
+        </section>
+
+        <section class="runners-section">
+          <h3>VEREINE UND LÄUFER*INNEN</h3>
+
+          <label>
+            Vereinsnamen (eine Variante pro Zeile)
+            <textarea id="clubs" placeholder="Vereinsnamen eingeben"></textarea>
+          </label>
+
+          <label>
+            Läufer*innen (optional, ein Name pro Zeile)
+            <textarea id="names" placeholder="Vorname Nachname"></textarea>
+          </label>
+
+          <button id="save">
+            <i class="fa-solid fa-floppy-disk"></i> Listen speichern
+          </button>
+
+          <p class="storage-info">
+            Die Listen werden lokal in Ihrem Browser gespeichert und stehen beim
+            nächsten Besuch dieser Webseite wieder zur Verfügung.
+          </p>
+        </section>
+      </div>
+
+      <section>
+        <h3>VERANSTALTUNGSDATEN</h3>
+
+        <label>
+          Datum – Laufveranstaltung, Ort
+          <input id="title" placeholder="z. B. Datum – Kalmit-Berglauf" />
+        </label>
+
+        <div class="distance-fields">
+          <label>
+            Wettkampf / Distanz (Standardwert)
+            <input id="distance" placeholder="z. B. 8,3 km" />
+          </label>
+
+          <label>
+            Höhenmeter (optional)
+            <input
+              id="elevation"
+              type="number"
+              min="0"
+              step="1"
+              placeholder="z. B. 505"
+            />
+          </label>
+        </div>
+
+        <label>
+          Tags (durch Komma getrennt)
+          <input id="tags" placeholder="z. B. Volkslauf, Berglauf, Trail" />
+        </label>
+
+        <label>
+          Ergebnislink
+          <input
+            id="links"
+            type="url"
+            placeholder="z. B. https://runtix.com/…"
+          />
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="podium" checked />
+          AK-Podium fett markieren
+        </label>
+
+        <button id="supplement">
+          <i class="fa-solid fa-arrows-rotate"></i>
+          Fehlende Angaben ergänzen
+        </button>
+
+        <p class="storage-info">
+          Fehlende Distanzen und Höhenmeter werden ergänzt. Höhenmeter werden
+          nur bei passender Standarddistanz übernommen. Vorhandene Angaben
+          bleiben erhalten.
+        </p>
+
+        <p id="supplement-status" class="storage-info" aria-live="polite"></p>
+      </section>
+
+      <section>
+        <h3>ERGEBNISSE BEARBEITEN</h3>
+
+        <p class="hinweis">
+          Namensübereinstimmungen ohne Vereinsnachweis bitte prüfen. Fehlende
+          Platzierungen werden mit einem Gedankenstrich angezeigt. Distanz und
+          Höhenmeter können je Zeile bearbeitet werden. Insbesondere aus
+          PDF-Dateien importierte Ergebnisse bitte sorgfältig überprüfen.
+        </p>
+
+        <div class="scroll">
+          <table id="edit"></table>
+        </div>
+
+        <button id="add">
+          <i class="fa-solid fa-plus"></i> Zeile hinzufügen
+        </button>
+      </section>
+
+      <section>
+        <h3>VORSCHAU</h3>
+
+        <div id="preview"></div>
+
+        <h3 class="code-heading">HTML-CODE</h3>
+
+        <button id="copy">
+          <i class="fa-solid fa-copy"></i> HTML kopieren
+        </button>
+
+        <textarea
+          id="code"
+          readonly
+          rows="20"
+          wrap="off"
+          spellcheck="false"
+        ></textarea>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

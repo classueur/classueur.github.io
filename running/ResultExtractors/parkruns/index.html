@@ -18,45 +18,18 @@
 
       <h1>TSG 1861 Kaiserslautern: Parkrun Results</h1>
 
-      <p>
-        Diese Seite enthält ein Tool, das ich für die Laufabteilung der TSG 1861
-        Kaiserslautern entwickelt habe, um parkrun-Ergebnisse auszuwerten.
-      </p>
-      <p><b>Bestleistungen abrufen, vergleichen und exportieren</b>.</p>
+      <p>Bestleistungen abrufen, vergleichen und exportieren.</p>
 
       <!-- Hinweis -->
 
-      <div class="notice">
-        <p>
-          <strong>Hinweis:</strong>
-          Diese Seite dient zur Veranschaulichung des Tools. Ein automatischer
-          Abruf von parkrun-Ergebnissen ist hier unter Berücksichtigung der
-          Zugangs- und Datenschutzrichtlinien von parkrun nicht verfügbar.
-        </p>
-
-        <p>
-          Sie können das Tool testen, indem Sie die gespeicherten HTML-Dateien
-          der Ergebnisseiten von <strong>bis zu zwei Läufer*innen</strong>
-          hochladen.
-        </p>
-
-        <p>Wenn Sie das vollständige Tool für Ihren Verein nutzen möchten:</p>
-
-        <ol>
-          <li>
-            Beantragen Sie bei parkrun eine Genehmigung für den Zugriff auf die
-            benötigten Ergebnisdaten Ihres Vereins – gegebenenfalls über die
-            parkrun-API.
-          </li>
-
-          <li>
-            Kontaktieren Sie mich bezüglich der hierfür benötigten
-            Browser-Erweiterung.
-          </li>
-        </ol>
-      </div>
-      <br />
-      <br />
+      <p class="notice">
+        <strong>Hinweis:</strong>
+        Der direkte automatische Abruf funktioniert auf einer normalen Webseite
+        möglicherweise nicht, da parkrun den browserübergreifenden Zugriff
+        beschränken kann. In diesem Fall können Sie gespeicherte HTML-Profile
+        unten importieren. Die Webseite und die Chrome-Erweiterung speichern
+        ihre Daten getrennt.
+      </p>
 
       <!-- Aktualisierung und Fortschritt -->
 
@@ -83,7 +56,7 @@
       <!-- Läuferinnen und Läufer -->
 
       <section>
-        <h2>L&Auml;UFER*INNEN</h2>
+        <h2>Läufer*innen</h2>
 
         <p>
           Läufer*innen können per parkrun-ID oder Profil-URL hinzugefügt werden.
@@ -122,33 +95,6 @@
         <button id="importRun">HTML importieren</button>
 
         <p id="importStatus" role="status"></p>
-
-        <strong>Beispiel:</strong>
-  Für den Import können die folgenden parkrun-Seiten als HTML-Dateien
-  gespeichert werden:
-</p>
-
-<ul>
-  <li>
-    <a
-      href="https://www.parkrun.com.de/parkrunner/5462671/all/"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Vollständige Ergebnisübersicht, Parkrunner A5462671
-    </a>
-  </li>
-
-  <li>
-    <a
-      href="https://www.parkrun.com.de/parkrunner/5462671/"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Ergebnisübersicht mit Standortzusammenfassungen, Parkrunner A5462671
-    </a>
-  </li>
-</ul>
       </section>
 
       <p id="status" hidden></p>

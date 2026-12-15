@@ -1,254 +1,224 @@
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>my.raceresult.com – Ergebnisauswertung</title>
 
-  <title>my.raceresult.com – Ergebnisauswertung</title>
+    <link rel="stylesheet" href="style.css" />
 
-  <link rel="stylesheet" href="style.css">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+  </head>
 
-  <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-</head>
+  <body>
+    <main>
+      <h1 class="main-title">
+        <a
+          href="https://my.raceresult.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >my.raceresult.com</a
+        >
+        – ERGEBNISAUSWERTUNG
+      </h1>
 
-<body>
-
-<main>
-
-  <h1 class="main-title">
-    <a href="https://my.raceresult.com/"
-       target="_blank"
-       rel="noopener noreferrer">my.raceresult.com</a>
-    – ERGEBNISAUSWERTUNG
-  </h1>
-
-
-  <!-- ==================================================
+      <!-- ==================================================
        ZWEISPALTIGER BEREICH
        ================================================== -->
 
-  <div class="top-grid">
-
-
-    <!-- ==================================================
+      <div class="top-grid">
+        <!-- ==================================================
          ERGEBNISSE IMPORTIEREN
          ================================================== -->
 
-    <section class="import-section">
+        <section class="import-section">
+          <h3>ERGEBNISSE IMPORTIEREN</h3>
 
-      <h3>ERGEBNISSE IMPORTIEREN</h3>
+          <label>
+            PDF-Ergebnislisten aus my.raceresult.com
 
-      <label>
-        PDF-Ergebnislisten
+            <input id="pdf" type="file" accept="application/pdf" multiple />
+          </label>
 
-        <input id="pdf"
-               type="file"
-               accept="application/pdf"
-               multiple>
-      </label>
+          <button id="import">
+            <i class="fa-solid fa-file-import"></i>
+            PDF importieren
+          </button>
 
-      <button id="import">
-        <i class="fa-solid fa-file-import"></i>
-        PDF importieren
-      </button>
+          <button id="reset" class="reset-button">
+            <i class="fa-solid fa-rotate-left"></i>
+            Zurücksetzen
+          </button>
 
-      <button id="reset" class="reset-button">
-        <i class="fa-solid fa-rotate-left"></i>
-        Zurücksetzen
-      </button>
+          <p class="hinweis">
+            Bitte geben Sie vor dem PDF-Import im nebenstehenden bzw.
+            nachfolgenden Abschnitt mindestens einen Vereinsnamen oder einen
+            Namen ein. Ergänzen Sie nach Möglichkeit auch die
+            Veranstaltungsdaten. Fehlende Angaben können nach dem Import ergänzt
+            werden.
+          </p>
 
-      <p class="hinweis">
-        Bitte geben Sie vor dem PDF-Import im nebenstehenden
-        bzw. nachfolgenden Abschnitt mindestens einen
-        Vereinsnamen oder einen Namen ein. Ergänzen Sie
-        nach Möglichkeit auch die Veranstaltungsdaten.
-        Fehlende Angaben können nach dem Import ergänzt
-        werden.
-      </p>
+          <pre id="log" aria-live="polite">Bereit.</pre>
+        </section>
 
-      <pre id="log" aria-live="polite">Bereit.</pre>
-
-    </section>
-
-
-    <!-- ==================================================
+        <!-- ==================================================
          VEREINE UND LÄUFER*INNEN
          ================================================== -->
 
-    <section class="runners-section">
+        <section class="runners-section">
+          <h3>VEREINE UND LÄUFER*INNEN</h3>
 
-      <h3>VEREINE UND LÄUFER*INNEN</h3>
+          <label>
+            Vereinsnamen (eine Variante pro Zeile)
 
-      <label>
-        Vereinsnamen (eine Variante pro Zeile)
+            <textarea id="clubs" placeholder="Vereinsnamen eingeben"></textarea>
+          </label>
 
-        <textarea id="clubs"
-                  placeholder="Vereinsnamen eingeben"></textarea>
-      </label>
+          <label>
+            Läufer*innen (optional, ein Name pro Zeile)
 
-      <label>
-        Läufer*innen (optional, ein Name pro Zeile)
+            <textarea id="names" placeholder="Vorname Nachname"></textarea>
+          </label>
 
-        <textarea id="names"
-                  placeholder="Vorname Nachname"></textarea>
-      </label>
+          <button id="save">
+            <i class="fa-solid fa-floppy-disk"></i>
+            Listen speichern
+          </button>
 
-      <button id="save">
-        <i class="fa-solid fa-floppy-disk"></i>
-        Listen speichern
-      </button>
+          <p class="storage-info">
+            Die Listen werden lokal in Ihrem Browser gespeichert und stehen beim
+            nächsten Besuch dieser Webseite wieder zur Verfügung.
+          </p>
+        </section>
+      </div>
 
-      <p class="storage-info">
-        Die Listen werden lokal in Ihrem Browser gespeichert
-        und stehen beim nächsten Besuch dieser Webseite
-        wieder zur Verfügung.
-      </p>
+      <!-- ENDE DES ZWEISPALTIGEN BEREICHS -->
 
-    </section>
-
-
-  </div>
-
-  <!-- ENDE DES ZWEISPALTIGEN BEREICHS -->
-
-
-  <!-- ==================================================
+      <!-- ==================================================
        VERANSTALTUNGSDATEN
        ================================================== -->
 
-  <section>
+      <section>
+        <h3>VERANSTALTUNGSDATEN</h3>
 
-    <h3>VERANSTALTUNGSDATEN</h3>
+        <label>
+          Datum – Laufveranstaltung, Ort
 
-    <label>
-      Datum – Laufveranstaltung, Ort
+          <input
+            id="title"
+            placeholder="z. B. 30.11.2025 – 35. Weihnachtsmarktlauf Landstuhl"
+          />
+        </label>
 
-      <input id="title"
-             placeholder="z. B. 30.11.2025 – 35. Weihnachtsmarktlauf Landstuhl">
-    </label>
+        <div class="distance-fields">
+          <label>
+            Wettkampf / Distanz (Standardwert)
 
-    <div class="distance-fields">
+            <input id="distance" placeholder="z. B. 7,6 km" />
+          </label>
 
-      <label>
-        Wettkampf / Distanz (Standardwert)
+          <label>
+            Höhenmeter (optional)
 
-        <input id="distance"
-               placeholder="z. B. 7,6 km">
-      </label>
+            <input
+              id="elevation"
+              type="number"
+              min="0"
+              step="1"
+              placeholder="z. B. 250"
+            />
+          </label>
+        </div>
 
-      <label>
-        Höhenmeter (optional)
+        <label>
+          Tags (durch Komma getrennt)
 
-        <input id="elevation"
-               type="number"
-               min="0"
-               step="1"
-               placeholder="z. B. 250">
-      </label>
+          <input id="tags" placeholder="z. B. Volkslauf, Berglauf, Trail" />
+        </label>
 
-    </div>
+        <label>
+          Ergebnislink
 
-    <label>
-      Tags (durch Komma getrennt)
+          <input
+            id="links"
+            type="url"
+            placeholder="z. B. https://my.raceresult.com/…"
+          />
+        </label>
 
-      <input id="tags"
-             placeholder="z. B. Volkslauf, Berglauf, Trail">
-    </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="podium" checked />
 
-    <label>
-      Ergebnislink
+          AK-Podium fett markieren
+        </label>
 
-      <input id="links"
-             type="url"
-             placeholder="z. B. https://my.raceresult.com/…">
-    </label>
+        <button id="supplement">
+          <i class="fa-solid fa-arrows-rotate"></i>
+          Fehlende Angaben ergänzen
+        </button>
 
-    <label class="checkbox-label">
+        <p class="storage-info">
+          Fehlende Distanzen und Höhenmeter werden ergänzt. Höhenmeter werden
+          nur bei passender Standarddistanz übernommen. Vorhandene Angaben
+          bleiben erhalten.
+        </p>
 
-      <input type="checkbox" id="podium" checked>
+        <p id="supplement-status" class="storage-info" aria-live="polite"></p>
+      </section>
 
-      AK-Podium fett markieren
-
-    </label>
-
-    <button id="supplement">
-      <i class="fa-solid fa-arrows-rotate"></i>
-      Fehlende Angaben ergänzen
-    </button>
-
-    <p class="storage-info">
-      Fehlende Distanzen und Höhenmeter werden ergänzt.
-      Höhenmeter werden nur bei passender Standarddistanz
-      übernommen. Vorhandene Angaben bleiben erhalten.
-    </p>
-
-    <p id="supplement-status"
-       class="storage-info"
-       aria-live="polite"></p>
-
-  </section>
-
-
-  <!-- ==================================================
+      <!-- ==================================================
        ERGEBNISSE BEARBEITEN
        ================================================== -->
 
-  <section>
+      <section>
+        <h3>ERGEBNISSE BEARBEITEN</h3>
 
-    <h3>ERGEBNISSE BEARBEITEN</h3>
+        <p class="hinweis">
+          Namensübereinstimmungen ohne Vereinsnachweis bitte prüfen. Fehlende
+          Platzierungen werden mit einem Gedankenstrich angezeigt. Distanz und
+          Höhenmeter können je Zeile bearbeitet werden.
+        </p>
 
-    <p class="hinweis">
-      Namensübereinstimmungen ohne Vereinsnachweis bitte prüfen.
-      Fehlende Platzierungen werden mit einem Gedankenstrich
-      angezeigt. Distanz und Höhenmeter können je Zeile
-      bearbeitet werden.
-    </p>
+        <div class="scroll">
+          <table id="edit"></table>
+        </div>
 
-    <div class="scroll">
+        <button id="add">
+          <i class="fa-solid fa-plus"></i>
+          Zeile hinzufügen
+        </button>
+      </section>
 
-      <table id="edit"></table>
-
-    </div>
-
-    <button id="add">
-      <i class="fa-solid fa-plus"></i>
-      Zeile hinzufügen
-    </button>
-
-  </section>
-
-
-  <!-- ==================================================
+      <!-- ==================================================
        VORSCHAU UND HTML-CODE
        ================================================== -->
 
-  <section>
+      <section>
+        <h3>VORSCHAU</h3>
 
-    <h3>VORSCHAU</h3>
+        <div id="preview"></div>
 
-    <div id="preview"></div>
+        <h3 class="code-heading">HTML-CODE</h3>
 
-    <h3 class="code-heading">HTML-CODE</h3>
+        <button id="copy">
+          <i class="fa-solid fa-copy"></i>
+          HTML kopieren
+        </button>
 
-    <button id="copy">
-      <i class="fa-solid fa-copy"></i>
-      HTML kopieren
-    </button>
+        <textarea
+          id="code"
+          readonly
+          rows="20"
+          wrap="off"
+          spellcheck="false"
+        ></textarea>
+      </section>
+    </main>
 
-    <textarea id="code"
-              readonly
-              rows="20"
-              wrap="off"
-              spellcheck="false"></textarea>
-
-  </section>
-
-</main>
-
-<script type="module" src="app.js"></script>
-
-</body>
+    <script type="module" src="app.js"></script>
+  </body>
 </html>

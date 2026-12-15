@@ -1,0 +1,500 @@
+:root {
+  --background: #000000;
+  --section-background: #181818;
+  --section-border: #444444;
+  --text: #eeeeee;
+  --accent: #b51d2b;
+  --accent-hover: #931723;
+  --table-header: #333333;
+  --table-grey: #ececec;
+  --table-white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 15px/1.5 Arial, Helvetica, sans-serif;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 24px;
+}
+
+h1.main-title {
+  font-size: 32px;
+  font-weight: normal;
+  line-height: 1.4;
+  color: #fff;
+  margin: 0 0 30px;
+}
+
+h3 {
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin: 0 0 20px;
+}
+
+.code-heading {
+  margin-top: 30px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ==================================================
+   ABSCHNITTE
+   ================================================== */
+
+section {
+  background: var(--section-background);
+  border: 1px solid var(--section-border);
+  border-radius: 6px;
+  padding: 24px;
+  margin: 20px 0;
+  min-width: 0;
+}
+
+section > :last-child {
+  margin-bottom: 0;
+}
+
+.top-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+  margin: 20px 0;
+}
+
+.top-grid > section {
+  margin: 0;
+  min-width: 0;
+}
+
+/* ==================================================
+   EINGABEFELDER
+   ================================================== */
+
+label {
+  display: block;
+  margin: 15px 0;
+}
+
+input:not([type='checkbox']),
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  background: #fff;
+  color: #333;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  font: inherit;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid #888;
+  outline-offset: 1px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #888;
+  opacity: 1;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+#clubs {
+  height: 90px;
+  min-height: 70px;
+}
+
+#names {
+  height: 130px;
+  min-height: 90px;
+}
+
+input[type='file'] {
+  cursor: pointer;
+  min-width: 0;
+}
+
+.storage-info {
+  color: #bbb;
+  font-size: 13px;
+  margin: 8px 0 0;
+}
+
+.distance-fields {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+.distance-fields label {
+  margin: 15px 0;
+  min-width: 0;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* ==================================================
+   BUTTONS
+   ================================================== */
+
+button {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: 4px;
+  padding: 10px 18px;
+  margin: 5px 0;
+  font: 14px Arial, Helvetica, sans-serif;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+button:hover {
+  background: var(--accent-hover);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button i {
+  margin-right: 5px;
+}
+
+.reset-button {
+  background: #555;
+  margin-left: 8px;
+}
+
+.reset-button:hover {
+  background: #707070;
+}
+
+/* ==================================================
+   HINWEISE
+   ================================================== */
+
+.hinweis {
+  background: #fce8e8;
+  color: #8b2635;
+  border: 1px solid #e5b7bc;
+  border-radius: 4px;
+  padding: 12px 15px;
+  margin: 0 0 20px;
+  font-size: 14px;
+}
+
+.import-section .hinweis,
+#log {
+  background: #fff0d6;
+  color: #80500d;
+  border: 1px solid #e5bd79;
+}
+
+.import-section .hinweis {
+  margin: 20px 0 0;
+}
+
+#log {
+  border-radius: 4px;
+  padding: 14px;
+  margin: 20px 0 0;
+  min-height: 45px;
+  max-height: 240px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 13px/1.5 Arial, Helvetica, sans-serif;
+}
+
+/* ==================================================
+   TABELLEN
+   ================================================== */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  color: #333;
+}
+
+td,
+th {
+  padding: 7px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+thead {
+  background: var(--table-header);
+  color: #fff;
+}
+
+th {
+  font-weight: normal;
+}
+
+tbody tr:nth-child(odd) {
+  background: var(--table-grey);
+}
+
+tbody tr:nth-child(even) {
+  background: var(--table-white);
+}
+
+.scroll {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 15px;
+}
+
+/* ==================================================
+   BEARBEITBARE TABELLE
+   ================================================== */
+
+#edit {
+  min-width: 850px;
+}
+
+#edit td {
+  padding: 5px;
+}
+
+#edit input {
+  min-width: 65px;
+  margin: 0;
+  padding: 6px;
+  font-size: 13px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+}
+
+#edit td:first-child input {
+  min-width: 165px;
+}
+
+#edit td:nth-child(2) input {
+  min-width: 150px;
+}
+
+#edit td:nth-child(3) input {
+  min-width: 90px;
+}
+
+#edit td:nth-child(4) input {
+  min-width: 60px;
+}
+
+#edit td:nth-child(5) input,
+#edit td:nth-child(6) input,
+#edit td:nth-child(7) input {
+  min-width: 45px;
+  text-align: center;
+}
+
+#edit td:nth-child(8) {
+  font-size: 12px;
+  min-width: 100px;
+}
+
+#edit button {
+  padding: 6px 10px;
+  margin: 0;
+  font-size: 14px;
+}
+
+#edit button i {
+  margin-right: 0;
+}
+
+/* ==================================================
+   VORSCHAU
+   ================================================== */
+
+#preview {
+  background: #fff;
+  color: #333;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 20px;
+  overflow-x: auto;
+}
+
+#preview h4 {
+  color: #333;
+  text-transform: uppercase;
+  font-size: 16px;
+  font-weight: bold;
+  margin: 0 0 15px;
+}
+
+#preview table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+#preview td {
+  padding: 7px;
+}
+
+#preview thead {
+  background: #333;
+  color: #fff;
+}
+
+#preview tbody tr:nth-child(odd) {
+  background: #ececec;
+}
+
+#preview tbody tr:nth-child(even) {
+  background: #fff;
+}
+
+#preview p {
+  margin: 16px 0 0;
+}
+
+/* ==================================================
+   TAGS UND ERGEBNISLINK
+   ================================================== */
+
+.race-tag {
+  display: inline-block;
+  background: #f5f5f5;
+  color: #333;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 6px 10px;
+  margin: 4px 8px 4px 0;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.race-link {
+  color: #333;
+  font-weight: bold;
+  text-decoration: none;
+  display: inline-block;
+  margin: 4px 8px 4px 0;
+}
+
+.race-link:hover {
+  text-decoration: underline;
+}
+
+/* ==================================================
+   HTML-CODE
+   ================================================== */
+
+#code {
+  min-height: 400px;
+  margin-top: 10px;
+  padding: 16px;
+  background: #eee;
+  color: #333;
+  font: 13px/1.6 Consolas, Monaco, monospace;
+  tab-size: 2;
+  white-space: pre;
+  overflow: auto;
+  resize: vertical;
+}
+
+/* ==================================================
+   RESPONSIVE DARSTELLUNG
+   ================================================== */
+
+@media (max-width: 850px) {
+  .top-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  main {
+    padding: 18px 12px;
+  }
+
+  h1.main-title {
+    font-size: 23px;
+  }
+
+  h3 {
+    font-size: 15px;
+  }
+
+  section {
+    padding: 16px;
+    margin: 15px 0;
+  }
+
+  .top-grid {
+    gap: 15px;
+    margin: 15px 0;
+  }
+
+  .top-grid > section {
+    margin: 0;
+  }
+
+  .distance-fields {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  #preview {
+    padding: 12px;
+  }
+
+  #preview table {
+    min-width: 550px;
+  }
+
+  button {
+    padding: 10px 14px;
+  }
+}
