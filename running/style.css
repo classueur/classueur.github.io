@@ -3,7 +3,6 @@
    Caroline Lassueur
    ================================================== */
 
-
 /* ==================================================
    SIDEBAR NAVIGATION
    ================================================== */
@@ -19,10 +18,9 @@
   font-weight: 700;
 }
 
-
 /* ==================================================
-   SUBORDINATE NAVIGATION ITEMS
-   ================================================== */
+     SUBORDINATE NAVIGATION ITEMS
+     ================================================== */
 
 .running-subnav {
   margin: 12px 0 12px 15px;
@@ -48,8 +46,7 @@
   font-size: 11px;
   line-height: 1.5;
 
-  transition: background-color 0.2s ease,
-              color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .running-subnav a i {
@@ -62,10 +59,9 @@
   color: #ffffff;
 }
 
-
 /* ==================================================
-   MOBILE NAVIGATION
-   ================================================== */
+     MOBILE NAVIGATION
+     ================================================== */
 
 .running-mobile-grid {
   display: grid;
@@ -100,10 +96,9 @@
   color: #ffffff;
 }
 
-
 /* ==================================================
-   MAIN TITLE
-   ================================================== */
+     MAIN TITLE
+     ================================================== */
 
 .running-header {
   padding: 40px 0 0;
@@ -118,10 +113,9 @@
   margin: 0;
 }
 
-
 /* ==================================================
-   SECTION HEADINGS AND FULL-WIDTH DIVIDERS
-   ================================================== */
+     SECTION HEADINGS AND FULL-WIDTH DIVIDERS
+     ================================================== */
 
 #results h2,
 #courses h2 {
@@ -146,10 +140,9 @@
   opacity: 1;
 }
 
-
 /* ==================================================
-   RESULT EXTRACTION GRID
-   ================================================== */
+     RESULT EXTRACTION GRID
+     ================================================== */
 
 #results .result-grid {
   display: grid;
@@ -161,10 +154,9 @@
   margin-top: 28px;
 }
 
-
 /* ==================================================
-   INDIVIDUAL RESULT EXTRACTION CARDS
-   ================================================== */
+     INDIVIDUAL RESULT EXTRACTION CARDS
+     ================================================== */
 
 #results .result-grid .result-card {
   display: flex;
@@ -190,8 +182,7 @@
   color: #aaaaaa;
   cursor: default;
 
-  transition: background-color 0.2s ease,
-              border-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 #results .result-grid .result-card:hover {
@@ -199,10 +190,9 @@
   border-color: #777777;
 }
 
-
 /* ==================================================
-   CARD ICONS
-   ================================================== */
+     CARD ICONS
+     ================================================== */
 
 #results .result-card .result-card-icon {
   display: block;
@@ -213,10 +203,9 @@
   margin-bottom: 18px;
 }
 
-
 /* ==================================================
-   CARD TITLES
-   ================================================== */
+     CARD TITLES
+     ================================================== */
 
 #results .result-card .result-card-title {
   font-family: 'Montserrat', sans-serif;
@@ -230,10 +219,9 @@
   margin: 0 0 12px;
 }
 
-
 /* ==================================================
-   CARD DESCRIPTIONS
-   ================================================== */
+     CARD DESCRIPTIONS
+     ================================================== */
 
 #results .result-card .result-card-description {
   font-family: 'Montserrat', sans-serif;
@@ -246,10 +234,9 @@
   margin: 0 0 20px;
 }
 
-
 /* ==================================================
-   OPEN TOOL LINKS
-   ================================================== */
+     OPEN TOOL LINKS
+     ================================================== */
 
 #results .result-card a.result-tool-link {
   display: inline-block;
@@ -274,13 +261,11 @@
   opacity: 0.75;
 }
 
-
 /* ==================================================
-   MEDIUM-SIZED SCREENS
-   ================================================== */
+     MEDIUM-SIZED SCREENS
+     ================================================== */
 
 @media (min-width: 601px) and (max-width: 900px) {
-
   #results .result-grid {
     gap: 12px;
   }
@@ -292,16 +277,13 @@
   #results .result-card .result-card-title {
     font-size: 18px;
   }
-
 }
 
-
 /* ==================================================
-   MOBILE DISPLAY
-   ================================================== */
+     MOBILE DISPLAY
+     ================================================== */
 
 @media (max-width: 600px) {
-
   .running-header {
     padding-top: 55px;
   }
@@ -329,5 +311,4 @@
   #results .result-card .result-card-title {
     font-size: 22px;
   }
-
 }

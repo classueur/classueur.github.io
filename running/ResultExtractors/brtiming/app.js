@@ -122,17 +122,13 @@ function time(s) {
 function nameFix(s) {
   let p = clean(s).split(/,+/);
 
-  return p.length === 2
-    ? p[1].trim() + ' ' + p[0].trim()
-    : clean(s);
+  return p.length === 2 ? p[1].trim() + ' ' + p[0].trim() : clean(s);
 }
 
 function rank(s) {
   const value = clean(s);
 
-  return /^\d+\.?$/.test(value)
-    ? value.replace(/\.$/, '')
-    : '';
+  return /^\d+\.?$/.test(value) ? value.replace(/\.$/, '') : '';
 }
 
 function extractDistance(s) {
@@ -148,8 +144,7 @@ function extractDistance(s) {
 
   if (m) {
     return (
-      String(Number(m[1].replace(',', '.')) / 1000)
-        .replace('.', ',') + ' km'
+      String(Number(m[1].replace(',', '.')) / 1000).replace('.', ',') + ' km'
     );
   }
 
@@ -169,9 +164,7 @@ function formatEventTitle(rawTitle) {
 
   title = title.replace(/^.*?Ergebnislisten\s*[-–]\s*/i, '');
 
-  const dateMatch = title.match(
-    /\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b/
-  );
+  const dateMatch = title.match(/\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b/);
 
   let date = '';
 
@@ -226,21 +219,14 @@ function formatEventTitle(rawTitle) {
 // ==================================================
 
 function distanceKey(s) {
-  return String(s)
-    .trim()
-    .toLowerCase()
-    .replace(/\s+/g, '')
-    .replace(/,/g, '.');
+  return String(s).trim().toLowerCase().replace(/\s+/g, '').replace(/,/g, '.');
 }
 
 function supplementRows() {
   const standard = $('distance').value.trim();
   const hm = $('elevation').value.trim();
 
-  const validHM =
-    hm !== '' &&
-    Number.isInteger(Number(hm)) &&
-    Number(hm) >= 0;
+  const validHM = hm !== '' && Number.isInteger(Number(hm)) && Number(hm) >= 0;
 
   let changed = 0;
 
@@ -295,9 +281,7 @@ function parseHTML(source) {
 
   const doc = template.content;
 
-  const title = formatEventTitle(
-    doc.querySelector('title')?.textContent || ''
-  );
+  const title = formatEventTitle(doc.querySelector('title')?.textContent || '');
 
   const link =
     [...doc.querySelectorAll('a[href]')]
@@ -473,14 +457,10 @@ function pdfColumns(items) {
   // Auch aus mehreren PDF-Textbestandteilen bestehende
   // Überschriften (z. B. "Team / Verein") berücksichtigen.
 
-  for (let i = 0; i < items.length;) {
+  for (let i = 0; i < items.length; ) {
     let found = null;
 
-    for (
-      let count = Math.min(4, items.length - i);
-      count >= 1;
-      count--
-    ) {
+    for (let count = Math.min(4, items.length - i); count >= 1; count--) {
       const group = items.slice(i, i + count);
 
       const label = clean(group.map((t) => t.s).join(' '));
@@ -510,8 +490,9 @@ function pdfColumns(items) {
   // Wenn mehrere Zeitspalten vorhanden sind,
   // Nettozeit bevorzugen.
 
-  const preferred = ['net', 'raceTime', 'gross']
-    .find((k) => columns.some((c) => c.k === k));
+  const preferred = ['net', 'raceTime', 'gross'].find((k) =>
+    columns.some((c) => c.k === k)
+  );
 
   for (const c of columns) {
     if (['net', 'raceTime', 'gross'].includes(c.k)) {
@@ -522,8 +503,9 @@ function pdfColumns(items) {
   }
 
   if (
-    !['overall', 'number', 'name', 'time']
-      .every((k) => columns.some((c) => c.k === k))
+    !['overall', 'number', 'name', 'time'].every((k) =>
+      columns.some((c) => c.k === k)
+    )
   ) {
     return [];
   }
@@ -545,21 +527,14 @@ function pdfCells(items, columns) {
     // Das gilt auch für Zeiten mit Nachkommastellen.
 
     const timeColumn = columns
-      .filter(
-        (c) =>
-          c.isTime &&
-          Math.abs(c.right - t.right) <= 3
-      )
+      .filter((c) => c.isTime && Math.abs(c.right - t.right) <= 3)
       .sort(
-        (a, b) =>
-          Math.abs(a.right - t.right) -
-          Math.abs(b.right - t.right)
+        (a, b) => Math.abs(a.right - t.right) - Math.abs(b.right - t.right)
       )[0];
 
     let c =
       timeColumn &&
-      /^(?:\d*[:.,]\d+|\d+:\d{2}(?::\d{2})?(?:[,.]\d+)?|\d+)$/
-        .test(clean(t.s))
+      /^(?:\d*[:.,]\d+|\d+:\d{2}(?::\d{2})?(?:[,.]\d+)?|\d+)$/.test(clean(t.s))
         ? timeColumn
         : null;
 
@@ -567,9 +542,7 @@ function pdfCells(items, columns) {
     // Kanten zuordnen.
 
     if (!c) {
-      c = columns
-        .filter((col) => col.x <= t.x + 3)
-        .at(-1);
+      c = columns.filter((col) => col.x <= t.x + 3).at(-1);
     }
 
     if (c && c.k !== 'ignore' && c.k !== 'nation') {
@@ -578,9 +551,7 @@ function pdfCells(items, columns) {
   }
 
   return Object.fromEntries(
-    Object.entries(cells).map(
-      ([k, parts]) => [k, pdfJoin(parts)]
-    )
+    Object.entries(cells).map(([k, parts]) => [k, pdfJoin(parts)])
   );
 }
 
@@ -609,8 +580,7 @@ async function parsePDF(file) {
   let listType = '';
   let pending = null;
 
-  const timePattern =
-    /^\d+:\d{2}(?::\d{2})?(?:[,.]\d+)?$/;
+  const timePattern = /^\d+:\d{2}(?::\d{2})?(?:[,.]\d+)?$/;
 
   try {
     for (let i = 1; i <= pdf.numPages; i++) {
@@ -624,9 +594,7 @@ async function parsePDF(file) {
       for (const l of lines) {
         const { items } = l;
 
-        const text = clean(
-          items.map((t) => t.s).join(' ')
-        );
+        const text = clean(items.map((t) => t.s).join(' '));
 
         // ------------------------------------------
         // Veranstaltungsname
@@ -703,22 +671,15 @@ async function parsePDF(file) {
         if (pending) {
           if (rank(cells.overall)) {
             pending = null;
-          } else if (
-            pending.page < i &&
-            pending.page === i - 1
-          ) {
-            if (
-              cells.number &&
-              cells.number === pending.cells.number
-            ) {
+          } else if (pending.page < i && pending.page === i - 1) {
+            if (cells.number && cells.number === pending.cells.number) {
               pending.confirmed = true;
             }
 
             if (
               pending.confirmed &&
               timePattern.test(cells.time || '') &&
-              (!cells.number ||
-                cells.number === pending.cells.number) &&
+              (!cells.number || cells.number === pending.cells.number) &&
               !cells.name &&
               !cells.club
             ) {
@@ -744,20 +705,14 @@ async function parsePDF(file) {
             previousRow &&
             previousY - l.y <= 14 &&
             keys.length &&
-            keys.every(
-              (k) => k === 'name' || k === 'club'
-            )
+            keys.every((k) => k === 'name' || k === 'club')
           ) {
             if (cells.name) {
-              previousRow.name = clean(
-                previousRow.name + ' ' + cells.name
-              );
+              previousRow.name = clean(previousRow.name + ' ' + cells.name);
             }
 
             if (cells.club) {
-              previousRow.club = clean(
-                previousRow.club + ' ' + cells.club
-              );
+              previousRow.club = clean(previousRow.club + ' ' + cells.club);
             }
 
             previousY = l.y;
@@ -771,12 +726,7 @@ async function parsePDF(file) {
         // Unvollständige Ergebniszeile am Seitenende
         // für die nächste Seite zwischenspeichern.
 
-        if (
-          cells.name &&
-          rank(cells.number) &&
-          !cells.time &&
-          l.y < 100
-        ) {
+        if (cells.name && rank(cells.number) && !cells.time && l.y < 100) {
           pending = {
             cells,
             page: i,
@@ -808,10 +758,7 @@ async function parsePDF(file) {
 
           time: time(cells.time),
 
-          ak: (cells.ak || '').replace(
-            /^([MW])\s+(\d+)$/i,
-            '$1$2'
-          ),
+          ak: (cells.ak || '').replace(/^([MW])\s+(\d+)$/i, '$1$2'),
 
           akrank: rank(cells.akrank),
 
@@ -882,21 +829,14 @@ async function runImport() {
   $('import').disabled = true;
 
   try {
-    if (
-      !$('clubs').value.trim() &&
-      !$('names').value.trim()
-    ) {
-      throw Error(
-        'Bitte mindestens einen Vereinsnamen oder Namen eingeben.'
-      );
+    if (!$('clubs').value.trim() && !$('names').value.trim()) {
+      throw Error('Bitte mindestens einen Vereinsnamen oder Namen eingeben.');
     }
 
     const files = [...$('html').files];
 
     if (!files.length) {
-      throw Error(
-        'Bitte HTML- oder PDF-Dateien auswählen.'
-      );
+      throw Error('Bitte HTML- oder PDF-Dateien auswählen.');
     }
 
     const sources = [];
@@ -908,10 +848,7 @@ async function runImport() {
     for (let i = 0; i < files.length; i++) {
       const f = files[i];
 
-      log(
-        `Lese Datei ${i + 1} von ${files.length}:\n` +
-        f.name
-      );
+      log(`Lese Datei ${i + 1} von ${files.length}:\n` + f.name);
 
       try {
         let a;
@@ -974,14 +911,8 @@ async function runImport() {
       // HTML-Listen mit einem anderen Listentyp
       // werden nicht übernommen.
 
-      if (
-        a.format === 'HTML' &&
-        a.listType &&
-        norm(a.listType) !== 'gesamt'
-      ) {
-        messages.push(
-          name + ': Bitte Listentyp „Gesamt“ wählen.'
-        );
+      if (a.format === 'HTML' && a.listType && norm(a.listType) !== 'gesamt') {
+        messages.push(name + ': Bitte Listentyp „Gesamt“ wählen.');
 
         continue;
       }
@@ -989,14 +920,8 @@ async function runImport() {
       // Keine unterschiedlichen Veranstaltungen
       // in einer Ergebnistabelle vermischen.
 
-      if (
-        title &&
-        a.title &&
-        norm(a.title) !== norm(title)
-      ) {
-        messages.push(
-          name + ': Andere Veranstaltung – übersprungen.'
-        );
+      if (title && a.title && norm(a.title) !== norm(title)) {
+        messages.push(name + ': Andere Veranstaltung – übersprungen.');
 
         continue;
       }
@@ -1052,9 +977,7 @@ async function runImport() {
         }
       }
 
-      messages.push(
-        name + ': ' + a.all.length + ' erkannte Ergebniszeilen.'
-      );
+      messages.push(name + ': ' + a.all.length + ' erkannte Ergebniszeilen.');
     }
 
     if (current !== importVersion) {
@@ -1098,13 +1021,11 @@ async function runImport() {
         ' Treffer.';
 
       if (containsPDF) {
-        summary +=
-          '\n\nPDF-Daten und Platzierungen bitte sorgfältig prüfen.';
+        summary += '\n\nPDF-Daten und Platzierungen bitte sorgfältig prüfen.';
       }
     } else {
       summary +=
-        '\n\nKeine Daten übernommen; ' +
-        'vorhandene Tabelle bleibt erhalten.';
+        '\n\nKeine Daten übernommen; ' + 'vorhandene Tabelle bleibt erhalten.';
     }
 
     log(summary);
@@ -1306,17 +1227,14 @@ function output() {
     const style =
       'background:' +
       (i % 2 ? '#fff' : '#ececec') +
-      ($('podium').checked &&
-      [1, 2, 3].includes(Number(r.akrank))
+      ($('podium').checked && [1, 2, 3].includes(Number(r.akrank))
         ? ';font-weight:bold'
         : '');
 
     html.push(`    <tr style="${style}">`);
 
     fields.forEach((k) => {
-      html.push(
-        `      <td style="padding:7px">${esc(r[k] || '–')}</td>`
-      );
+      html.push(`      <td style="padding:7px">${esc(r[k] || '–')}</td>`);
     });
 
     html.push('    </tr>');
@@ -1394,9 +1312,7 @@ function output() {
   // Vorschau mit Veranstaltungstitel
 
   $('preview').innerHTML =
-    ($('title').value.trim()
-      ? '<h4>' + esc($('title').value) + '</h4>'
-      : '') +
+    ($('title').value.trim() ? '<h4>' + esc($('title').value) + '</h4>' : '') +
     formattedHTML;
 
   // HTML-Code ohne Veranstaltungstitel
@@ -1425,14 +1341,12 @@ $('copy').onclick = async () => {
   try {
     await navigator.clipboard.writeText($('code').value);
 
-    $('copy').innerHTML =
-      '<i class="fa-solid fa-check"></i> HTML kopiert';
+    $('copy').innerHTML = '<i class="fa-solid fa-check"></i> HTML kopiert';
 
     clearTimeout(copyTimer);
 
     copyTimer = setTimeout(() => {
-      $('copy').innerHTML =
-        '<i class="fa-solid fa-copy"></i> HTML kopieren';
+      $('copy').innerHTML = '<i class="fa-solid fa-copy"></i> HTML kopieren';
     }, 1500);
   } catch {
     $('code').focus();
@@ -1456,13 +1370,7 @@ $('reset').onclick = () => {
 
   $('html').value = '';
 
-  for (const id of [
-    'title',
-    'distance',
-    'elevation',
-    'tags',
-    'links',
-  ]) {
+  for (const id of ['title', 'distance', 'elevation', 'tags', 'links']) {
     $(id).value = '';
   }
 
@@ -1472,8 +1380,7 @@ $('reset').onclick = () => {
 
   clearTimeout(copyTimer);
 
-  $('copy').innerHTML =
-    '<i class="fa-solid fa-copy"></i> HTML kopieren';
+  $('copy').innerHTML = '<i class="fa-solid fa-copy"></i> HTML kopieren';
 
   render();
 

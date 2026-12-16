@@ -14,7 +14,47 @@
     />
   </head>
 
-  <body>
+  <body class="extractor-page">
+    <!-- Navigation -->
+
+    <nav class="extractor-navigation" aria-label="Running navigation">
+      <!-- HOME -->
+
+      <a href="/" class="nav-main-link">
+        <i class="fa-solid fa-house" aria-hidden="true"></i>
+        <span>HOME</span>
+      </a>
+
+      <!-- RUNNING -->
+
+      <a href="/running/" class="nav-main-link nav-running">
+        <i class="fa-solid fa-person-running" aria-hidden="true"></i>
+        <span>RUNNING</span>
+      </a>
+
+      <!-- RUNNING SUBSECTIONS -->
+
+      <div class="nav-subsections">
+        <a href="/running/#results" class="nav-current" aria-current="location">
+          <i class="fa-solid fa-list-ol" aria-hidden="true"></i>
+
+          <span>
+            RESULT<br />
+            EXTRACTION
+          </span>
+        </a>
+
+        <a href="/running/#courses">
+          <i class="fa-regular fa-map" aria-hidden="true"></i>
+
+          <span>
+            RUNNING<br />
+            COURSES
+          </span>
+        </a>
+      </div>
+    </nav>
+
     <main>
       <h1 class="main-title">
         <a

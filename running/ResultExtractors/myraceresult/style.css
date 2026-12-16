@@ -550,3 +550,150 @@ tbody tr:nth-child(even) {
     padding: 10px 14px;
   }
 }
+
+/* =========================================
+   Navigation for the result extraction pages
+   ========================================= */
+
+.extractor-navigation {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+
+  width: 120px;
+  overflow-y: auto;
+
+  background: #222;
+  color: #ddd;
+
+  font-family: Montserrat, sans-serif;
+  text-align: center;
+}
+
+.extractor-navigation,
+.extractor-navigation * {
+  box-sizing: border-box;
+}
+
+.extractor-navigation a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.extractor-navigation .nav-main-link {
+  padding: 18px 6px;
+  font-size: 12px;
+}
+
+.extractor-navigation .nav-main-link i {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 32px;
+}
+
+.extractor-navigation .nav-main-link:hover {
+  background: #000;
+  color: #fff;
+}
+
+/* RUNNING is the parent section */
+
+.extractor-navigation .nav-running {
+  background: #000;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Links to the sections of the running page */
+
+.extractor-navigation .nav-subsections {
+  margin: 12px 0 12px 15px;
+  padding-left: 5px;
+  border-left: 1px solid #666;
+}
+
+.extractor-navigation .nav-subsections a {
+  padding: 16px 3px;
+  color: #ccc;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.extractor-navigation .nav-subsections a i {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 24px;
+}
+
+.extractor-navigation .nav-subsections a:hover {
+  background: #000;
+  color: #fff;
+}
+
+/* Indicates the section containing the current page */
+
+.extractor-navigation .nav-subsections a.nav-current {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Space for the menu on the left */
+
+body.extractor-page {
+  padding-left: 120px;
+}
+
+/* Mobile: navigation becomes a bar at the top */
+
+@media (max-width: 600px) {
+  .extractor-navigation {
+    right: 0;
+    bottom: auto;
+    width: 100%;
+    overflow: visible;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .extractor-navigation .nav-main-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 56px;
+    padding: 8px 3px;
+
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .extractor-navigation .nav-main-link i,
+  .extractor-navigation .nav-subsections a i {
+    display: none;
+  }
+
+  .extractor-navigation .nav-subsections {
+    display: contents;
+  }
+
+  .extractor-navigation .nav-subsections a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 56px;
+    padding: 8px 3px;
+
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  body.extractor-page {
+    padding-top: 56px;
+    padding-left: 0;
+  }
+}
