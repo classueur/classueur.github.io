@@ -35,3 +35,43 @@ body, h1, h2, h3, h4, h5, h6 {
 .section-divider {
   width: 200px;
 }
+
+
+/* Footer */
+
+.site-footer {
+  margin-top: 60px;
+  padding: 0 24px 24px;
+  background: #222;
+  color: #f0f0f0;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.site-footer hr {
+  margin: 0 0 20px;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.site-footer p {
+  margin: 0 0 8px;
+}
+
+.site-footer-links {
+  margin-top: 12px;
+}
+
+.site-footer-links a {
+  color: #f0f0f0;
+  text-decoration: none;
+}
+
+.site-footer-links a:hover {
+  text-decoration: underline;
+}
+
+.site-footer-links i {
+  margin-right: 4px;
+}
