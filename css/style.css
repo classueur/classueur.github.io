@@ -75,3 +75,10 @@ body, h1, h2, h3, h4, h5, h6 {
 .site-footer-links i {
   margin-right: 4px;
 }
+
+/* Homepage: extend the footer across the padding of #main */
+
+#main > .site-footer {
+  margin-left: -24px;
+  margin-right: -24px;
+}
