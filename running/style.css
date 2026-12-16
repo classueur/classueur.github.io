@@ -1,0 +1,333 @@
+/* ==================================================
+   RUNNING PAGE
+   Caroline Lassueur
+   ================================================== */
+
+
+/* ==================================================
+   SIDEBAR NAVIGATION
+   ================================================== */
+
+.running-sidebar {
+  width: 120px;
+  background: #222222;
+}
+
+.running-sidebar .running-active {
+  background: #000000;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+
+/* ==================================================
+   SUBORDINATE NAVIGATION ITEMS
+   ================================================== */
+
+.running-subnav {
+  margin: 12px 0 12px 15px;
+  padding-left: 5px;
+  border-left: 1px solid #666666;
+}
+
+.running-sidebar .running-subnav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 16px 3px;
+
+  color: #cccccc;
+  text-decoration: none;
+  text-align: center;
+
+  font-size: 11px;
+  line-height: 1.5;
+
+  transition: background-color 0.2s ease,
+              color 0.2s ease;
+}
+
+.running-subnav a i {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.running-sidebar .running-subnav a:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
+
+/* ==================================================
+   MOBILE NAVIGATION
+   ================================================== */
+
+.running-mobile-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: #222222;
+}
+
+.running-mobile-grid a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+  padding: 8px 3px;
+
+  color: #dddddd;
+  text-align: center;
+  text-decoration: none;
+
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.running-mobile-grid a.running-active {
+  background: #000000;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.running-mobile-grid a:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
+
+/* ==================================================
+   MAIN TITLE
+   ================================================== */
+
+.running-header {
+  padding: 40px 0 0;
+  margin-bottom: 0;
+}
+
+.running-header .running-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 64px;
+  font-weight: 400;
+  letter-spacing: 6px;
+  margin: 0;
+}
+
+
+/* ==================================================
+   SECTION HEADINGS AND FULL-WIDTH DIVIDERS
+   ================================================== */
+
+#results h2,
+#courses h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+  margin-bottom: 16px;
+}
+
+#results .section-divider,
+#courses .section-divider {
+  display: block;
+
+  width: 100%;
+  max-width: none;
+  height: 0;
+
+  border: 0;
+  border-top: 1px solid #888888;
+
+  margin: 0 0 24px;
+
+  opacity: 1;
+}
+
+
+/* ==================================================
+   RESULT EXTRACTION GRID
+   ================================================== */
+
+#results .result-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 18px;
+  align-items: stretch;
+
+  margin-top: 28px;
+}
+
+
+/* ==================================================
+   INDIVIDUAL RESULT EXTRACTION CARDS
+   ================================================== */
+
+#results .result-grid .result-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  box-sizing: border-box;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 235px;
+
+  background: #181818;
+  border: 1px solid #444444;
+  border-radius: 8px;
+
+  padding: 22px 18px;
+  margin: 0;
+
+  text-align: left;
+  text-decoration: none;
+
+  color: #aaaaaa;
+  cursor: default;
+
+  transition: background-color 0.2s ease,
+              border-color 0.2s ease;
+}
+
+#results .result-grid .result-card:hover {
+  background: #222222;
+  border-color: #777777;
+}
+
+
+/* ==================================================
+   CARD ICONS
+   ================================================== */
+
+#results .result-card .result-card-icon {
+  display: block;
+
+  font-size: 32px;
+  color: #eeeeee;
+
+  margin-bottom: 18px;
+}
+
+
+/* ==================================================
+   CARD TITLES
+   ================================================== */
+
+#results .result-card .result-card-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.4;
+
+  color: #eeeeee;
+  text-decoration: none;
+
+  margin: 0 0 12px;
+}
+
+
+/* ==================================================
+   CARD DESCRIPTIONS
+   ================================================== */
+
+#results .result-card .result-card-description {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+
+  color: #aaaaaa;
+  text-decoration: none;
+
+  margin: 0 0 20px;
+}
+
+
+/* ==================================================
+   OPEN TOOL LINKS
+   ================================================== */
+
+#results .result-card a.result-tool-link {
+  display: inline-block;
+
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+
+  color: #eeeeee;
+
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  margin-top: auto;
+  padding-top: 8px;
+
+  cursor: pointer;
+}
+
+#results .result-card a.result-tool-link:hover {
+  color: #ffffff;
+  opacity: 0.75;
+}
+
+
+/* ==================================================
+   MEDIUM-SIZED SCREENS
+   ================================================== */
+
+@media (min-width: 601px) and (max-width: 900px) {
+
+  #results .result-grid {
+    gap: 12px;
+  }
+
+  #results .result-grid .result-card {
+    padding: 18px 12px;
+  }
+
+  #results .result-card .result-card-title {
+    font-size: 18px;
+  }
+
+}
+
+
+/* ==================================================
+   MOBILE DISPLAY
+   ================================================== */
+
+@media (max-width: 600px) {
+
+  .running-header {
+    padding-top: 55px;
+  }
+
+  .running-header .running-title {
+    font-size: 42px;
+    letter-spacing: 4px;
+  }
+
+  #results,
+  #courses {
+    scroll-margin-top: 50px;
+  }
+
+  #results .result-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  #results .result-grid .result-card {
+    min-height: 0;
+    padding: 22px;
+  }
+
+  #results .result-card .result-card-title {
+    font-size: 22px;
+  }
+
+}
