@@ -276,6 +276,12 @@
         mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='5' cy='18' r='3'/%3E%3Ccircle cx='19' cy='6' r='3'/%3E%3Cpath d='M8 18h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8'/%3E%3C/svg%3E");
       }
     </style>
+    <!-- Other metadata and stylesheets -->
+
+    <!-- Shared website styles, including the footer -->
+    <link rel="stylesheet" href="/css/style.css" />
+
+    <!-- Parkrun page styles -->
     <link rel="stylesheet" href="styleParkrun.css" />
 
     <!-- Font Awesome icons -->
@@ -453,6 +459,45 @@
         <textarea id="otherHtml" readonly rows="12"></textarea>
       </section>
     </main>
+
+    <!-- Footer -->
+
+    <footer class="site-footer">
+      <br />
+
+      <div class="site-footer-content">
+        <p>© 2026 Caroline Lassueur</p>
+
+        <p class="w3-medium">
+          Erstellt mit HTML 5, CSS 3, JavaScript,
+          <a
+            href="https://www.w3schools.com/w3css/default.asp"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w3-hover-text-green"
+            >w3.css</a
+          >
+          und Font Awesome
+        </p>
+
+        <p class="site-footer-links">
+          <a href="/imprint.html">
+            <i class="fa-solid fa-gavel" aria-hidden="true"></i>
+            Impressum
+          </a>
+
+          <span aria-hidden="true"> | </span>
+
+          <a href="/dataprotection.html">
+            <i class="fa-solid fa-shield" aria-hidden="true"></i>
+            Datenschutz
+          </a>
+        </p>
+      </div>
+    </footer>
+
+    <!-- End footer -->
+
     <script src="app.js"></script>
   </body>
 </html>
