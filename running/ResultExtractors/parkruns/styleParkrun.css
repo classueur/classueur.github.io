@@ -1,12 +1,12 @@
 * {
-  box-sizing: border-box;
+  box-sizing: border-box
 }
 
 body {
   margin: 0;
   background: #f4f4f4;
   color: #252525;
-  font: 15px system-ui, sans-serif;
+  font: 15px system-ui, sans-serif
 }
 
 main {
@@ -14,29 +14,29 @@ main {
   margin: 32px auto;
   background: white;
   padding: 32px;
-  border-radius: 10px;
+  border-radius: 10px
 }
 
 header {
   color: #b51d2b;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 1px
 }
 
 h1 {
   font-size: 32px;
-  margin: 12px 0;
+  margin: 12px 0
 }
 
 h2 {
   font-size: 19px;
-  margin-top: 28px;
+  margin-top: 28px
 }
 
 .actions {
   display: flex;
   gap: 10px;
-  flex-wrap: wrap;
+  flex-wrap: wrap
 }
 
 button {
@@ -45,45 +45,45 @@ button {
   border-radius: 6px;
   background: white;
   cursor: pointer;
-  font: inherit;
+  font: inherit
 }
 
 button:first-child {
   background: #b51d2b;
   color: white;
-  border-color: #b51d2b;
+  border-color: #b51d2b
 }
 
 button:disabled {
-  opacity: 0.45;
-  cursor: default;
+  opacity: .45;
+  cursor: default
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 14px
 }
 
 th,
 td {
   padding: 8px;
-  text-align: center;
+  text-align: center
 }
 
 th {
   background: #333;
   color: white;
-  font-weight: normal;
+  font-weight: normal
 }
 
 td:first-child,
 th:first-child {
-  text-align: left;
+  text-align: left
 }
 
 tbody tr:nth-child(odd) {
-  background: #ececec;
+  background: #ececec
 }
 
 textarea,
@@ -93,12 +93,13 @@ pre {
   background: #fafafa;
   border: 1px solid #ddd;
   border-radius: 5px;
-  white-space: pre-wrap;
+  white-space: pre-wrap
 }
 
 #status {
-  font-weight: 600;
+  font-weight: 600
 }
+
 
 input {
   font: inherit;
@@ -106,57 +107,56 @@ input {
   border: 1px solid #ccc;
   border-radius: 6px;
   flex: 1;
-  min-width: 220px;
+  min-width: 220px
 }
 
 a {
-  color: #a51d2b;
+  color: #a51d2b
 }
 
 #extraList li {
-  margin: 8px 0;
+  margin: 8px 0
 }
 
 #extraList button {
   padding: 4px 8px;
-  font-size: 12px;
+  font-size: 12px
 }
 
 #extraStatus {
-  font-size: 13px;
+  font-size: 13px
 }
 
-/* Tabellen der anderen parkrun-Standorte */
 
 .parkruns-table .parkruns-header td {
   background: #333;
   color: white;
-  font-weight: normal;
+  font-weight: normal
 }
 
 .parkruns-table tbody tr:not(.parkruns-header):nth-child(even) {
-  background: #ececec;
+  background: #ececec
 }
 
-.parkruns-table td:nth-last-child(-n + 3) {
-  text-align: center;
+.parkruns-table td:nth-last-child(-n+3) {
+  text-align: center
 }
 
-/* Fortschrittsanzeige */
+
 
 .update-row {
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  flex-wrap: wrap;
+  flex-wrap: wrap
 }
 
 .update-row #run {
-  flex: none;
+  flex: none
 }
 
 .update-row #run:disabled {
-  opacity: 0.85;
+  opacity: .85
 }
 
 .update-row aside {
@@ -166,49 +166,49 @@ a {
   border: 1px solid #efd4b4;
   border-radius: 8px;
   padding: 12px;
-  color: #75451f;
+  color: #75451f
 }
 
 .activity-heading {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-size: 14px;
+  font-size: 14px
 }
 
 #activityProgress {
   width: 100%;
   height: 8px;
   accent-color: #d88b36;
-  margin: 10px 0;
+  margin: 10px 0
 }
 
 #activityLog {
   max-height: 180px;
   overflow: auto;
   font: 12px/1.6 system-ui, sans-serif;
-  overflow-wrap: anywhere;
+  overflow-wrap: anywhere
 }
 
 #activityLog .warning {
-  color: #a32626;
+  color: #a32626
 }
 
 #activityLog .ok {
-  color: #42603c;
+  color: #42603c
 }
 
-#activity[data-state='done'] {
+#activity[data-state="done"] {
   background: #edf5eb;
   border-color: #cddfc7;
-  color: #355333;
+  color: #355333
 }
 
-#activity[data-state='warning'] {
-  background: #fff1df;
+#activity[data-state="warning"] {
+  background: #fff1df
 }
 
-#activity[data-state='running'] #activityTitle:before {
+#activity[data-state="running"] #activityTitle:before {
   content: '';
   display: inline-block;
   width: 10px;
@@ -217,41 +217,68 @@ a {
   border-right-color: transparent;
   border-radius: 50%;
   margin-right: 8px;
-  animation: activity-spin 0.8s linear infinite;
+  animation: activity-spin .8s linear infinite
 }
 
 @keyframes activity-spin {
   to {
-    transform: rotate(360deg);
+    transform: rotate(360deg)
   }
+
+
 }
 
-@media (prefers-reduced-motion: reduce) {
-  #activity[data-state='running'] #activityTitle:before {
-    animation: none;
+@media(prefers-reduced-motion:reduce) {
+  #activity[data-state="running"] #activityTitle:before {
+    animation: none
   }
+
+
 }
 
-/* Hinweis zur Webversion */
+
 
 .notice {
   padding: 14px 16px;
-  background: #fff3dc;
-  border-left: 4px solid #d88b36;
+  background: #fce8e8;
+  border-left: 4px solid #b51d2b;
   border-radius: 4px;
   line-height: 1.5;
+  margin-bottom: 24px;
 }
 
-/* Kleine Bildschirme */
 
-@media (max-width: 600px) {
+@media(max-width:600px) {
   main {
     margin: 0;
-    padding: 20px;
+    padding: 20px
   }
 
   table {
     display: block;
-    overflow-x: auto;
+    overflow-x: auto
   }
+
+
+}
+
+
+/* Seewoog: Symbole für parkrun und Strecke */
+.seewoog-course .fa-solid {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -.12em;
+  background: currentColor;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center
+}
+
+.seewoog-course .fa-link {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2'/%3E%3C/svg%3E")
+}
+
+.seewoog-course .fa-route {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='5' cy='18' r='3'/%3E%3Ccircle cx='19' cy='6' r='3'/%3E%3Cpath d='M8 18h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8'/%3E%3C/svg%3E")
 }
