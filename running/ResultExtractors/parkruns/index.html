@@ -1,114 +1,348 @@
 <!DOCTYPE html>
 <html lang="de">
   <head>
-    <meta charset="UTF-8" />
-
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>TSG 1861 KL Parkrun Results</title>
+    <style>
+* {
+  box-sizing: border-box
+}
 
-    <link rel="stylesheet" href="styleParkrun.css" />
+body {
+  margin: 0;
+  background: #f4f4f4;
+  color: #252525;
+  font: 15px system-ui, sans-serif
+}
+
+main {
+  max-width: 1000px;
+  margin: 32px auto;
+  background: white;
+  padding: 32px;
+  border-radius: 10px
+}
+
+header {
+  color: #b51d2b;
+  font-weight: 700;
+  letter-spacing: 1px
+}
+
+h1 {
+  font-size: 32px;
+  margin: 12px 0
+}
+
+h2 {
+  font-size: 19px;
+  margin-top: 28px
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap
+}
+
+button {
+  padding: 12px 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: white;
+  cursor: pointer;
+  font: inherit
+}
+
+button:first-child {
+  background: #b51d2b;
+  color: white;
+  border-color: #b51d2b
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: default
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px
+}
+
+th,
+td {
+  padding: 8px;
+  text-align: center
+}
+
+th {
+  background: #333;
+  color: white;
+  font-weight: normal
+}
+
+td:first-child,
+th:first-child {
+  text-align: left
+}
+
+tbody tr:nth-child(odd) {
+  background: #ececec
+}
+
+textarea,
+pre {
+  width: 100%;
+  padding: 12px;
+  background: #fafafa;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  white-space: pre-wrap
+}
+
+#status {
+  font-weight: 600
+}
+
+
+input {
+  font: inherit;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  flex: 1;
+  min-width: 220px
+}
+
+a {
+  color: #a51d2b
+}
+
+#extraList li {
+  margin: 8px 0
+}
+
+#extraList button {
+  padding: 4px 8px;
+  font-size: 12px
+}
+
+#extraStatus {
+  font-size: 13px
+}
+
+
+.parkruns-table .parkruns-header td {
+  background: #333;
+  color: white;
+  font-weight: normal
+}
+
+.parkruns-table tbody tr:not(.parkruns-header):nth-child(even) {
+  background: #ececec
+}
+
+.parkruns-table td:nth-last-child(-n+3) {
+  text-align: center
+}
+
+
+
+.update-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap
+}
+
+.update-row #run {
+  flex: none
+}
+
+.update-row #run:disabled {
+  opacity: .85
+}
+
+.update-row aside {
+  flex: 1;
+  min-width: min(100%, 300px);
+  background: #fff1df;
+  border: 1px solid #efd4b4;
+  border-radius: 8px;
+  padding: 12px;
+  color: #75451f
+}
+
+.activity-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px
+}
+
+#activityProgress {
+  width: 100%;
+  height: 8px;
+  accent-color: #d88b36;
+  margin: 10px 0
+}
+
+#activityLog {
+  max-height: 180px;
+  overflow: auto;
+  font: 12px/1.6 system-ui, sans-serif;
+  overflow-wrap: anywhere
+}
+
+#activityLog .warning {
+  color: #a32626
+}
+
+#activityLog .ok {
+  color: #42603c
+}
+
+#activity[data-state="done"] {
+  background: #edf5eb;
+  border-color: #cddfc7;
+  color: #355333
+}
+
+#activity[data-state="warning"] {
+  background: #fff1df
+}
+
+#activity[data-state="running"] #activityTitle:before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #d88b36;
+  border-right-color: transparent;
+  border-radius: 50%;
+  margin-right: 8px;
+  animation: activity-spin .8s linear infinite
+}
+
+@keyframes activity-spin {
+  to {
+    transform: rotate(360deg)
+  }
+
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+  #activity[data-state="running"] #activityTitle:before {
+    animation: none
+  }
+
+
+}
+
+
+
+.notice {
+  padding: 14px 16px;
+  background: #fce8e8;
+  border-left: 4px solid #b51d2b;
+  border-radius: 4px;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+
+@media(max-width:600px) {
+  main {
+    margin: 0;
+    padding: 20px
+  }
+
+  table {
+    display: block;
+    overflow-x: auto
+  }
+
+
+}
+
+
+/* Seewoog: Symbole für parkrun und Strecke */
+.seewoog-course .fa-solid {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -.12em;
+  background: currentColor;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center
+}
+
+.seewoog-course .fa-link {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2'/%3E%3C/svg%3E")
+}
+
+.seewoog-course .fa-route {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='5' cy='18' r='3'/%3E%3Ccircle cx='19' cy='6' r='3'/%3E%3Cpath d='M8 18h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8'/%3E%3C/svg%3E")
+}
+
+    </style>
+    <link rel="stylesheet" href="styleParkrun.css?v=3.18">
   </head>
-
   <body>
     <main>
-      <!-- Header -->
-
       <header>TSG KAISERSLAUTERN · LAUFABTEILUNG</header>
-
       <h1>TSG 1861 Kaiserslautern: Parkrun Results</h1>
-
       <p>Bestleistungen abrufen, vergleichen und exportieren.</p>
-
-      <!-- Hinweis -->
-
-      <p class="notice">
-        <strong>Hinweis:</strong>
-        Der direkte automatische Abruf funktioniert auf einer normalen Webseite
-        möglicherweise nicht, da parkrun den browserübergreifenden Zugriff
-        beschränken kann. In diesem Fall können Sie gespeicherte HTML-Profile
-        unten importieren. Die Webseite und die Chrome-Erweiterung speichern
-        ihre Daten getrennt.
-      </p>
-
-      <!-- Aktualisierung und Fortschritt -->
-
+      <div class="notice">
+        <p>
+          <strong>Hinweis:</strong> Diese Seite dient zur Veranschaulichung des Tools. Ein automatischer Abruf von parkrun-Ergebnissen ist hier unter Berücksichtigung der Zugangs- und Datenschutzrichtlinien von parkrun nicht verfügbar.</p>
+        <p>Sie können das Tool testen, indem Sie die gespeicherten HTML-Dateien der Ergebnisseiten von <strong>bis zu zwei Läufer*innen</strong> hochladen.</p>
+        <p>Wenn Sie das vollständige Tool für Ihren Verein nutzen möchten:</p>
+        <ol>
+          <li>Beantragen Sie bei parkrun eine Genehmigung für den Zugriff auf die benötigten Ergebnisdaten Ihres Vereins – gegebenenfalls über die parkrun-API.</li>
+          <li>Kontaktieren Sie mich bezüglich der hierfür benötigten Browser-Erweiterung.</li>
+        </ol>
+      </div>
       <div class="update-row">
         <button id="run">Ergebnisse aktualisieren</button>
-
         <aside id="activity" data-state="idle">
           <div class="activity-heading">
-            <strong id="activityTitle" role="status">
-              Bereit zur Aktualisierung
-            </strong>
-
+            <strong id="activityTitle" role="status">Bereit zur Aktualisierung</strong>
             <span id="activityCount"></span>
           </div>
-
           <progress id="activityProgress" max="1" value="0"></progress>
-
-          <div id="activityLog" role="log" aria-live="polite" tabindex="0">
-            Noch keine Abfrage.
-          </div>
+          <div id="activityLog" role="log" aria-live="polite" tabindex="0">Noch keine Abfrage.</div>
         </aside>
       </div>
-
-      <!-- Läuferinnen und Läufer -->
-
       <section>
-        <h2>Läufer*innen</h2>
-
-        <p>
-          Läufer*innen können per parkrun-ID oder Profil-URL hinzugefügt werden.
-          Alternativ können gespeicherte HTML-Profile unten importiert werden.
-          Hinzugefügte Läufer*innen können jederzeit wieder entfernt werden.
-        </p>
-
+        <h2>LÄUFER*INNEN</h2>
+        <p>Läufer*innen können per parkrun-ID oder Profil-URL hinzugefügt werden. Alternativ können gespeicherte HTML-Profile unten importiert werden. Hinzugefügte Läufer*innen können jederzeit wieder entfernt werden.</p>
         <form id="extraForm" class="actions">
-          <input
-            id="extraInput"
-            required
-            placeholder="parkrun-ID oder Profil-URL"
-          />
-
+          <input id="extraInput" required placeholder="parkrun-ID oder Profil-URL">
           <button id="add">Hinzufügen</button>
         </form>
-
         <p id="extraStatus" role="status"></p>
-
         <ul id="extraList"></ul>
       </section>
-
-      <!-- Import gespeicherter HTML-Dateien -->
-
       <section>
-        <h2>HTML-Dateien importieren</h2>
-
-        <p>
-          Manuell gespeicherte Gesamtprofile (/all/) und standortspezifische
-          Profile auswählen. Verarbeitung lokal, ohne Netzwerkzugriff. Nur
-          Dateien verwenden, deren Nutzung erlaubt ist.
-        </p>
-
-        <input id="importFiles" type="file" accept=".html,.htm" multiple />
-
+        <h2>HTML-DATEIEN IMPORTIEREN</h2>
+        <p>Manuell gespeicherte Gesamtprofile (/all/) und standortspezifische Profile auswählen. Verarbeitung lokal, ohne Netzwerkzugriff. Nur Dateien verwenden, deren Nutzung erlaubt ist.</p>
+        <input id="importFiles" type="file" accept=".html,.htm" multiple>
         <button id="importRun">HTML importieren</button>
-
         <p id="importStatus" role="status"></p>
       </section>
-
       <p id="status" hidden></p>
-
-      <!-- Änderungen -->
-
-      <h2>Änderungen</h2>
-
+      <h2>ÄNDERUNGEN</h2>
       <pre id="changes">Noch keine Abfrage.</pre>
-
-      <!-- Seewoog -->
-
-      <h2>Ergebnisse Seewoog Parkruns</h2>
-
+      <h2>ERGEBNISSE SEEWOOG PARKRUNS</h2>
+      <p class="seewoog-course">
+        <a class="parkruns-link" target="_blank" rel="noopener noreferrer" href="https://www.parkrun.com.de/seewoog/groups/28497/"><i class="fa-solid fa-link" aria-hidden="true"></i> Seewoog Parkrun</a>, &nbsp;<a class="parkruns-link" href="https://www.alltrails.com/explore/map/seewoog-parkrun-b0928f2?u=m&amp;sh=m8mag7" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-route" aria-hidden="true"></i> Strecke</a>: 5,1 km, +90 HM
+      </p>
       <table>
         <thead>
           <tr>
@@ -119,49 +353,28 @@
             <th colspan="2">Beste Platzierung: M-F/GES</th>
           </tr>
         </thead>
-
         <tbody id="rows"></tbody>
       </table>
-
-      <h2>HTML code – Seewoog</h2>
-
+      <h2>HTML CODE – SEEWOOG</h2>
       <div class="actions">
         <button id="copy" disabled>HTML kopieren</button>
-
         <button id="csv" disabled>CSV herunterladen</button>
       </div>
-
       <textarea id="html" readonly rows="12"></textarea>
-
-      <!-- Andere parkruns -->
-
       <section>
-        <h2>Ergebnisse andere Parkruns</h2>
-
+        <h2>ERGEBNISSE ANDERE PARKRUNS</h2>
         <p id="otherStatus" hidden></p>
-
         <pre id="otherChanges"></pre>
-
-        <button id="otherOverride" hidden>
-          Unvollständigen Export freigeben
-        </button>
-
+        <button id="otherOverride" hidden>Unvollständigen Export freigeben</button>
         <table id="otherTable" class="parkruns-table"></table>
-
-        <h2>HTML code – andere Parkruns</h2>
-
+        <h2>HTML CODE – ANDERE PARKRUNS</h2>
         <div class="actions">
           <button id="otherCopy" disabled>HTML kopieren</button>
-
           <button id="otherCsv" disabled>CSV herunterladen</button>
         </div>
-
         <textarea id="otherHtml" readonly rows="12"></textarea>
       </section>
     </main>
-
-    <!-- JavaScript -->
-
     <script src="app.js"></script>
   </body>
 </html>
