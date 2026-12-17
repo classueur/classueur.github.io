@@ -1,744 +1,550 @@
 <!DOCTYPE html>
 <html lang="en">
+  <head>
+    <title>Homepage Caroline Lassueur</title>
 
-<head>
-  <title>Homepage Caroline Lassueur</title>
+    <meta charset="UTF-8" />
 
-  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
-  >
+    <!-- Stylesheets -->
 
-  <!-- Stylesheets -->
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css" />
 
-  <link
-    rel="stylesheet"
-    href="https://www.w3schools.com/w3css/5/w3.css"
-  >
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Montserrat"
+    />
 
-  <link
-    rel="stylesheet"
-    href="https://fonts.googleapis.com/css?family=Montserrat"
-  >
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
 
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-  >
+    <link rel="stylesheet" href="/css/style.css" />
 
-  <link rel="stylesheet" href="/css/style.css">
+    <!-- EmailJS -->
 
-  <!-- Language switch -->
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
 
-  <style>
-    /* Desktop sidebar */
+    <script>
+      (function () {
+        emailjs.init('NTKk1QP3D8yxttwLc');
+      })();
+    </script>
+  </head>
 
-    .home-sidebar {
-      display: flex !important;
-      flex-direction: column;
-      overflow-y: auto;
-    }
-
-    .language-switch {
-      margin: auto 14px 20px;
-      padding-top: 16px;
-      border-top: 1px solid #666;
-    }
-
-    .language-options {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 5px;
-    }
-
-    .language-options button {
-      min-width: 0;
-      min-height: 34px;
-      padding: 5px 2px;
-
-      border: 0;
-      border-radius: 4px;
-
-      background: transparent;
-      color: #ddd;
-
-      font: 700 12px Montserrat, sans-serif;
-      cursor: pointer;
-    }
-
-    .language-options button[aria-pressed="true"] {
-      background: #eee;
-      color: #171717;
-    }
-
-    .language-options button:focus-visible {
-      outline: 2px solid #fff;
-      outline-offset: 2px;
-    }
-
-    /* Mobile language switch */
-
-    .mobile-languages {
-      padding: 5px 12px 8px;
-      background: #222;
-    }
-
-    .mobile-languages .language-options {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-    }
-
-    @media (max-width: 600px) {
-      .home-sidebar {
-        display: none !important;
-      }
-
-      #main {
-        padding-top: 95px !important;
-      }
-    }
-  </style>
-
-  <!-- EmailJS -->
-
-  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
-
-  <script>
-    (function () {
-      emailjs.init("NTKk1QP3D8yxttwLc");
-    })();
-  </script>
-</head>
-
-
-<body class="w3-black">
-
-  <!-- ==================================================
+  <body class="w3-black homepage">
+    <!-- ==================================================
        SIDEBAR — DESKTOP
        ================================================== -->
 
-  <nav
-    class="w3-sidebar w3-bar-block w3-small w3-hide-small w3-center home-sidebar"
-    aria-label="Main navigation"
-    data-i18n-aria="nav_label"
-  >
-
-    <!-- Avatar -->
-
-    <img
-      src="/Dateien/CLassueurMTag.jpeg"
-      style="width:100%"
-      alt=""
+    <nav
+      class="w3-sidebar w3-bar-block w3-small w3-hide-small w3-center home-sidebar"
+      aria-label="Main navigation"
+      data-i18n-aria="nav_label"
     >
+      <!-- Avatar -->
 
-    <!-- Mathematics -->
-
-    <a
-      href="/maths/"
-      class="w3-bar-item w3-button w3-padding-large w3-hover-black"
-    >
-      <i
-        class="fa fa-subscript w3-xxlarge"
-        aria-hidden="true"
-      ></i>
-
-      <p data-i18n="menu_maths">MATHS</p>
-    </a>
-
-    <!-- Photos -->
-
-    <a
-      href="https://www.flickr.com/photos/caroandthebikasson2010/"
-      class="w3-bar-item w3-button w3-padding-large w3-hover-black"
-    >
-      <i
-        class="fa fa-camera-retro w3-xxlarge"
-        aria-hidden="true"
-      ></i>
-
-      <p data-i18n="menu_photos">PHOTOS</p>
-    </a>
-
-    <!-- Running -->
-
-    <a
-      href="/running/"
-      class="w3-bar-item w3-button w3-padding-large w3-hover-black"
-    >
-      <i
-        class="fa-solid fa-person-running w3-xxlarge"
-        aria-hidden="true"
-      ></i>
-
-      <p data-i18n="menu_running">RUNNING</p>
-    </a>
-
-    <!-- Contact -->
-
-    <a
-      href="#contact"
-      class="w3-bar-item w3-button w3-padding-large w3-hover-black"
-    >
-      <i
-        class="fa fa-envelope w3-xxlarge"
-        aria-hidden="true"
-      ></i>
-
-      <p data-i18n="menu_contact">CONTACT</p>
-    </a>
-
-    <!-- Language switch -->
-
-    <div
-      class="language-switch"
-      role="group"
-      aria-label="Language selection"
-      data-i18n-aria="language_label"
-    >
-      <div class="language-options">
-
-        <button
-          type="button"
-          data-language="en"
-          lang="en"
-          aria-label="English"
-          aria-pressed="true"
-        >
-          EN
-        </button>
-
-        <button
-          type="button"
-          data-language="de"
-          lang="de"
-          aria-label="Deutsch"
-          aria-pressed="false"
-        >
-          DE
-        </button>
-
-        <button
-          type="button"
-          data-language="fr"
-          lang="fr"
-          aria-label="Français"
-          aria-pressed="false"
-        >
-          FR
-        </button>
-
-        <button
-          type="button"
-          data-language="it"
-          lang="it"
-          aria-label="Italiano"
-          aria-pressed="false"
-        >
-          IT
-        </button>
-
-        <button
-          type="button"
-          data-language="pfl"
-          lang="pfl"
-          aria-label="Pfälzisch"
-          aria-pressed="false"
-        >
-          PFL
-        </button>
-
-        <button
-          type="button"
-          data-language="la"
-          lang="la"
-          aria-label="Latina"
-          aria-pressed="false"
-        >
-          LAT
-        </button>
-
-      </div>
-    </div>
-
-  </nav>
-
-
-  <!-- ==================================================
-       NAVBAR — MOBILE
-       ================================================== -->
-
-  <div
-    class="w3-top w3-hide-large w3-hide-medium"
-    id="myNavbar"
-  >
-
-    <div
-      class="w3-bar w3-black w3-opacity w3-hover-opacity-off w3-center w3-small"
-    >
-
-      <a
-        href="/maths/"
-        class="w3-bar-item w3-button"
-        style="width:25% !important"
-        data-i18n="menu_maths"
-      >
-        MATHS
-      </a>
-
-      <a
-        href="https://www.flickr.com/photos/caroandthebikasson2010/"
-        class="w3-bar-item w3-button"
-        style="width:25% !important"
-        data-i18n="menu_photos"
-      >
-        PHOTOS
-      </a>
-
-      <a
-        href="/running/"
-        class="w3-bar-item w3-button"
-        style="width:25% !important"
-        data-i18n="menu_running"
-      >
-        RUNNING
-      </a>
-
-      <a
-        href="#contact"
-        class="w3-bar-item w3-button"
-        style="width:25% !important"
-        data-i18n="menu_contact"
-      >
-        CONTACT
-      </a>
-
-    </div>
-
-    <!-- Mobile language switch -->
-
-    <div
-      class="mobile-languages"
-      role="group"
-      aria-label="Language selection"
-      data-i18n-aria="language_label"
-    >
-      <div class="language-options">
-
-        <button
-          type="button"
-          data-language="en"
-          lang="en"
-          aria-label="English"
-          aria-pressed="true"
-        >
-          EN
-        </button>
-
-        <button
-          type="button"
-          data-language="de"
-          lang="de"
-          aria-label="Deutsch"
-          aria-pressed="false"
-        >
-          DE
-        </button>
-
-        <button
-          type="button"
-          data-language="fr"
-          lang="fr"
-          aria-label="Français"
-          aria-pressed="false"
-        >
-          FR
-        </button>
-
-        <button
-          type="button"
-          data-language="it"
-          lang="it"
-          aria-label="Italiano"
-          aria-pressed="false"
-        >
-          IT
-        </button>
-
-        <button
-          type="button"
-          data-language="pfl"
-          lang="pfl"
-          aria-label="Pfälzisch"
-          aria-pressed="false"
-        >
-          PFL
-        </button>
-
-        <button
-          type="button"
-          data-language="la"
-          lang="la"
-          aria-label="Latina"
-          aria-pressed="false"
-        >
-          LAT
-        </button>
-
-      </div>
-    </div>
-
-  </div>
-
-
-  <!-- ==================================================
-       PAGE CONTENT
-       ================================================== -->
-
-  <div class="w3-padding-large" id="main">
-
-    <!-- Header -->
-
-    <header
-      class="w3-container w3-padding-32 w3-center w3-black"
-      id="home"
-    >
-      <h1 class="w3-jumbo">Caroline Lassueur</h1>
-
-      <p lang="la">
-        O fortunatos nimium sua si bona norint, agricolas!
-      </p>
-
-      <br><br><br><br>
-    </header>
-
-
-    <!-- ==================================================
-         THREE CARDS
-         ================================================== -->
-
-    <div class="w3-row-padding" id="about">
-
-      <div class="w3-center w3-padding-64">
-        <span
-          class="w3-xlarge w3-bottombar w3-border-dark-grey w3-padding-16"
-          data-i18n="what_to_see"
-        >
-          What do you want to see?
-        </span>
-      </div>
-
+      <img src="/Dateien/CLassueurMTag.jpeg" style="width: 100%" alt="" />
 
       <!-- Mathematics -->
 
-      <div class="w3-third w3-margin-bottom">
-        <div class="w3-card-4">
+      <a
+        href="/maths/"
+        class="w3-bar-item w3-button w3-padding-large w3-hover-black"
+      >
+        <i class="fa fa-subscript w3-xxlarge" aria-hidden="true"></i>
 
-          <img
-            src="/w3images/team1.jpg"
-            alt=""
-            style="width:100%"
-          >
-
-          <div class="w3-container">
-            <h3 data-i18n="maths_title">
-              MATHEMATICS
-            </h3>
-
-            <p data-i18n="maths_description">
-              Research and Teaching Activities
-            </p>
-
-            <p>
-              <button
-                class="w3-button w3-light-grey w3-block"
-                onclick="window.location.href='/maths/'"
-                data-i18n="go"
-              >
-                Go
-              </button>
-            </p>
-          </div>
-
-        </div>
-      </div>
-
+        <p data-i18n="menu_maths">MATHS</p>
+      </a>
 
       <!-- Photos -->
 
-      <div class="w3-third w3-margin-bottom">
-        <div class="w3-card-4">
+      <a
+        href="https://www.flickr.com/photos/caroandthebikasson2010/"
+        class="w3-bar-item w3-button w3-padding-large w3-hover-black"
+      >
+        <i class="fa fa-camera-retro w3-xxlarge" aria-hidden="true"></i>
 
-          <img
-            src="/w3images/team2.jpg"
-            alt=""
-            style="width:100%"
-          >
-
-          <div class="w3-container">
-            <h3 data-i18n="photos_title">
-              PHOTOS
-            </h3>
-
-            <p data-i18n="photos_description">
-              random photos
-            </p>
-
-            <p>
-              <button
-                class="w3-button w3-light-grey w3-block"
-                onclick="window.location.href='https://www.flickr.com/photos/caroandthebikasson2010/'"
-                data-i18n="go"
-              >
-                Go
-              </button>
-            </p>
-          </div>
-
-        </div>
-      </div>
-
+        <p data-i18n="menu_photos">PHOTOS</p>
+      </a>
 
       <!-- Running -->
 
-      <div class="w3-third w3-margin-bottom">
-        <div class="w3-card-4">
+      <a
+        href="/running/"
+        class="w3-bar-item w3-button w3-padding-large w3-hover-black"
+      >
+        <i class="fa-solid fa-person-running w3-xxlarge" aria-hidden="true"></i>
 
-          <img
-            src="/w3images/team3.jpg"
-            alt=""
-            style="width:100%"
+        <p data-i18n="menu_running">RUNNING</p>
+      </a>
+
+      <!-- Contact -->
+
+      <a
+        href="#contact"
+        class="w3-bar-item w3-button w3-padding-large w3-hover-black"
+      >
+        <i class="fa fa-envelope w3-xxlarge" aria-hidden="true"></i>
+
+        <p data-i18n="menu_contact">CONTACT</p>
+      </a>
+
+      <!-- Language switch -->
+
+      <div
+        class="language-switch"
+        role="group"
+        aria-label="Language selection"
+        data-i18n-aria="language_label"
+      >
+        <div class="language-options">
+          <button
+            type="button"
+            data-language="en"
+            lang="en"
+            aria-label="English"
+            aria-pressed="true"
           >
+            EN
+          </button>
 
-          <div class="w3-container">
-            <h3 data-i18n="running_title">
-              RUNNING
-            </h3>
+          <button
+            type="button"
+            data-language="de"
+            lang="de"
+            aria-label="Deutsch"
+            aria-pressed="false"
+          >
+            DE
+          </button>
 
-            <p data-i18n="running_description">
-              Race result extraction and competition courses
-            </p>
+          <button
+            type="button"
+            data-language="fr"
+            lang="fr"
+            aria-label="Français"
+            aria-pressed="false"
+          >
+            FR
+          </button>
 
-            <p>
-              <button
-                class="w3-button w3-light-grey w3-block"
-                onclick="window.location.href='/running/'"
-                data-i18n="go"
-              >
-                Go
-              </button>
-            </p>
+          <button
+            type="button"
+            data-language="it"
+            lang="it"
+            aria-label="Italiano"
+            aria-pressed="false"
+          >
+            IT
+          </button>
+
+          <button
+            type="button"
+            data-language="pfl"
+            lang="pfl"
+            aria-label="Pfälzisch"
+            aria-pressed="false"
+          >
+            PFL
+          </button>
+
+          <button
+            type="button"
+            data-language="la"
+            lang="la"
+            aria-label="Latina"
+            aria-pressed="false"
+          >
+            LAT
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ==================================================
+       NAVBAR — MOBILE
+       ================================================== -->
+
+    <div class="w3-top w3-hide-large w3-hide-medium" id="myNavbar">
+      <div
+        class="w3-bar w3-black w3-opacity w3-hover-opacity-off w3-center w3-small"
+      >
+        <a
+          href="/maths/"
+          class="w3-bar-item w3-button"
+          style="width: 25% !important"
+          data-i18n="menu_maths"
+        >
+          MATHS
+        </a>
+
+        <a
+          href="https://www.flickr.com/photos/caroandthebikasson2010/"
+          class="w3-bar-item w3-button"
+          style="width: 25% !important"
+          data-i18n="menu_photos"
+        >
+          PHOTOS
+        </a>
+
+        <a
+          href="/running/"
+          class="w3-bar-item w3-button"
+          style="width: 25% !important"
+          data-i18n="menu_running"
+        >
+          RUNNING
+        </a>
+
+        <a
+          href="#contact"
+          class="w3-bar-item w3-button"
+          style="width: 25% !important"
+          data-i18n="menu_contact"
+        >
+          CONTACT
+        </a>
+      </div>
+
+      <!-- Mobile language switch -->
+
+      <div
+        class="mobile-languages"
+        role="group"
+        aria-label="Language selection"
+        data-i18n-aria="language_label"
+      >
+        <div class="language-options">
+          <button
+            type="button"
+            data-language="en"
+            lang="en"
+            aria-label="English"
+            aria-pressed="true"
+          >
+            EN
+          </button>
+
+          <button
+            type="button"
+            data-language="de"
+            lang="de"
+            aria-label="Deutsch"
+            aria-pressed="false"
+          >
+            DE
+          </button>
+
+          <button
+            type="button"
+            data-language="fr"
+            lang="fr"
+            aria-label="Français"
+            aria-pressed="false"
+          >
+            FR
+          </button>
+
+          <button
+            type="button"
+            data-language="it"
+            lang="it"
+            aria-label="Italiano"
+            aria-pressed="false"
+          >
+            IT
+          </button>
+
+          <button
+            type="button"
+            data-language="pfl"
+            lang="pfl"
+            aria-label="Pfälzisch"
+            aria-pressed="false"
+          >
+            PFL
+          </button>
+
+          <button
+            type="button"
+            data-language="la"
+            lang="la"
+            aria-label="Latina"
+            aria-pressed="false"
+          >
+            LAT
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================================================
+       PAGE CONTENT
+       ================================================== -->
+
+    <div class="w3-padding-large" id="main">
+      <!-- Header -->
+
+      <header class="w3-container w3-padding-32 w3-center w3-black" id="home">
+        <h1 class="w3-jumbo">Caroline Lassueur</h1>
+
+        <p lang="la">O fortunatos nimium sua si bona norint, agricolas!</p>
+
+        <br /><br /><br /><br />
+      </header>
+
+      <!-- ==================================================
+         THREE CARDS
+         ================================================== -->
+
+      <div class="w3-row-padding" id="about">
+        <div class="w3-center w3-padding-64">
+          <span
+            class="w3-xlarge w3-bottombar w3-border-dark-grey w3-padding-16"
+            data-i18n="what_to_see"
+          >
+            What do you want to see?
+          </span>
+        </div>
+
+        <!-- Mathematics -->
+
+        <div class="w3-third w3-margin-bottom">
+          <div class="w3-card-4">
+            <img src="/w3images/team1.jpg" alt="" style="width: 100%" />
+
+            <div class="w3-container">
+              <h3 data-i18n="maths_title">MATHEMATICS</h3>
+
+              <p data-i18n="maths_description">
+                Research and Teaching Activities
+              </p>
+
+              <p>
+                <button
+                  class="w3-button w3-light-grey w3-block"
+                  onclick="window.location.href='/maths/'"
+                  data-i18n="go"
+                >
+                  Go
+                </button>
+              </p>
+            </div>
           </div>
+        </div>
 
+        <!-- Photos -->
+
+        <div class="w3-third w3-margin-bottom">
+          <div class="w3-card-4">
+            <img src="/w3images/team2.jpg" alt="" style="width: 100%" />
+
+            <div class="w3-container">
+              <h3 data-i18n="photos_title">PHOTOS</h3>
+
+              <p data-i18n="photos_description">random photos</p>
+
+              <p>
+                <button
+                  class="w3-button w3-light-grey w3-block"
+                  onclick="window.location.href='https://www.flickr.com/photos/caroandthebikasson2010/'"
+                  data-i18n="go"
+                >
+                  Go
+                </button>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Running -->
+
+        <div class="w3-third w3-margin-bottom">
+          <div class="w3-card-4">
+            <img src="/w3images/team3.jpg" alt="" style="width: 100%" />
+
+            <div class="w3-container">
+              <h3 data-i18n="running_title">RUNNING</h3>
+
+              <p data-i18n="running_description">
+                Race result extraction and competition courses
+              </p>
+
+              <p>
+                <button
+                  class="w3-button w3-light-grey w3-block"
+                  onclick="window.location.href='/running/'"
+                  data-i18n="go"
+                >
+                  Go
+                </button>
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 
-    </div>
+      <!-- End three cards -->
 
-    <!-- End three cards -->
+      <br /><br /><br /><br />
 
-    <br><br><br><br>
-
-
-    <!-- ==================================================
+      <!-- ==================================================
          CONTACT
          ================================================== -->
 
-    <div
-      class="w3-padding-64 w3-content w3-text-grey"
-      id="contact"
-    >
+      <div class="w3-padding-64 w3-content w3-text-grey" id="contact">
+        <h2 class="w3-text-light-grey" data-i18n="contact_title">Contact Me</h2>
 
-      <h2
-        class="w3-text-light-grey"
-        data-i18n="contact_title"
-      >
-        Contact Me
-      </h2>
+        <hr style="width: 200px" class="w3-opacity" />
 
-      <hr
-        style="width:200px"
-        class="w3-opacity"
-      >
-
-      <p data-i18n="contact_description">
-        Want to get in touch with me? Then, send me a message
-        using the following form!
-      </p>
-
-      <form id="contact-form">
-
-        <p>
-          <input
-            class="w3-input w3-padding-16"
-            type="text"
-            placeholder="Name"
-            data-i18n-placeholder="name"
-            required
-            name="Name"
-          >
+        <p data-i18n="contact_description">
+          Want to get in touch with me? Then, send me a message using the
+          following form!
         </p>
 
-        <p>
-          <input
-            class="w3-input w3-padding-16"
-            type="text"
-            placeholder="Email"
-            data-i18n-placeholder="email"
-            required
-            name="Email"
-          >
-        </p>
+        <form id="contact-form">
+          <p>
+            <input
+              class="w3-input w3-padding-16"
+              type="text"
+              placeholder="Name"
+              data-i18n-placeholder="name"
+              required
+              name="Name"
+            />
+          </p>
 
-        <p>
-          <input
-            class="w3-input w3-padding-16"
-            type="text"
-            placeholder="Subject"
-            data-i18n-placeholder="subject"
-            required
-            name="Subject"
-          >
-        </p>
+          <p>
+            <input
+              class="w3-input w3-padding-16"
+              type="text"
+              placeholder="Email"
+              data-i18n-placeholder="email"
+              required
+              name="Email"
+            />
+          </p>
 
-        <p>
-          <textarea
-            class="w3-input w3-padding-16"
-            name="Message"
-            placeholder="Message"
-            data-i18n-placeholder="message"
-            required
-          ></textarea>
-        </p>
+          <p>
+            <input
+              class="w3-input w3-padding-16"
+              type="text"
+              placeholder="Subject"
+              data-i18n-placeholder="subject"
+              required
+              name="Subject"
+            />
+          </p>
 
-        <p>
-          <button
-            class="w3-button w3-light-grey w3-padding-large"
-            type="submit"
-          >
-            <i
-              class="fa fa-paper-plane"
-              aria-hidden="true"
-            ></i>
+          <p>
+            <textarea
+              class="w3-input w3-padding-16"
+              name="Message"
+              placeholder="Message"
+              data-i18n-placeholder="message"
+              required
+            ></textarea>
+          </p>
 
-            <span data-i18n="send">SEND MESSAGE</span>
-          </button>
-        </p>
+          <p>
+            <button
+              class="w3-button w3-light-grey w3-padding-large"
+              type="submit"
+            >
+              <i class="fa fa-paper-plane" aria-hidden="true"></i>
 
-      </form>
+              <span data-i18n="send">SEND MESSAGE</span>
+            </button>
+          </p>
+        </form>
 
-      <br><br><br><br>
-      <br><br><br><br>
+        <br /><br /><br /><br />
+        <br /><br /><br /><br />
+      </div>
 
-    </div>
+      <!-- End contact section -->
 
-    <!-- End contact section -->
-
-
-    <!-- ==================================================
+      <!-- ==================================================
          FOOTER
          ================================================== -->
 
-    <footer class="site-footer">
-      <br>
+      <footer class="site-footer">
+        <br />
 
-      <div class="site-footer-content">
+        <div class="site-footer-content">
+          <p>© 2026 Caroline Lassueur</p>
 
-        <p>
-          © 2026 Caroline Lassueur
-        </p>
-
-        <p class="w3-medium">
-          <span data-i18n="coded_with">
-            Coded with HTML 5, CSS 3, JavaScript,
-          </span>
-
-          <a
-            href="https://www.w3schools.com/w3css/default.asp"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w3-hover-text-green"
-          >
-            w3.css
-          </a>
-
-          <span data-i18n="and_fontawesome">
-            and Font Awesome
-          </span>
-        </p>
-
-        <p class="site-footer-links">
-
-          <a href="/imprint.html">
-            <i
-              class="fa-solid fa-gavel"
-              aria-hidden="true"
-            ></i>
-
-            <span data-i18n="imprint">
-              Imprint
+          <p class="w3-medium">
+            <span data-i18n="coded_with">
+              Coded with HTML 5, CSS 3, JavaScript,
             </span>
-          </a>
 
-          <span aria-hidden="true"> | </span>
+            <a
+              href="https://www.w3schools.com/w3css/default.asp"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w3-hover-text-green"
+            >
+              w3.css
+            </a>
 
-          <a href="/dataprotection.html">
-            <i
-              class="fa-solid fa-shield"
-              aria-hidden="true"
-            ></i>
+            <span data-i18n="and_fontawesome"> and Font Awesome </span>
+          </p>
 
-            <span data-i18n="privacy">
-              Data protection
-            </span>
-          </a>
+          <p class="site-footer-links">
+            <a href="/imprint.html">
+              <i class="fa-solid fa-gavel" aria-hidden="true"></i>
 
-        </p>
+              <span data-i18n="imprint"> Imprint </span>
+            </a>
 
-      </div>
-    </footer>
+            <span aria-hidden="true"> | </span>
 
-    <!-- End footer -->
+            <a href="/dataprotection.html">
+              <i class="fa-solid fa-shield" aria-hidden="true"></i>
 
-  </div>
+              <span data-i18n="privacy"> Data protection </span>
+            </a>
+          </p>
+        </div>
+      </footer>
 
-  <!-- End page content -->
+      <!-- End footer -->
+    </div>
 
+    <!-- End page content -->
 
-  <!-- ==================================================
+    <!-- ==================================================
        LANGUAGE SCRIPT
        ================================================== -->
 
-  <script src="/translations/languages.js"></script>
+    <script src="/translations/languages.js"></script>
 
-
-  <!-- ==================================================
+    <!-- ==================================================
        CONTACT FORM SCRIPT
        ================================================== -->
 
-  <script>
-    document
-      .getElementById("contact-form")
-      .addEventListener("submit", function (event) {
-        event.preventDefault();
+    <script>
+      document
+        .getElementById('contact-form')
+        .addEventListener('submit', function (event) {
+          event.preventDefault();
 
-        emailjs.sendForm(
-          "service_slz0bm5",
-          "template_9c5lcih",
-          this
-        ).then(
-          function () {
-            alert(window.homeLanguageMessage("sent"));
-          },
-          function (error) {
-            alert(
-              window.homeLanguageMessage("failed") +
-              (error && error.text ? " " + error.text : "")
-            );
-          }
-        );
-      });
-  </script>
-
-</body>
+          emailjs.sendForm('service_slz0bm5', 'template_9c5lcih', this).then(
+            function () {
+              alert(window.homeLanguageMessage('sent'));
+            },
+            function (error) {
+              alert(
+                window.homeLanguageMessage('failed') +
+                  (error && error.text ? ' ' + error.text : '')
+              );
+            }
+          );
+        });
+    </script>
+  </body>
 </html>
