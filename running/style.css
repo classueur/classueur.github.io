@@ -18,6 +18,23 @@
   font-weight: 700;
 }
 
+/* Keep the language switch at the bottom of the sidebar */
+
+.running-sidebar {
+  display: flex !important;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+/* On small screens, use the mobile navigation instead */
+
+@media (max-width: 600px) {
+  .running-sidebar {
+    display: none !important;
+  }
+}
+
+
 /* ==================================================
      SUBORDINATE NAVIGATION ITEMS
      ================================================== */
@@ -315,18 +332,3 @@
 
 
 
-/* Keep the language switch at the bottom of the sidebar */
-
-.running-sidebar {
-  display: flex !important;
-  flex-direction: column;
-  overflow-y: auto;
-}
-
-/* On small screens, use the mobile navigation instead */
-
-@media (max-width: 600px) {
-  .running-sidebar {
-    display: none !important;
-  }
-}
