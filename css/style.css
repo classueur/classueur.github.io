@@ -9,6 +9,12 @@ h5,
 h6 {
   font-family: 'Montserrat', sans-serif;
 }
+/* Section titles on subpages */
+
+main h2,
+main h3 {
+  font-weight: 800;
+}
 
 .w3-row-padding img {
   margin-bottom: 12px;
