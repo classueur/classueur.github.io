@@ -1,7 +1,13 @@
 /* Styles extracted from the homepage of classueur.github.io. */
 
-body, h1, h2, h3, h4, h5, h6 {
-  font-family: "Montserrat", sans-serif;
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Montserrat', sans-serif;
 }
 
 .w3-row-padding img {
@@ -35,7 +41,6 @@ body, h1, h2, h3, h4, h5, h6 {
 .section-divider {
   width: 200px;
 }
-
 
 /* Footer */
 
@@ -83,10 +88,6 @@ body, h1, h2, h3, h4, h5, h6 {
   margin-right: -24px;
 }
 
-
-
-
-
 /* ==================================================
    SHARED LANGUAGE SWITCH
    Homepage and running pages
@@ -130,8 +131,8 @@ body, h1, h2, h3, h4, h5, h6 {
 
 /* Currently selected language */
 
-.language-options button[aria-pressed="true"],
-.running-language-options button[aria-pressed="true"] {
+.language-options button[aria-pressed='true'],
+.running-language-options button[aria-pressed='true'] {
   background: #eee;
   color: #171717;
 }
@@ -165,4 +166,24 @@ body, h1, h2, h3, h4, h5, h6 {
 .mobile-languages .language-options,
 .running-mobile-languages .running-language-options {
   grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+/* ==================================================
+   HOMEPAGE: SIDEBAR AND MOBILE LAYOUT
+   ================================================== */
+
+.home-sidebar {
+  display: flex !important;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+@media (max-width: 600px) {
+  .home-sidebar {
+    display: none !important;
+  }
+
+  .homepage #main {
+    padding-top: 95px !important;
+  }
 }
