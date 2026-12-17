@@ -272,92 +272,398 @@ $('supplement').onclick = () => {
 // ==================================================
 
 function parseLines(lines) {
-  let all = [];
+  const all = [];
+
+  let columns = null;
 
   let contest = '';
 
-  let counts = {};
+  let counts = {
+    M: 0,
+    W: 0,
+  };
 
-  for (let line of lines) {
-    line = line.trim();
+  let lastPlace = 0;
 
-    if (!line) continue;
+  let countsReliable = true;
 
-    // Wettkampf / Distanz erkennen
+  // ==================================================
+  // TEXT ITEMS INTO WORDS
+  //
+  // PDF.js can combine several words or even parts
+  // of different columns in one text item.
+  //
+  // Estimate the horizontal position of each word
+  // using the position and width of the text item.
+  // ==================================================
+
+  function words(items) {
+    const result = [];
+
+    for (const item of items) {
+      const text = item.str;
+
+      for (const m of text.matchAll(/\S+/g)) {
+        result.push({
+          text: m[0],
+
+          x: item.x + (item.width * m.index) / text.length,
+        });
+      }
+    }
+
+    return result.sort((a, b) => a.x - b.x);
+  }
+
+  // ==================================================
+  // RECOGNISE COLUMN HEADINGS
+  //
+  // Different result lists may use different names
+  // for the same information.
+  // ==================================================
+
+  function headerType(text) {
+    const label = text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+
+    const aliases = {
+      place: [
+        'platz',
+        'pl',
+        'gespl',
+        'gesamtplatz',
+        'gesamtpl',
+        'rang',
+        'rank',
+      ],
+
+      bib: ['stnr', 'snr', 'startnr', 'startnummer', 'bib'],
+
+      name: [
+        'name',
+        'namevorname',
+        'nachname',
+        'athlet',
+        'teilnehmer',
+        'participant',
+      ],
+
+      club: ['verein', 'vereinteam', 'vereinwohnort', 'club', 'team'],
+
+      year: ['jg', 'jahrg', 'jahrgang', 'geburtsjahr', 'year'],
+
+      nationality: ['nat', 'nation', 'nationalität'],
+
+      age: ['ak', 'akpl', 'plak', 'altersklasse', 'agegroup'],
+
+      gender: ['mw', 'mwpl', 'geschlecht', 'gender'],
+
+      net: ['netto', 'nettozeit', 'net', 'nettime'],
+
+      gross: ['brutto', 'bruttozeit', 'gross', 'grosstime'],
+
+      time: ['zeit', 'time', 'endzeit', 'ergebnis'],
+    };
+
+    return Object.keys(aliases).find((key) => aliases[key].includes(label));
+  }
+
+  // ==================================================
+  // DETECT A TABLE HEADER
+  //
+  // A recognised header must contain at least:
+  // - overall place;
+  // - name;
+  // - a time column.
+  // ==================================================
+
+  function readHeader(tokens) {
+    const cols = [];
+
+    for (const token of tokens) {
+      const type = headerType(token.text);
+
+      if (type && !cols.some((c) => c.type === type)) {
+        cols.push({
+          type,
+
+          x: token.x,
+        });
+      }
+    }
+
+    const has = (type) => cols.some((c) => c.type === type);
 
     if (
-      (!/^\d+\.?\s/.test(line) || /^\d+(?:[,.]\d+)?\s*km\s*$/i.test(line)) &&
-      /\b(?:km|\d{3,5}\s*m)\b/i.test(line) &&
-      !line.includes('Zeit')
+      !has('place') ||
+      !has('name') ||
+      !(has('net') || has('gross') || has('time'))
     ) {
-      if (contest !== line) {
-        counts = {};
+      return null;
+    }
+
+    return cols.sort((a, b) => a.x - b.x);
+  }
+
+  // ==================================================
+  // ASSIGN WORDS TO COLUMNS
+  //
+  // Some PDF values start slightly before the
+  // corresponding heading, for example when numbers
+  // are right-aligned. The tolerance accounts for this.
+  // ==================================================
+
+  function cells(tokens, cols) {
+    const result = {};
+
+    for (const col of cols) {
+      result[col.type] = [];
+    }
+
+    for (const token of tokens) {
+      let selected = cols[0];
+
+      for (const col of cols) {
+        if (token.x >= col.x - 18) {
+          selected = col;
+        }
       }
 
-      contest = line;
+      result[selected.type].push(token.text);
+    }
+
+    for (const key of Object.keys(result)) {
+      result[key] = result[key].join(' ').trim();
+    }
+
+    return result;
+  }
+
+  // ==================================================
+  // PROCESS LINES
+  // ==================================================
+
+  for (const line of lines) {
+    const tokens = words(line.items);
+
+    const text = tokens.map((t) => t.text).join(' ');
+
+    if (!text) {
+      continue;
+    }
+
+    // A heading can be repeated on every page.
+
+    const header = readHeader(tokens);
+
+    if (header) {
+      columns = header;
 
       continue;
     }
 
-    // Ergebnisformat 1
+    // Try to identify a competition heading
+    // containing a distance.
 
-    let m = line.match(
-      /^(\d+)\.\s+\d+\s+(.+?)\s{2,}(.*?)\s{2,}(\d{4})\s+(\d+)\.\s*([MW][A-Z]?\s*(?:U\s*)?\d+)\s+(\d+:\d+(?::\d+)?(?:[,.]\d+)?)$/i
+    if (
+      !/^\d+\.\s/.test(text) &&
+      /(?:\d\s*km\b|\d{3,5}\s*m\b)/i.test(text) &&
+      !/zeit/i.test(text)
+    ) {
+      if (contest !== text) {
+        counts = {
+          M: 0,
+          W: 0,
+        };
+
+        lastPlace = 0;
+
+        countsReliable = true;
+      }
+
+      contest = text;
+
+      continue;
+    }
+
+    // No recognised table heading yet.
+
+    if (!columns) {
+      continue;
+    }
+
+    const c = cells(tokens, columns);
+
+    // ==================================================
+    // OVERALL PLACE
+    // ==================================================
+
+    const place = (c.place || '').match(/^\s*(\d+)\.?\s*$/);
+
+    if (!place) {
+      continue;
+    }
+
+    // ==================================================
+    // TIME
+    //
+    // Find time-shaped values and associate them with
+    // the nearest time heading.
+    //
+    // Preference:
+    // 1. net time;
+    // 2. generic time;
+    // 3. gross time.
+    // ==================================================
+
+    const timeCols = columns.filter((col) =>
+      ['net', 'time', 'gross'].includes(col.type)
     );
 
-    let r;
+    const parsedTimes = {};
 
-    if (m) {
-      r = {
-        overall: m[1],
-        name: nameFix(m[2]),
-        club: m[3],
-        akrank: m[5],
-        ak: m[6],
-        time: time(m[7]),
-      };
-    } else {
-      // Ergebnisformat 2
+    const timeTokens = tokens.filter((token) =>
+      /^\d+:\d+(?::\d+)?(?:[,.]\d+)?$/.test(token.text)
+    );
 
-      m = line.match(
-        /^(\d+)\.\s+\d+\s+(.+?)\s{2,}\d{4}\s+(\d+)\s+([MW]\d+|Männer|Frauen)\s+(.*?)\s{2,}(\d+:\d+(?::\d+)?(?:[,.]\d+)?)$/i
+    for (const token of timeTokens) {
+      const closest = timeCols.reduce((a, b) =>
+        Math.abs(token.x - a.x) < Math.abs(token.x - b.x) ? a : b
       );
 
-      if (m) {
-        r = {
-          overall: m[1],
-          name: nameFix(m[2]),
-          akrank: m[3],
-          ak: m[4],
-          club: m[5],
-          time: time(m[6]),
-        };
-      }
+      parsedTimes[closest.type] = token.text;
     }
 
-    if (!r) continue;
+    const raceTime =
+      parsedTimes.net || parsedTimes.time || parsedTimes.gross || '';
 
-    // Geschlechterplatzierung berechnen
+    // ==================================================
+    // CHECK CONTINUITY OF THE OVERALL PLACES
+    //
+    // If a row is missing, calculated M/F placings
+    // may no longer be reliable.
+    // ==================================================
 
-    let g = r.ak.toUpperCase().startsWith('M') ? 'M' : 'W';
+    const rank = Number(place[1]);
 
-    r.gender = String((counts[g] = (counts[g] || 0) + 1));
+    // A lower place can indicate a new competition.
 
-    // Distanz erkennen
+    if (rank < lastPlace) {
+      counts = {
+        M: 0,
+        W: 0,
+      };
 
-    let km = contest.match(/(\d+(?:[,.]\d+)?)\s*km/i);
+      lastPlace = 0;
 
-    let metres = contest.match(/(\d{3,5})\s*m\b/i);
+      countsReliable = true;
+    }
+
+    if (rank !== lastPlace + 1) {
+      countsReliable = false;
+    }
+
+    lastPlace = rank;
+
+    if (!c.name || !/^\d+:\d+(?::\d+)?(?:[,.]\d+)?$/.test(raceTime)) {
+      countsReliable = false;
+
+      continue;
+    }
+
+    // ==================================================
+    // AGE CLASS AND M/F PLACE
+    //
+    // The rank and the letter M/W can sometimes cross
+    // the estimated boundary between two columns.
+    // ==================================================
+
+    const hasAgeColumn = columns.some((col) => col.type === 'age');
+
+    const hasGenderColumn = columns.some((col) => col.type === 'gender');
+
+    const combined =
+      hasAgeColumn && hasGenderColumn
+        ? text.match(
+            /(\d+)\.\s*([^\d]*?(?:\d+)?)\s+(\d+)\.\s*([MW])\s+\d+:\d+/i
+          )
+        : null;
+
+    if (combined) {
+      c.age = combined[1] + '. ' + combined[2];
+
+      c.gender = combined[3] + '. ' + combined[4];
+    }
+
+    const ageMatch = (c.age || '').match(/^\s*(\d+)\.?\s*(.*?)\s*$/);
+
+    const genderMatch = (c.gender || '').match(/^\s*(\d+)\.?\s*([MW])\s*$/i);
+
+    const ak = ageMatch ? ageMatch[2] : c.age || '';
+
+    const sex = genderMatch
+      ? genderMatch[2].toUpperCase()
+      : /^M/i.test(ak)
+      ? 'M'
+      : /^W/i.test(ak)
+      ? 'W'
+      : '';
+
+    let gender = '';
+
+    if (genderMatch) {
+      // Use the placing published in the PDF.
+
+      gender = genderMatch[1];
+
+      counts[sex] = Number(gender);
+    } else if (sex && countsReliable) {
+      // Calculate the placing only while the result
+      // list appears to be complete.
+
+      counts[sex]++;
+
+      gender = String(counts[sex]);
+    } else if (!sex) {
+      countsReliable = false;
+    }
+
+    // ==================================================
+    // DISTANCE
+    // ==================================================
+
+    const km = contest.match(/(\d+(?:[,.]\d+)?)\s*km/i);
+
+    const metres = contest.match(/(\d{3,5})\s*m\b/i);
+
+    let distance = '';
 
     if (km) {
-      r.distance = km[1].replace('.', ',') + ' km';
+      distance = km[1].replace('.', ',') + ' km';
     } else if (metres) {
-      r.distance = String(Number(metres[1]) / 1000).replace('.', ',') + ' km';
-    } else {
-      r.distance = '';
+      distance = String(Number(metres[1]) / 1000).replace('.', ',') + ' km';
     }
 
-    // Vereins- oder Namensübereinstimmung prüfen
+    // ==================================================
+    // CREATE RESULT
+    // ==================================================
+
+    const r = {
+      overall: place[1],
+
+      name: nameFix(c.name),
+
+      club: c.club || '',
+
+      akrank: ageMatch ? ageMatch[1] : '',
+
+      ak,
+
+      gender,
+
+      time: time(raceTime),
+
+      distance,
+    };
 
     r.reason = match(r.name, r.club);
 
@@ -379,51 +685,67 @@ async function pdfLines(data) {
   pdfjs.GlobalWorkerOptions.workerSrc =
     'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
 
-  const doc = await pdfjs.getDocument({ data }).promise;
+  const doc = await pdfjs.getDocument({
+    data,
+  }).promise;
 
-  let lines = [];
+  const lines = [];
 
   try {
-    for (let i = 1; i <= doc.numPages; i++) {
-      let p = await doc.getPage(i);
+    for (let pageNumber = 1; pageNumber <= doc.numPages; pageNumber++) {
+      const page = await doc.getPage(pageNumber);
 
-      let c = await p.getTextContent();
+      const content = await page.getTextContent();
 
-      let groups = [];
+      const groups = [];
 
-      for (let item of c.items) {
-        if (!item.str?.trim()) continue;
+      // Group text items by their vertical position.
 
-        let y = item.transform[5];
-
-        let g = groups.find((g) => Math.abs(g.y - y) < 2);
-
-        if (!g) {
-          groups.push(
-            (g = {
-              y,
-              items: [],
-            })
-          );
+      for (const item of content.items) {
+        if (!item.str?.trim()) {
+          continue;
         }
 
-        g.items.push(item);
+        const y = item.transform[5];
+
+        let group = groups.find((g) => Math.abs(g.y - y) < 2);
+
+        if (!group) {
+          group = {
+            y,
+
+            items: [],
+          };
+
+          groups.push(group);
+        }
+
+        group.items.push({
+          str: item.str,
+
+          x: item.transform[4],
+
+          width: item.width,
+        });
       }
 
-      for (let g of groups.sort((a, b) => b.y - a.y)) {
-        let end = null;
+      // Read the lines from top to bottom.
 
-        let s = '';
+      groups.sort((a, b) => b.y - a.y);
 
-        for (let t of g.items.sort((a, b) => a.transform[4] - b.transform[4])) {
-          let x = t.transform[4];
+      for (const group of groups) {
+        group.items.sort((a, b) => a.x - b.x);
 
-          s += (end === null ? '' : x - end > 8 ? '  ' : ' ') + t.str.trim();
+        const text = group.items
+          .map((item) => item.str.trim())
+          .filter(Boolean)
+          .join(' ');
 
-          end = x + t.width;
-        }
+        lines.push({
+          text,
 
-        lines.push(s);
+          items: group.items,
+        });
       }
     }
 
@@ -444,7 +766,7 @@ async function loadPDF(data) {
 
   // Erste nicht leere Zeile als Titel verwenden.
 
-  const rawTitle = lines.find((x) => x.trim()) || '';
+  const rawTitle = lines.find((x) => x.text.trim())?.text || '';
 
   // Veranstaltungstitel automatisch formatieren.
 
