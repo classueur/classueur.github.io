@@ -24,7 +24,36 @@ const norm = (s) =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
 
-const log = (s) => ($('log').textContent = s);
+const t = (key) => window.RaceLang ? window.RaceLang.t(key) : key;
+let lastLog = 'Bereit.';
+let lastSupplement = '';
+
+// Translate messages while retaining the original for a language change.
+function message(text) {
+  if (window.RaceLang?.language !== 'en') return text;
+  const exact = {
+    'Bereit.': 'Ready.',
+    'Listen lokal im Browser gespeichert.': 'Lists saved locally in your browser.',
+    'Bitte mindestens eine PDF-Datei auswählen.': 'Please select at least one PDF file.',
+    'Bitte mindestens einen Vereinsnamen oder einen Namen eingeben.': 'Please enter at least one club name or one person’s name.',
+    'Bitte markierten HTML-Code manuell kopieren.': 'Please copy the selected HTML code manually.',
+    'Keine fehlenden passenden Angaben ergänzt. Bitte Standarddistanz und Höhenmeter prüfen.': 'No matching missing details were added. Please check the default distance and elevation gain.',
+    'Zum Ergänzen der Tabelle bitte „Fehlende Angaben ergänzen“ wählen.': 'To update the table, select “Fill in missing details”.',
+    'Keine Ergebniszeilen erkannt.\nDas PDF-Format wird möglicherweise noch nicht unterstützt.': 'No result rows recognised.\nThis PDF format may not yet be supported.',
+  };
+  if (exact[text]) return exact[text];
+  let m = text.match(/^Lese Datei (\d+) von (\d+):\n([\s\S]*)$/);
+  if (m) return `Reading file ${m[1]} of ${m[2]}:\n${m[3]}`;
+  m = text.match(/^(\d+) Ergebniszeile\(n\) ergänzt\.$/);
+  if (m) return `${m[1]} result row(s) updated.`;
+  m = text.match(/^(\d+) erkannte Ergebniszeilen; (\d+) Treffer\.\n[\s\S]*$/);
+  if (m) return `${m[1]} result rows recognised; ${m[2]} matches.\nCheck the PDF format and M-F placings. Unrecognised rows may be missing.`;
+  if (text.startsWith('Import fehlgeschlagen: ')) return 'Import failed: ' + message(text.slice('Import fehlgeschlagen: '.length));
+  if (text.startsWith('Listen konnten nicht gespeichert werden: ')) return 'Lists could not be saved: ' + text.slice('Listen konnten nicht gespeichert werden: '.length);
+  return text;
+}
+const log = (text) => { lastLog = text; $('log').textContent = message(text); };
+const supplementStatus = (text) => { lastSupplement = text; $('supplement-status').textContent = message(text); };
 
 // ==================================================
 // VEREINE UND LÄUFER*INNEN
@@ -68,7 +97,7 @@ const fields = [
   'overall',
 ];
 
-const heads = ['Wer', 'Was', 'Zeit', 'AK', 'Pl. AK', 'M-F', 'GES'];
+const heads = ['who', 'what', 'time', 'age', 'age_place', 'mf', 'overall'];
 
 // ==================================================
 // IDENTIFIKATION DER LÄUFER*INNEN
@@ -261,10 +290,10 @@ $('supplement').onclick = () => {
 
   render();
 
-  $('supplement-status').textContent = n
+  supplementStatus(n
     ? `${n} Ergebniszeile(n) ergänzt.`
     : 'Keine fehlenden passenden Angaben ergänzt. ' +
-      'Bitte Standarddistanz und Höhenmeter prüfen.';
+      'Bitte Standarddistanz und Höhenmeter prüfen.');
 };
 
 // ==================================================
@@ -848,7 +877,7 @@ $('import').onclick = async () => {
 
     render();
 
-    $('supplement-status').textContent = '';
+    supplementStatus('');
 
     // Importprotokoll
 
@@ -884,8 +913,8 @@ $('import').onclick = async () => {
 function render() {
   $('edit').innerHTML =
     '<thead><tr>' +
-    heads.map((h) => `<th>${h}</th>`).join('') +
-    '<th>Treffer</th><th></th></tr></thead>' +
+    heads.map((h) => `<th>${esc(t(h))}</th>`).join('') +
+    `<th>${esc(t('match'))}</th><th></th></tr></thead>` +
     '<tbody>' +
     rows
       .map(
@@ -899,15 +928,15 @@ function render() {
             data-i="${i}"
             data-k="${k}"
             value="${esc(r[k])}"
-            ${k === 'distance' ? 'placeholder="Distanz, HM"' : ''}>
+            ${k === 'distance' ? `placeholder="${esc(t('distance_hint'))}"` : ''}>
         </td>`
             )
             .join('') +
-          `<td>${esc(r.reason)}</td>` +
+          `<td>${esc(({Verein: t('club'), 'Name – prüfen': t('name_check'), Manuell: t('manual')})[r.reason] || r.reason)}</td>` +
           `<td>
         <button data-remove="${i}"
-                title="Zeile entfernen"
-                aria-label="Zeile entfernen">
+                title="${esc(t('remove'))}"
+                aria-label="${esc(t('remove'))}">
           <i class="fa-solid fa-trash-can"></i>
         </button>
       </td>` +
@@ -995,7 +1024,7 @@ function readLinks() {
 
     return [
       {
-        label: 'Ergebnisse',
+        label: t('results'),
         url: url.href,
       },
     ];
@@ -1039,11 +1068,11 @@ function output() {
     '  <thead>',
     '    <tr style="background:#333;color:#fff">',
 
-    ...['Wer', 'Was', 'Zeit', 'AK'].map(
-      (h) => `      <td style="padding:7px">${h}</td>`
+    ...['who', 'what', 'time', 'age'].map(
+      (h) => `      <td style="padding:7px">${esc(t(h))}</td>`
     ),
 
-    '      <td colspan="3" style="padding:7px">Platz: AK/M-F/GES</td>',
+    `      <td colspan="3" style="padding:7px">${esc(t('place_heading'))}</td>`,
 
     '    </tr>',
     '  </thead>',
@@ -1167,8 +1196,7 @@ for (const id of ['title', 'tags', 'links', 'podium']) {
 
 for (const id of ['distance', 'elevation']) {
   $(id).oninput = () => {
-    $('supplement-status').textContent =
-      'Zum Ergänzen der Tabelle bitte ' + '„Fehlende Angaben ergänzen“ wählen.';
+    supplementStatus('Zum Ergänzen der Tabelle bitte ' + '„Fehlende Angaben ergänzen“ wählen.');
   };
 }
 
@@ -1180,12 +1208,12 @@ $('copy').onclick = async () => {
   try {
     await navigator.clipboard.writeText($('code').value);
 
-    $('copy').innerHTML = '<i class="fa-solid fa-check"></i> HTML kopiert';
+    $('copy').innerHTML = '<i class="fa-solid fa-check"></i> ' + t('copied');
 
     clearTimeout(copyTimer);
 
     copyTimer = setTimeout(() => {
-      $('copy').innerHTML = '<i class="fa-solid fa-copy"></i> HTML kopieren';
+      $('copy').innerHTML = '<i class="fa-solid fa-copy"></i> ' + t('copy_button');
     }, 1500);
   } catch {
     $('code').focus();
@@ -1223,13 +1251,13 @@ $('reset').onclick = () => {
 
   $('podium').checked = true;
 
-  $('supplement-status').textContent = '';
+  supplementStatus('');
 
   // Kopier-Button zurücksetzen
 
   clearTimeout(copyTimer);
 
-  $('copy').innerHTML = '<i class="fa-solid fa-copy"></i> HTML kopieren';
+  $('copy').innerHTML = '<i class="fa-solid fa-copy"></i> ' + t('copy_button');
 
   // Tabellen und HTML-Code aktualisieren
 
@@ -1245,3 +1273,15 @@ $('reset').onclick = () => {
 // ==================================================
 
 render();
+
+// Refresh translated labels and generated HTML without losing edited rows.
+window.addEventListener('race-language-change', () => {
+  log(lastLog);
+  supplementStatus(lastSupplement);
+  clearTimeout(copyTimer);
+  $('copy').innerHTML = '<i class="fa-solid fa-copy"></i> ' + t('copy_button');
+  render();
+});
+
+// Translation is loaded before this module, so initialise the status here.
+log(lastLog);
