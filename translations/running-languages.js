@@ -17,13 +17,11 @@
  */
 
 (() => {
-
   /* ==================================================
      TRANSLATIONS
      ================================================== */
 
   const translations = {
-
     /* ==================================================
        ENGLISH
        ================================================== */
@@ -45,25 +43,20 @@
       results_intro:
         'Tools for finding and extracting race results. Select a results service below to open the corresponding tool.',
 
-      raceresult_description:
-        'Extract results from my.raceresult event pages.',
+      raceresult_description: 'Extract results from my.raceresult event pages.',
 
-      brtiming_description:
-        'Extract results from BR-Timing event pages.',
+      brtiming_description: 'Extract results from BR-Timing event pages.',
 
       parkrun_description:
         'Extract parkrun results for runners and walkers from a club.',
 
       open_tool: 'Open tool',
 
-      raceresult_link_label:
-        'Open my.raceresult extraction tool',
+      raceresult_link_label: 'Open my.raceresult extraction tool',
 
-      brtiming_link_label:
-        'Open runtix / BR-Timing extraction tool',
+      brtiming_link_label: 'Open runtix / BR-Timing extraction tool',
 
-      parkrun_link_label:
-        'Open parkrun extraction tool',
+      parkrun_link_label: 'Open parkrun extraction tool',
 
       courses_title: 'RUNNING COURSES',
 
@@ -72,15 +65,13 @@
 
       view_courses: 'View running courses',
 
-      coded_with:
-        'Coded with HTML 5, CSS 3, JavaScript,',
+      coded_with: 'Coded with HTML 5, CSS 3, JavaScript,',
 
       and_fontawesome: 'and Font Awesome',
 
       imprint: 'Imprint',
-      privacy: 'Data protection'
+      privacy: 'Data protection',
     },
-
 
     /* ==================================================
        DEUTSCH
@@ -130,15 +121,13 @@
 
       view_courses: 'Laufstrecken ansehen',
 
-      coded_with:
-        'Erstellt mit HTML 5, CSS 3, JavaScript,',
+      coded_with: 'Erstellt mit HTML 5, CSS 3, JavaScript,',
 
       and_fontawesome: 'und Font Awesome',
 
       imprint: 'Impressum',
-      privacy: 'Datenschutz'
+      privacy: 'Datenschutz',
     },
-
 
     /* ==================================================
        FRANÇAIS
@@ -172,14 +161,11 @@
 
       open_tool: 'Ouvrir l’outil',
 
-      raceresult_link_label:
-        'Ouvrir l’outil d’extraction my.raceresult',
+      raceresult_link_label: 'Ouvrir l’outil d’extraction my.raceresult',
 
-      brtiming_link_label:
-        'Ouvrir l’outil d’extraction runtix / BR-Timing',
+      brtiming_link_label: 'Ouvrir l’outil d’extraction runtix / BR-Timing',
 
-      parkrun_link_label:
-        'Ouvrir l’outil d’extraction parkrun',
+      parkrun_link_label: 'Ouvrir l’outil d’extraction parkrun',
 
       courses_title: 'PARCOURS DE COURSE',
 
@@ -188,15 +174,13 @@
 
       view_courses: 'Voir les parcours',
 
-      coded_with:
-        'Créé avec HTML 5, CSS 3, JavaScript,',
+      coded_with: 'Créé avec HTML 5, CSS 3, JavaScript,',
 
       and_fontawesome: 'et Font Awesome',
 
       imprint: 'Mentions légales',
-      privacy: 'Protection des données'
+      privacy: 'Protection des données',
     },
-
 
     /* ==================================================
        ITALIANO
@@ -230,14 +214,11 @@
 
       open_tool: 'Apri lo strumento',
 
-      raceresult_link_label:
-        'Apri lo strumento di estrazione my.raceresult',
+      raceresult_link_label: 'Apri lo strumento di estrazione my.raceresult',
 
-      brtiming_link_label:
-        'Apri lo strumento di estrazione runtix / BR-Timing',
+      brtiming_link_label: 'Apri lo strumento di estrazione runtix / BR-Timing',
 
-      parkrun_link_label:
-        'Apri lo strumento di estrazione parkrun',
+      parkrun_link_label: 'Apri lo strumento di estrazione parkrun',
 
       courses_title: 'PERCORSI DI CORSA',
 
@@ -246,15 +227,13 @@
 
       view_courses: 'Vedi i percorsi',
 
-      coded_with:
-        'Realizzato con HTML 5, CSS 3, JavaScript,',
+      coded_with: 'Realizzato con HTML 5, CSS 3, JavaScript,',
 
       and_fontawesome: 'e Font Awesome',
 
       imprint: 'Note legali',
-      privacy: 'Protezione dei dati'
+      privacy: 'Protezione dei dati',
     },
-
 
     /* ==================================================
        PFÄLZISCH — ERSTER ENTWURF
@@ -288,14 +267,11 @@
 
       open_tool: 'Werkzeisch uffmache',
 
-      raceresult_link_label:
-        'my.raceresult-Werkzeisch uffmache',
+      raceresult_link_label: 'my.raceresult-Werkzeisch uffmache',
 
-      brtiming_link_label:
-        'runtix- un BR-Timing-Werkzeisch uffmache',
+      brtiming_link_label: 'runtix- un BR-Timing-Werkzeisch uffmache',
 
-      parkrun_link_label:
-        'parkrun-Werkzeisch uffmache',
+      parkrun_link_label: 'parkrun-Werkzeisch uffmache',
 
       courses_title: 'LAUFSTRECKE',
 
@@ -304,15 +280,13 @@
 
       view_courses: 'Laufstrecke angucke',
 
-      coded_with:
-        'Erstellt mit HTML 5, CSS 3, JavaScript,',
+      coded_with: 'Erstellt mit HTML 5, CSS 3, JavaScript,',
 
       and_fontawesome: 'un Font Awesome',
 
       imprint: 'Impressum',
-      privacy: 'Datenschutz'
+      privacy: 'Datenschutz',
     },
-
 
     /* ==================================================
        LATIN — FIRST DRAFT
@@ -338,40 +312,33 @@
       raceresult_description:
         'Eventus ex paginis certaminum my.raceresult extrahe.',
 
-      brtiming_description:
-        'Eventus ex paginis certaminum BR-Timing extrahe.',
+      brtiming_description: 'Eventus ex paginis certaminum BR-Timing extrahe.',
 
       parkrun_description:
         'Eventus parkrun cursorum et ambulatorum unius societatis extrahe.',
 
       open_tool: 'Instrumentum aperi',
 
-      raceresult_link_label:
-        'Instrumentum my.raceresult aperi',
+      raceresult_link_label: 'Instrumentum my.raceresult aperi',
 
-      brtiming_link_label:
-        'Instrumentum runtix / BR-Timing aperi',
+      brtiming_link_label: 'Instrumentum runtix / BR-Timing aperi',
 
-      parkrun_link_label:
-        'Instrumentum parkrun aperi',
+      parkrun_link_label: 'Instrumentum parkrun aperi',
 
       courses_title: 'ITINERA CURSUUM',
 
-      courses_description:
-        'Collectionem itinerum cursuum explora.',
+      courses_description: 'Collectionem itinerum cursuum explora.',
 
       view_courses: 'Itinera cursuum vide',
 
-      coded_with:
-        'Factum cum HTML 5, CSS 3, JavaScript,',
+      coded_with: 'Factum cum HTML 5, CSS 3, JavaScript,',
 
       and_fontawesome: 'et Font Awesome',
 
       imprint: 'Notitia legalis',
-      privacy: 'Tutela datorum'
-    }
+      privacy: 'Tutela datorum',
+    },
   };
-
 
   /* ==================================================
      LANGUAGE SELECTION
@@ -388,10 +355,7 @@
    */
 
   function supported(language) {
-    return Object.prototype.hasOwnProperty.call(
-      translations,
-      language
-    );
+    return Object.prototype.hasOwnProperty.call(translations, language);
   }
 
   /*
@@ -439,47 +403,37 @@
      * Translate ordinary text elements.
      */
 
-    document
-      .querySelectorAll('[data-i18n]')
-      .forEach(element => {
-        const key = element.dataset.i18n;
-        const value = words[key];
+    document.querySelectorAll('[data-i18n]').forEach((element) => {
+      const key = element.dataset.i18n;
+      const value = words[key];
 
-        if (value !== undefined) {
-          element.textContent = value;
-        }
-      });
+      if (value !== undefined) {
+        element.textContent = value;
+      }
+    });
 
     /*
      * Translate accessibility labels.
      */
 
-    document
-      .querySelectorAll('[data-i18n-aria]')
-      .forEach(element => {
-        const key = element.dataset.i18nAria;
-        const value = words[key];
+    document.querySelectorAll('[data-i18n-aria]').forEach((element) => {
+      const key = element.dataset.i18nAria;
+      const value = words[key];
 
-        if (value !== undefined) {
-          element.setAttribute('aria-label', value);
-        }
-      });
+      if (value !== undefined) {
+        element.setAttribute('aria-label', value);
+      }
+    });
 
     /*
      * Highlight the currently selected language.
      */
 
-    document
-      .querySelectorAll('[data-language]')
-      .forEach(button => {
-        const isSelected =
-          button.dataset.language === language;
+    document.querySelectorAll('[data-language]').forEach((button) => {
+      const isSelected = button.dataset.language === language;
 
-        button.setAttribute(
-          'aria-pressed',
-          String(isSelected)
-        );
-      });
+      button.setAttribute('aria-pressed', String(isSelected));
+    });
 
     /*
      * Remember the choice when the visitor clicks a button.
@@ -494,16 +448,11 @@
    * Connect the language buttons to the switching function.
    */
 
-  document
-    .querySelectorAll('[data-language]')
-    .forEach(button => {
-      button.addEventListener('click', () => {
-        applyLanguage(
-          button.dataset.language,
-          true
-        );
-      });
+  document.querySelectorAll('[data-language]').forEach((button) => {
+    button.addEventListener('click', () => {
+      applyLanguage(button.dataset.language, true);
     });
+  });
 
   /*
    * Choose the initial language.
@@ -515,8 +464,7 @@
    * 3. English
    */
 
-  const requested =
-    new URLSearchParams(location.search).get('lang');
+  const requested = new URLSearchParams(location.search).get('lang');
 
   const saved = readSaved();
 
@@ -529,5 +477,4 @@
   }
 
   applyLanguage(initialLanguage);
-
 })();
