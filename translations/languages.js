@@ -11,7 +11,7 @@
  *
  * The Pfälzisch and Latin translations are first drafts.
  */
-
+ 
 (() => {
   const translations = {
 
