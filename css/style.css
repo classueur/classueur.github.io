@@ -82,3 +82,87 @@ body, h1, h2, h3, h4, h5, h6 {
   margin-left: -24px;
   margin-right: -24px;
 }
+
+
+
+
+
+/* ==================================================
+   SHARED LANGUAGE SWITCH
+   Homepage and running pages
+   ================================================== */
+
+/* Desktop: position and separation */
+
+.language-switch,
+.running-language-switch {
+  margin: auto 14px 20px;
+  padding-top: 16px;
+  border-top: 1px solid #666;
+}
+
+/* Desktop: two language buttons per row */
+
+.language-options,
+.running-language-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+/* Language buttons */
+
+.language-options button,
+.running-language-options button {
+  min-width: 0;
+  min-height: 34px;
+  padding: 5px 2px;
+
+  border: 0;
+  border-radius: 4px;
+
+  background: transparent;
+  color: #ddd;
+
+  font: 700 12px Montserrat, sans-serif;
+  cursor: pointer;
+}
+
+/* Currently selected language */
+
+.language-options button[aria-pressed="true"],
+.running-language-options button[aria-pressed="true"] {
+  background: #eee;
+  color: #171717;
+}
+
+/* Keyboard focus */
+
+.language-options button:focus-visible,
+.running-language-options button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Disabled languages, if used */
+
+.language-options button:disabled,
+.running-language-options button:disabled {
+  color: #888;
+  cursor: not-allowed;
+}
+
+/* Mobile language bar */
+
+.mobile-languages,
+.running-mobile-languages {
+  padding: 5px 12px 8px;
+  background: #222;
+}
+
+/* Mobile: six languages in one row */
+
+.mobile-languages .language-options,
+.running-mobile-languages .running-language-options {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
