@@ -1,15 +1,24 @@
 /*
- * Language switch for the homepage
+ * Homepage language switch
  *
- * Available in this first test:
- *   EN – English
- *   DE – German
+ * Available languages:
+ *   EN  – English
+ *   DE  – Deutsch
+ *   FR  – Français
+ *   IT  – Italiano
+ *   PFL – Pfälzisch
+ *   LAT – Latein
  *
- * The translations are kept in this file for now.
+ * The Pfälzisch and Latin translations are first drafts.
  */
 
 (() => {
   const translations = {
+
+    /* ==================================================
+       ENGLISH
+       ================================================== */
+
     en: {
       nav_label: 'Main navigation',
       language_label: 'Language selection',
@@ -28,7 +37,8 @@
       photos_description: 'random photos',
 
       running_title: 'RUNNING',
-      running_description: 'Competition courses',
+      running_description:
+        'Race result extraction and competition courses',
 
       go: 'Go',
 
@@ -50,8 +60,13 @@
       privacy: 'Data protection',
 
       sent: 'Message sent successfully!',
-      failed: 'Failed to send message:',
+      failed: 'Failed to send message:'
     },
+
+
+    /* ==================================================
+       DEUTSCH
+       ================================================== */
 
     de: {
       nav_label: 'Hauptnavigation',
@@ -68,10 +83,11 @@
       maths_description: 'Forschung und Lehre',
 
       photos_title: 'FOTOS',
-      photos_description: 'Verschiedene Fotos',
+      photos_description: 'Zufällige Fotos',
 
       running_title: 'LAUFEN',
-      running_description: 'Wettkampfstrecken',
+      running_description:
+        'Wettkampfergebnisse extrahieren und Wettkampfstrecken',
 
       go: 'Ansehen',
 
@@ -93,14 +109,210 @@
       privacy: 'Datenschutz',
 
       sent: 'Nachricht erfolgreich gesendet!',
-      failed: 'Die Nachricht konnte nicht gesendet werden:',
+      failed: 'Die Nachricht konnte nicht gesendet werden:'
     },
+
+
+    /* ==================================================
+       FRANÇAIS
+       ================================================== */
+
+    fr: {
+      nav_label: 'Navigation principale',
+      language_label: 'Choix de la langue',
+
+      menu_maths: 'MATHS',
+      menu_photos: 'PHOTOS',
+      menu_running: 'COURSE À PIED',
+      menu_contact: 'CONTACT',
+
+      what_to_see: 'Que souhaitez-vous voir ?',
+
+      maths_title: 'MATHÉMATIQUES',
+      maths_description: 'Recherche et enseignement',
+
+      photos_title: 'PHOTOS',
+      photos_description: 'Photos diverses',
+
+      running_title: 'COURSE À PIED',
+      running_description:
+        'Extraction de résultats et parcours de compétition',
+
+      go: 'Voir',
+
+      contact_title: 'Me contacter',
+      contact_description:
+        'Vous souhaitez me contacter ? Envoyez-moi un message à l’aide du formulaire ci-dessous !',
+
+      name: 'Nom',
+      email: 'E-mail',
+      subject: 'Objet',
+      message: 'Message',
+
+      send: 'ENVOYER LE MESSAGE',
+
+      coded_with: 'Créé avec HTML 5, CSS 3, JavaScript,',
+      and_fontawesome: 'et Font Awesome',
+
+      imprint: 'Mentions légales',
+      privacy: 'Protection des données',
+
+      sent: 'Message envoyé avec succès !',
+      failed: 'Le message n’a pas pu être envoyé :'
+    },
+
+
+    /* ==================================================
+       ITALIANO
+       ================================================== */
+
+    it: {
+      nav_label: 'Navigazione principale',
+      language_label: 'Selezione della lingua',
+
+      menu_maths: 'MATEMATICA',
+      menu_photos: 'FOTO',
+      menu_running: 'CORSA',
+      menu_contact: 'CONTATTI',
+
+      what_to_see: 'Che cosa desideri vedere?',
+
+      maths_title: 'MATEMATICA',
+      maths_description: 'Ricerca e insegnamento',
+
+      photos_title: 'FOTO',
+      photos_description: 'Foto varie',
+
+      running_title: 'CORSA',
+      running_description:
+        'Estrazione di risultati e percorsi di gara',
+
+      go: 'Vai',
+
+      contact_title: 'Contattami',
+      contact_description:
+        'Vuoi contattarmi? Inviami un messaggio tramite il modulo seguente!',
+
+      name: 'Nome',
+      email: 'E-mail',
+      subject: 'Oggetto',
+      message: 'Messaggio',
+
+      send: 'INVIA MESSAGGIO',
+
+      coded_with: 'Realizzato con HTML 5, CSS 3, JavaScript,',
+      and_fontawesome: 'e Font Awesome',
+
+      imprint: 'Note legali',
+      privacy: 'Protezione dei dati',
+
+      sent: 'Messaggio inviato con successo!',
+      failed: 'Impossibile inviare il messaggio:'
+    },
+
+
+    /* ==================================================
+       PFÄLZISCH — ERSTER ENTWURF
+       ================================================== */
+
+    pfl: {
+      nav_label: 'Hauptmenü',
+      language_label: 'Sprooch auswehle',
+
+      menu_maths: 'MATHEMATIK',
+      menu_photos: 'BILDER',
+      menu_running: 'LAUFE',
+      menu_contact: 'KONTAKT',
+
+      what_to_see: 'Was willschde sehn?',
+
+      maths_title: 'MATHEMATIK',
+      maths_description: 'Forschung un Lehre',
+
+      photos_title: 'BILDER',
+      photos_description: 'Bilder kreiz un quer',
+
+      running_title: 'LAUFE',
+      running_description:
+        'Wettkampfergebniss extrahiere un Wettkampfstrecke',
+
+      go: 'Angucke',
+
+      contact_title: 'Kontakt',
+      contact_description:
+        'Willschde mir schreibe? Dann schick mir e Nachricht mit dem Formular!',
+
+      name: 'Name',
+      email: 'E-Mail',
+      subject: 'Betreff',
+      message: 'Nachricht',
+
+      send: 'NACHRICHT SCHICKE',
+
+      coded_with: 'Erstellt mit HTML 5, CSS 3, JavaScript,',
+      and_fontawesome: 'un Font Awesome',
+
+      imprint: 'Impressum',
+      privacy: 'Datenschutz',
+
+      sent: 'Die Nachricht is verschickt!',
+      failed: 'Die Nachricht konnt net verschickt werre:'
+    },
+
+
+    /* ==================================================
+       LATIN — FIRST DRAFT
+       ================================================== */
+
+    la: {
+      nav_label: 'Navigatio principalis',
+      language_label: 'Linguae electio',
+
+      menu_maths: 'MATH.',
+      menu_photos: 'PHOT.',
+      menu_running: 'CURSUS',
+      menu_contact: 'CONTACTUS',
+
+      what_to_see: 'Quid videre vis?',
+
+      maths_title: 'MATHEMATICA',
+      maths_description: 'Investigatio et doctrina',
+
+      photos_title: 'PHOTOGRAPHIAE',
+      photos_description: 'Photographiae variae',
+
+      running_title: 'CURSUS',
+      running_description:
+        'Extractio eventuum certaminum et itinera cursuum',
+
+      go: 'Vide',
+
+      contact_title: 'Mihi scribe',
+      contact_description:
+        'Visne mihi scribere? Nuntium per formulam infra mitte!',
+
+      name: 'Nomen',
+      email: 'Inscriptio electronica',
+      subject: 'Argumentum',
+      message: 'Nuntius',
+
+      send: 'NUNTIUM MITTE',
+
+      coded_with: 'Factum cum HTML 5, CSS 3, JavaScript,',
+      and_fontawesome: 'et Font Awesome',
+
+      imprint: 'Notitia legalis',
+      privacy: 'Tutela datorum',
+
+      sent: 'Nuntius missus est!',
+      failed: 'Nuntius mitti non potuit:'
+    }
   };
 
-  /*
-   * The selected language is stored in the visitor's browser.
-   * The same key can later be used by the other pages.
-   */
+
+  /* ==================================================
+     LANGUAGE SELECTION
+     ================================================== */
 
   const storageKey = 'classueur-language';
 
@@ -109,7 +321,10 @@
    */
 
   function supported(language) {
-    return Object.prototype.hasOwnProperty.call(translations, language);
+    return Object.prototype.hasOwnProperty.call(
+      translations,
+      language
+    );
   }
 
   /*
@@ -132,9 +347,6 @@
 
   /*
    * Save a newly selected language.
-   *
-   * The page still works if browser storage is unavailable;
-   * the choice simply will not be remembered.
    */
 
   function save(language) {
@@ -166,12 +378,9 @@
 
     /*
      * Translate ordinary text elements.
-     *
-     * Example:
-     * <h1 data-i18n="maths_title">MATHEMATICS</h1>
      */
 
-    document.querySelectorAll('[data-i18n]').forEach((element) => {
+    document.querySelectorAll('[data-i18n]').forEach(element => {
       const key = element.dataset.i18n;
       const value = words[key];
 
@@ -182,25 +391,24 @@
 
     /*
      * Translate placeholders in the contact form.
-     *
-     * Example:
-     * <input data-i18n-placeholder="subject">
      */
 
-    document.querySelectorAll('[data-i18n-placeholder]').forEach((element) => {
-      const key = element.dataset.i18nPlaceholder;
-      const value = words[key];
+    document
+      .querySelectorAll('[data-i18n-placeholder]')
+      .forEach(element => {
+        const key = element.dataset.i18nPlaceholder;
+        const value = words[key];
 
-      if (value !== undefined) {
-        element.placeholder = value;
-      }
-    });
+        if (value !== undefined) {
+          element.placeholder = value;
+        }
+      });
 
     /*
      * Translate accessibility labels.
      */
 
-    document.querySelectorAll('[data-i18n-aria]').forEach((element) => {
+    document.querySelectorAll('[data-i18n-aria]').forEach(element => {
       const key = element.dataset.i18nAria;
       const value = words[key];
 
@@ -213,10 +421,13 @@
      * Highlight the currently selected language.
      */
 
-    document.querySelectorAll('[data-language]').forEach((button) => {
+    document.querySelectorAll('[data-language]').forEach(button => {
       const isSelected = button.dataset.language === language;
 
-      button.setAttribute('aria-pressed', String(isSelected));
+      button.setAttribute(
+        'aria-pressed',
+        String(isSelected)
+      );
     });
 
     /*
@@ -232,7 +443,7 @@
    * Connect the language buttons to the switching function.
    */
 
-  document.querySelectorAll('[data-language]').forEach((button) => {
+  document.querySelectorAll('[data-language]').forEach(button => {
     button.addEventListener('click', () => {
       applyLanguage(button.dataset.language, true);
     });
