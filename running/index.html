@@ -4,46 +4,142 @@
     <title>Running | Caroline Lassueur</title>
 
     <meta charset="UTF-8" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <!-- W3.CSS -->
+
     <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css" />
 
     <!-- Font -->
+
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css?family=Montserrat:400,600,700,800"
     />
 
-    <!-- Icons -->
+    <!-- Font Awesome -->
+
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
     />
 
     <!-- Global stylesheet -->
+
     <link rel="stylesheet" href="/css/style.css" />
 
     <!-- Running page stylesheet -->
+
     <link rel="stylesheet" href="/running/style.css" />
+
+    <!-- Language switch -->
+
+    <style>
+      /*
+     * The sidebar is a column so that the language switch
+     * can remain at the bottom.
+     */
+
+      .running-sidebar {
+        display: flex !important;
+        flex-direction: column;
+        overflow-y: auto;
+      }
+
+      /* Desktop language switch */
+
+      .running-language-switch {
+        margin: auto 14px 20px;
+        padding-top: 16px;
+        border-top: 1px solid #666;
+      }
+
+      .running-language-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+      }
+
+      .running-language-options button {
+        min-width: 0;
+        min-height: 34px;
+        padding: 5px 2px;
+
+        border: 0;
+        border-radius: 4px;
+
+        background: transparent;
+        color: #ddd;
+
+        font: 700 12px Montserrat, sans-serif;
+        cursor: pointer;
+      }
+
+      .running-language-options button[aria-pressed='true'] {
+        background: #eee;
+        color: #171717;
+      }
+
+      .running-language-options button:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+      }
+
+      /* Mobile language switch */
+
+      .running-mobile-languages {
+        padding: 5px 12px 8px;
+        background: #222;
+      }
+
+      .running-mobile-languages .running-language-options {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+
+      /*
+     * Allow translated labels to wrap instead of being
+     * cut off in the narrow sidebar.
+     */
+
+      .running-sidebar p,
+      .running-sidebar .running-subnav span {
+        overflow-wrap: anywhere;
+      }
+
+      @media (max-width: 600px) {
+        .running-sidebar {
+          display: none !important;
+        }
+
+        /*
+       * Space for the mobile menu and language switch.
+       */
+
+        #main {
+          padding-top: 95px !important;
+        }
+      }
+    </style>
   </head>
 
   <body class="w3-black">
     <!-- ==================================================
-         SIDEBAR
-         Visible on medium and large screens
-         ================================================== -->
+       SIDEBAR
+       Visible on medium and large screens
+       ================================================== -->
 
     <nav
       class="w3-sidebar w3-bar-block w3-small w3-hide-small w3-center running-sidebar"
       aria-label="Running navigation"
+      data-i18n-aria="running_nav_label"
     >
       <!-- HOME -->
 
       <a href="/" class="w3-bar-item w3-button w3-padding-large w3-hover-black">
         <i class="fa-solid fa-house w3-xxlarge" aria-hidden="true"></i>
 
-        <p>HOME</p>
+        <p data-i18n="menu_home">HOME</p>
       </a>
 
       <!-- RUNNING: active parent page -->
@@ -55,7 +151,7 @@
       >
         <i class="fa-solid fa-person-running w3-xxlarge" aria-hidden="true"></i>
 
-        <p>RUNNING</p>
+        <p data-i18n="menu_running">RUNNING</p>
       </a>
 
       <!-- RUNNING SUBSECTIONS -->
@@ -64,81 +160,229 @@
         <a href="#results">
           <i class="fa-solid fa-list-ol" aria-hidden="true"></i>
 
-          <span>
-            RESULT<br />
-            EXTRACTION
-          </span>
+          <span data-i18n="menu_results"> RESULT EXTRACTION </span>
         </a>
 
         <a href="#courses">
           <i class="fa-regular fa-map" aria-hidden="true"></i>
 
-          <span>
-            RUNNING<br />
-            COURSES
-          </span>
+          <span data-i18n="menu_courses"> RUNNING COURSES </span>
         </a>
+      </div>
+
+      <!-- LANGUAGE SWITCH -->
+
+      <div
+        class="running-language-switch"
+        role="group"
+        aria-label="Language selection"
+        data-i18n-aria="language_label"
+      >
+        <div class="running-language-options">
+          <button
+            type="button"
+            data-language="en"
+            lang="en"
+            aria-label="English"
+            aria-pressed="true"
+          >
+            EN
+          </button>
+
+          <button
+            type="button"
+            data-language="de"
+            lang="de"
+            aria-label="Deutsch"
+            aria-pressed="false"
+          >
+            DE
+          </button>
+
+          <button
+            type="button"
+            data-language="fr"
+            lang="fr"
+            aria-label="Français"
+            aria-pressed="false"
+          >
+            FR
+          </button>
+
+          <button
+            type="button"
+            data-language="it"
+            lang="it"
+            aria-label="Italiano"
+            aria-pressed="false"
+          >
+            IT
+          </button>
+
+          <button
+            type="button"
+            data-language="pfl"
+            lang="pfl"
+            aria-label="Pfälzisch"
+            aria-pressed="false"
+          >
+            PFL
+          </button>
+
+          <button
+            type="button"
+            data-language="la"
+            lang="la"
+            aria-label="Latina"
+            aria-pressed="false"
+          >
+            LAT
+          </button>
+        </div>
       </div>
     </nav>
 
     <!-- ==================================================
-         MOBILE NAVIGATION
-         Visible on small screens
-         ================================================== -->
+       MOBILE NAVIGATION
+       Visible on small screens
+       ================================================== -->
 
     <nav
       class="w3-top w3-hide-large w3-hide-medium"
       aria-label="Mobile running navigation"
+      data-i18n-aria="mobile_nav_label"
     >
       <div class="running-mobile-grid">
-        <a href="/"> HOME </a>
+        <a href="/" data-i18n="menu_home"> HOME </a>
 
-        <a href="/running/" class="running-active" aria-current="page">
+        <a
+          href="/running/"
+          class="running-active"
+          aria-current="page"
+          data-i18n="menu_running"
+        >
           RUNNING
         </a>
 
-        <a href="#results">
-          RESULT<br />
-          EXTRACTION
-        </a>
+        <a href="#results" data-i18n="menu_results"> RESULT EXTRACTION </a>
 
-        <a href="#courses">
-          RUNNING<br />
-          COURSES
-        </a>
+        <a href="#courses" data-i18n="menu_courses"> RUNNING COURSES </a>
+      </div>
+
+      <!-- MOBILE LANGUAGE SWITCH -->
+
+      <div
+        class="running-mobile-languages"
+        role="group"
+        aria-label="Language selection"
+        data-i18n-aria="language_label"
+      >
+        <div class="running-language-options">
+          <button
+            type="button"
+            data-language="en"
+            lang="en"
+            aria-label="English"
+            aria-pressed="true"
+          >
+            EN
+          </button>
+
+          <button
+            type="button"
+            data-language="de"
+            lang="de"
+            aria-label="Deutsch"
+            aria-pressed="false"
+          >
+            DE
+          </button>
+
+          <button
+            type="button"
+            data-language="fr"
+            lang="fr"
+            aria-label="Français"
+            aria-pressed="false"
+          >
+            FR
+          </button>
+
+          <button
+            type="button"
+            data-language="it"
+            lang="it"
+            aria-label="Italiano"
+            aria-pressed="false"
+          >
+            IT
+          </button>
+
+          <button
+            type="button"
+            data-language="pfl"
+            lang="pfl"
+            aria-label="Pfälzisch"
+            aria-pressed="false"
+          >
+            PFL
+          </button>
+
+          <button
+            type="button"
+            data-language="la"
+            lang="la"
+            aria-label="Latina"
+            aria-pressed="false"
+          >
+            LAT
+          </button>
+        </div>
       </div>
     </nav>
 
     <!-- ==================================================
-         PAGE CONTENT
-         ================================================== -->
+       PAGE CONTENT
+       ================================================== -->
 
     <main class="w3-padding-large" id="main">
       <!-- ==================================================
-           MAIN TITLE
-           ================================================== -->
+         MAIN TITLE
 
-      <header class="w3-container w3-center running-header">
-        <h1 class="w3-text-light-grey running-title">RUNNING</h1>
-      </header>
+         Temporarily hidden.
+         Remove the comment markers to display it again.
+         ================================================== -->
+
+      <!--
+    <header class="w3-container w3-center running-header">
+      <h1
+        class="w3-text-light-grey running-title"
+        data-i18n="page_title"
+      >
+        RUNNING
+      </h1>
+    </header>
+    -->
 
       <!-- ==================================================
-           RESULT EXTRACTION
-           ================================================== -->
+         RESULT EXTRACTION
+         ================================================== -->
 
       <section class="w3-content w3-text-grey w3-padding-64" id="results">
-        <h2 class="w3-text-light-grey">RESULT EXTRACTION</h2>
+        <h2 class="w3-text-light-grey" data-i18n="results_title">
+          RESULT EXTRACTION
+        </h2>
 
         <hr class="section-divider" />
 
-        <p>
+        <p data-i18n="results_intro">
           Tools for finding and extracting race results. Select a results
           service below to open the corresponding tool.
         </p>
 
         <!-- ==================================================
-             THREE RESULT EXTRACTION CARDS
-             ================================================== -->
+           THREE RESULT EXTRACTION CARDS
+           ================================================== -->
 
         <div class="result-grid">
           <!-- my.raceresult -->
@@ -151,7 +395,10 @@
 
             <h3 class="result-card-title">my.raceresult</h3>
 
-            <p class="result-card-description">
+            <p
+              class="result-card-description"
+              data-i18n="raceresult_description"
+            >
               Extract results from my.raceresult event pages.
             </p>
 
@@ -159,8 +406,9 @@
               class="result-tool-link"
               href="/running/ResultExtractors/myraceresult/"
               aria-label="Open my.raceresult extraction tool"
+              data-i18n-aria="raceresult_link_label"
             >
-              Open tool &rarr;
+              <span data-i18n="open_tool">Open tool</span> &rarr;
             </a>
           </div>
 
@@ -174,7 +422,7 @@
 
             <h3 class="result-card-title">runtix / BR-Timing</h3>
 
-            <p class="result-card-description">
+            <p class="result-card-description" data-i18n="brtiming_description">
               Extract results from BR-Timing event pages.
             </p>
 
@@ -182,8 +430,9 @@
               class="result-tool-link"
               href="/running/ResultExtractors/brtiming/"
               aria-label="Open runtix / BR-Timing extraction tool"
+              data-i18n-aria="brtiming_link_label"
             >
-              Open tool &rarr;
+              <span data-i18n="open_tool">Open tool</span> &rarr;
             </a>
           </div>
 
@@ -197,7 +446,7 @@
 
             <h3 class="result-card-title">Parkruns</h3>
 
-            <p class="result-card-description">
+            <p class="result-card-description" data-i18n="parkrun_description">
               Extract parkrun results for TSG 1861 KL runners and walkers.
             </p>
 
@@ -205,23 +454,28 @@
               class="result-tool-link"
               href="/running/ResultExtractors/parkruns/"
               aria-label="Open parkrun extraction tool"
+              data-i18n-aria="parkrun_link_label"
             >
-              Open tool &rarr;
+              <span data-i18n="open_tool">Open tool</span> &rarr;
             </a>
           </div>
         </div>
       </section>
 
       <!-- ==================================================
-           RUNNING COURSES
-           ================================================== -->
+         RUNNING COURSES
+         ================================================== -->
 
       <section class="w3-content w3-text-grey w3-padding-64" id="courses">
-        <h2 class="w3-text-light-grey">RUNNING COURSES</h2>
+        <h2 class="w3-text-light-grey" data-i18n="courses_title">
+          RUNNING COURSES
+        </h2>
 
         <hr class="section-divider" />
 
-        <p>Explore a collection of running courses and routes.</p>
+        <p data-i18n="courses_description">
+          Explore a collection of running courses and routes.
+        </p>
 
         <a
           href="/running/courses/"
@@ -229,38 +483,62 @@
         >
           <i class="fa-regular fa-map w3-margin-right" aria-hidden="true"></i>
 
-          View running courses
+          <span data-i18n="view_courses"> View running courses </span>
         </a>
       </section>
     </main>
 
-    <!-- Footer -->
+    <!-- ==================================================
+       FOOTER
+       ================================================== -->
 
-<footer class="site-footer">
-<br>
-<div class="site-footer-content">
-  <p>
-    © 2026 Caroline Lassueur
-  </p>
+    <footer class="site-footer">
+      <br />
 
-  <p class="w3-medium">Coded with HTML 5, CSS 3, JavaScript, <a href="https://www.w3schools.com/w3css/default.asp" target="_blank" class="w3-hover-text-green">w3.css</a> and Font Awesome</p>
+      <div class="site-footer-content">
+        <p>© 2026 Caroline Lassueur</p>
 
-  <p class="site-footer-links">
-    <a href="/imprint.html">
-      <i class="fa-solid fa-gavel" aria-hidden="true"></i>
-      Imprint
-    </a>
+        <p class="w3-medium">
+          <span data-i18n="coded_with">
+            Coded with HTML 5, CSS 3, JavaScript,
+          </span>
 
-    <span aria-hidden="true"> | </span>
+          <a
+            href="https://www.w3schools.com/w3css/default.asp"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w3-hover-text-green"
+          >
+            w3.css
+          </a>
 
-    <a href="/dataprotection.html">
-      <i class="fa-solid fa-shield" aria-hidden="true"></i>
-      Data protection
-    </a>
-  </p>
-</div>
-</footer>
- <!--  End footer -->
-    
+          <span data-i18n="and_fontawesome"> and Font Awesome </span>
+        </p>
+
+        <p class="site-footer-links">
+          <a href="/imprint.html">
+            <i class="fa-solid fa-gavel" aria-hidden="true"></i>
+
+            <span data-i18n="imprint"> Imprint </span>
+          </a>
+
+          <span aria-hidden="true"> | </span>
+
+          <a href="/dataprotection.html">
+            <i class="fa-solid fa-shield" aria-hidden="true"></i>
+
+            <span data-i18n="privacy"> Data protection </span>
+          </a>
+        </p>
+      </div>
+    </footer>
+
+    <!-- End footer -->
+
+    <!-- ==================================================
+       TRANSLATIONS
+       ================================================== -->
+
+    <script src="/translations/running-languages.js"></script>
   </body>
 </html>
