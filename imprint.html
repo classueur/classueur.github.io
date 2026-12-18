@@ -1,1 +1,218 @@
 
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Impressum | Caroline Lassueur</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #101010;
+        color: #ddd;
+        font: 1.04rem/1.7 system-ui, sans-serif;
+      }
+
+      nav {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 12rem;
+        background: #222;
+        padding: 3rem 1rem;
+      }
+
+      nav a {
+        display: block;
+        padding: 0.8rem;
+        color: white;
+        text-decoration: none;
+      }
+
+      nav a:hover,
+      nav [aria-current] {
+        background: #000;
+      }
+
+      main,
+      footer {
+        margin-left: 12rem;
+        padding: 2rem clamp(1rem, 6vw, 6rem);
+      }
+
+      article {
+        max-width: 72ch;
+        overflow-wrap: anywhere;
+      }
+
+      h1,
+      h2 {
+        color: white;
+        line-height: 1.25;
+        font-weight: 500;
+        hyphens: auto;
+      }
+
+      h1 {
+        font-size: clamp(1.7rem, 4vw, 3rem);
+        border-bottom: 1px solid #777;
+        padding-bottom: 0.6em;
+      }
+
+      h2 {
+        font-size: 1.3rem;
+        margin-top: 2em;
+      }
+
+      address {
+        font-style: normal;
+      }
+
+      a {
+        color: #baddff;
+        text-underline-offset: 0.2em;
+      }
+
+      mark {
+        background: #ffe5a0;
+        color: #201700;
+      }
+
+      aside {
+        border-left: 3px solid #baddff;
+        padding: 1rem 1.4rem;
+        background: #222;
+      }
+
+      aside h2 {
+        margin-top: 0;
+      }
+
+      footer {
+        background: #191919;
+        font-size: 0.92rem;
+      }
+
+      @media (max-width: 850px) {
+        nav {
+          position: static;
+          width: auto;
+          display: flex;
+          flex-wrap: wrap;
+          padding: 0.4rem;
+        }
+
+        nav a {
+          padding: 0.5rem;
+        }
+
+        main,
+        footer {
+          margin: 0;
+          padding: 1rem;
+        }
+      }
+
+      @media print {
+        body,
+        aside {
+          color: black;
+          background: white;
+        }
+
+        main {
+          margin: 0;
+          padding: 0;
+        }
+
+        nav,
+        footer {
+          display: none;
+        }
+
+        h1,
+        h2,
+        a {
+          color: black;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav aria-label="Hauptnavigation">
+      <a href="https://classueur.github.io/"> Caroline Lassueur </a>
+
+      <a href="https://classueur.github.io/maths/"> Mathematik </a>
+
+      <a href="https://classueur.github.io/running/"> Laufen </a>
+
+      <a aria-current="page" href="imprint.html"> Impressum </a>
+
+      <a href="dataprotection.html"> Datenschutz </a>
+    </nav>
+
+    <main>
+      <article>
+        <h1>Impressum</h1>
+
+        <h2>Angaben gemäß § 18 Abs. 1 MStV</h2>
+
+        <address>
+          Dr. Caroline Lassueur<br />
+          <mark>[Straße und Hausnummer]</mark><br />
+          <mark>[PLZ und Ort]</mark><br />
+          Deutschland<br />
+          E-Mail: <mark>[E-Mail-Adresse]</mark>
+        </address>
+
+        <h2>Über diese Website</h2>
+
+        <p>
+          Ich betreibe diese Website privat und ohne kommerzielle Interessen.
+          Hier stelle ich meine Arbeit in Forschung und Lehre sowie meine
+          Fotografien und Laufprojekte vor. Ich spreche dabei ausschließlich für
+          mich selbst.
+        </p>
+
+        <h2>Urheberrecht</h2>
+
+        <p>
+          Für Publikationen, Lehrmaterialien, Fotografien und Programme gelten
+          die jeweils angegebenen Lizenzbedingungen. Soweit eine Nutzung weder
+          gesetzlich erlaubt noch durch eine Lizenz gedeckt ist, benötigen Sie
+          die Zustimmung der jeweiligen Rechteinhaber.
+        </p>
+
+        <h2>Wettkampfergebnisse</h2>
+
+        <p>
+          Die Programme zur Auswertung von Wettkampfergebnissen können beim
+          Einlesen von Dateien Angaben übersehen oder falsch zuordnen. Bitte
+          vergleichen Sie die Auswertung vor einer Veröffentlichung mit der
+          offiziellen Ergebnisliste des Veranstalters.
+        </p>
+
+        <h2>Hinweise und Rückfragen</h2>
+
+        <p>
+          Wenn Ihnen Fehler oder mögliche Rechtsverletzungen auffallen,
+          schreiben Sie mir bitte an die oben angegebene E-Mail-Adresse.
+          Informationen zur Verarbeitung Ihrer Daten finden Sie in der
+          <a href="dataprotection.html">Datenschutzerklärung</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer>
+      © 2026 Caroline Lassueur ·
+      <a href="imprint.html">Impressum</a> ·
+      <a href="dataprotection.html">Datenschutz</a>
+    </footer>
+  </body>
+</html>
