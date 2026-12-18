@@ -1,3 +1,7 @@
+/* ==================================================
+   FARBEN UND GRUNDEINSTELLUNGEN
+   ================================================== */
+
 :root {
   --background: #000000;
   --section-background: #181818;
@@ -27,6 +31,10 @@ main {
   padding: 30px 24px;
 }
 
+/* ==================================================
+   ÜBERSCHRIFTEN
+   ================================================== */
+
 h1.main-title {
   font-size: 32px;
   font-weight: normal;
@@ -46,6 +54,10 @@ h3 {
 .code-heading {
   margin-top: 30px;
 }
+
+/* ==================================================
+   LINKS
+   ================================================== */
 
 a {
   color: inherit;
@@ -95,7 +107,7 @@ label {
   margin: 15px 0;
 }
 
-input:not([type='checkbox']),
+input:not([type="checkbox"]),
 textarea {
   display: block;
   width: 100%;
@@ -135,7 +147,7 @@ textarea {
   min-height: 90px;
 }
 
-input[type='file'] {
+input[type="file"] {
   cursor: pointer;
   min-width: 0;
 }
@@ -163,7 +175,7 @@ input[type='file'] {
   gap: 8px;
 }
 
-input[type='checkbox'] {
+input[type="checkbox"] {
   width: 16px;
   height: 16px;
   accent-color: var(--accent);
@@ -499,9 +511,9 @@ tbody tr:nth-child(even) {
   }
 }
 
-/* =========================================
-   Navigation for the result extraction pages
-   ========================================= */
+/* ==================================================
+   NAVIGATION FOR RESULT EXTRACTION PAGES
+   ================================================== */
 
 .extractor-navigation {
   position: fixed;
@@ -594,7 +606,9 @@ body.extractor-page {
   padding-left: 120px;
 }
 
-/* Mobile: navigation becomes a bar at the top */
+/* ==================================================
+   MOBILE NAVIGATION
+   ================================================== */
 
 @media (max-width: 600px) {
   .extractor-navigation {
@@ -643,5 +657,78 @@ body.extractor-page {
   body.extractor-page {
     padding-top: 56px;
     padding-left: 0;
+  }
+}
+
+/* ==================================================
+   LANGUAGE SWITCH — SIDEBAR
+   ================================================== */
+
+@media (min-width: 601px) {
+  .extractor-navigation {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .extractor-navigation .extractor-languages {
+    margin-top: auto;
+  }
+}
+
+.extractor-navigation .extractor-languages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  padding: 14px 12px 18px;
+  border-top: 1px solid #666;
+}
+
+.extractor-navigation .extractor-languages button {
+  min-width: 0;
+  min-height: 34px;
+  margin: 0;
+  padding: 8px 4px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #ddd;
+  font: 700 14px Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+
+.extractor-navigation .extractor-languages button:hover {
+  background: #444;
+  color: #fff;
+}
+
+.extractor-navigation
+  .extractor-languages
+  button[aria-pressed="true"],
+.extractor-navigation
+  .extractor-languages
+  button[aria-pressed="true"]:hover {
+  background: #eee;
+  color: #171717;
+}
+
+.extractor-navigation
+  .extractor-languages
+  button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Language switch on small screens */
+
+@media (max-width: 600px) {
+  .extractor-navigation .extractor-languages {
+    grid-column: 1 / -1;
+    padding: 3px 12px;
+    border-top: 1px solid #555;
+    background: #222;
+  }
+
+  body.extractor-page {
+    padding-top: 100px;
   }
 }
