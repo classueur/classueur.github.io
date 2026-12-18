@@ -2,7 +2,7 @@
 // HILFSFUNKTIONEN
 // ==================================================
 
-const $ = (id) => document.getElementById(id);
+const $ = (id) => document.getElementById(id);  
 
 const esc = (s) =>
   String(s ?? '').replace(
