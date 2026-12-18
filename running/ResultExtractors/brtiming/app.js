@@ -29,7 +29,41 @@ const clean = (s) =>
     .replace(/\s+/g, ' ')
     .trim();
 
-const log = (s) => ($('log').textContent = s);
+const t = (key) => window.RaceLang ? window.RaceLang.t(key) : key;
+let lastLog = 'Bereit.';
+let lastSupplement = '';
+
+// Keep the original message so it can be re-rendered after a language change.
+function message(text) {
+  if (window.RaceLang?.language !== 'en') return text;
+  const phrases = [
+    ['Bereit.', 'Ready.'],
+    ['Listen lokal im Browser gespeichert.', 'Lists saved locally in your browser.'],
+    ['Listen konnten nicht gespeichert werden:', 'Could not save lists:'],
+    ['Bitte mindestens einen Vereinsnamen oder Namen eingeben.', 'Please enter at least one club name or one person’s name.'],
+    ['Bitte HTML- oder PDF-Dateien auswählen.', 'Please select HTML or PDF files.'],
+    ['Nicht unterstütztes Dateiformat.', 'Unsupported file format.'],
+    ['Keine Ergebniszeilen erkannt. Bitte den Wettbewerb und den Listentyp „Gesamt“ auswählen und die vollständige Ergebnisliste speichern.', 'No result rows recognised. Please select the race and the “Gesamt” (overall) list and save the complete results.'],
+    ['Bitte Listentyp „Gesamt“ wählen.', 'Please select the “Gesamt” (overall) list.'],
+    ['Andere Veranstaltung – übersprungen.', 'Different event – skipped.'],
+    ['Listentyp nicht eindeutig als „Gesamt“ erkannt. Platzierungen bitte prüfen.', 'The list type was not clearly identified as “Gesamt” (overall). Please check the placings.'],
+    ['PDF-Daten und Platzierungen bitte sorgfältig prüfen.', 'Please check PDF data and placings carefully.'],
+    ['Keine Daten übernommen; vorhandene Tabelle bleibt erhalten.', 'No data imported; the existing table has been retained.'],
+    ['Import fehlgeschlagen:', 'Import failed:'],
+    ['Bitte markierten HTML-Code manuell kopieren.', 'Please copy the selected HTML code manually.'],
+    ['Keine fehlenden passenden Angaben ergänzt. Bitte Standarddistanz und Höhenmeter prüfen.', 'No matching missing details were added. Please check the default distance and elevation gain.'],
+    ['Zum Ergänzen der Tabelle bitte „Fehlende Angaben ergänzen“ wählen.', 'To update the table, select “Fill in missing details”.'],
+  ];
+  for (const [de, en] of phrases) text = text.replaceAll(de, en);
+  return text
+    .replace(/Lese Datei (\d+) von (\d+):/g, 'Reading file $1 of $2:')
+    .replace(/(\d+) Ergebniszeile\(n\) ergänzt\./g, '$1 result row(s) updated.')
+    .replace(/(\d+) erkannte Ergebniszeilen insgesamt\./g, '$1 result rows recognised in total.')
+    .replace(/(\d+) erkannte Ergebniszeilen\./g, '$1 result rows recognised.')
+    .replace(/(\d+) Treffer\./g, '$1 matches.');
+}
+const log = (text) => { lastLog = text; $('log').textContent = message(text); };
+const supplementStatus = (text) => { lastSupplement = text; $('supplement-status').textContent = message(text); };
 
 // ==================================================
 // VEREINS- UND NAMENSLISTEN
@@ -67,7 +101,7 @@ const fields = [
   'overall',
 ];
 
-const heads = ['Wer', 'Was', 'Zeit', 'AK', 'Pl. AK', 'M-F', 'GES'];
+const heads = ['who', 'what', 'time', 'age', 'age_place', 'mf', 'overall'];
 
 function match(name, club) {
   const n = norm(club);
@@ -262,9 +296,9 @@ $('supplement').onclick = () => {
 
   render();
 
-  $('supplement-status').textContent = n
+  supplementStatus(n
     ? `${n} Ergebniszeile(n) ergänzt.`
-    : 'Keine fehlenden passenden Angaben ergänzt. Bitte Standarddistanz und Höhenmeter prüfen.';
+    : 'Keine fehlenden passenden Angaben ergänzt. Bitte Standarddistanz und Höhenmeter prüfen.');
 };
 
 // ==================================================
@@ -1001,7 +1035,7 @@ async function runImport() {
 
       supplementRows();
 
-      $('supplement-status').textContent = '';
+      supplementStatus('');
 
       render();
     }
@@ -1049,8 +1083,8 @@ $('import').onclick = runImport;
 function render() {
   $('edit').innerHTML =
     '<thead><tr>' +
-    heads.map((h) => `<th>${h}</th>`).join('') +
-    '<th>Treffer</th><th></th></tr></thead><tbody>' +
+    heads.map((h) => `<th>${esc(t(h))}</th>`).join('') +
+    `<th>${esc(t('match'))}</th><th></th></tr></thead><tbody>` +
     rows
       .map(
         (r, i) =>
@@ -1063,17 +1097,17 @@ function render() {
             data-i="${i}"
             data-k="${k}"
             value="${esc(r[k])}"
-            ${k === 'distance' ? 'placeholder="Distanz, HM"' : ''}
+            ${k === 'distance' ? `placeholder="${esc(t('distance_hint'))}"` : ''}
           >
         </td>`
             )
             .join('') +
-          `<td>${esc(r.reason)}</td>` +
+          `<td>${esc(({Verein: t('club'), 'Name – prüfen': t('name_check'), Manuell: t('manual')})[r.reason] || r.reason)}</td>` +
           `<td>
         <button
           data-remove="${i}"
-          title="Zeile entfernen"
-          aria-label="Zeile entfernen"
+          title="${esc(t('remove'))}"
+          aria-label="${esc(t('remove'))}"
         >
           <i class="fa-solid fa-trash-can"></i>
         </button>
@@ -1168,7 +1202,7 @@ function readLinks() {
 
     return [
       {
-        label: 'Ergebnisse',
+        label: t('results'),
 
         url: url.href,
       },
@@ -1206,11 +1240,11 @@ function output() {
 
     '    <tr style="background:#333;color:#fff">',
 
-    ...['Wer', 'Was', 'Zeit', 'AK'].map(
-      (h) => `      <td style="padding:7px">${h}</td>`
+    ...['who', 'what', 'time', 'age'].map(
+      (h) => `      <td style="padding:7px">${esc(t(h))}</td>`
     ),
 
-    '      <td colspan="3" style="padding:7px">Platz: AK/M-F/GES</td>',
+    `      <td colspan="3" style="padding:7px">${esc(t('place_heading'))}</td>`,
 
     '    </tr>',
 
@@ -1328,8 +1362,7 @@ for (const id of ['title', 'tags', 'links', 'podium']) {
 
 for (const id of ['distance', 'elevation']) {
   $(id).oninput = () => {
-    $('supplement-status').textContent =
-      'Zum Ergänzen der Tabelle bitte „Fehlende Angaben ergänzen“ wählen.';
+    supplementStatus('Zum Ergänzen der Tabelle bitte „Fehlende Angaben ergänzen“ wählen.');
   };
 }
 
@@ -1341,12 +1374,12 @@ $('copy').onclick = async () => {
   try {
     await navigator.clipboard.writeText($('code').value);
 
-    $('copy').innerHTML = '<i class="fa-solid fa-check"></i> HTML kopiert';
+    $('copy').innerHTML = '<i class="fa-solid fa-check"></i> ' + t('copied');
 
     clearTimeout(copyTimer);
 
     copyTimer = setTimeout(() => {
-      $('copy').innerHTML = '<i class="fa-solid fa-copy"></i> HTML kopieren';
+      $('copy').innerHTML = '<i class="fa-solid fa-copy"></i> ' + t('copy_button');
     }, 1500);
   } catch {
     $('code').focus();
@@ -1376,11 +1409,11 @@ $('reset').onclick = () => {
 
   $('podium').checked = true;
 
-  $('supplement-status').textContent = '';
+  supplementStatus('');
 
   clearTimeout(copyTimer);
 
-  $('copy').innerHTML = '<i class="fa-solid fa-copy"></i> HTML kopieren';
+  $('copy').innerHTML = '<i class="fa-solid fa-copy"></i> ' + t('copy_button');
 
   render();
 
@@ -1392,3 +1425,13 @@ $('reset').onclick = () => {
 // ==================================================
 
 render();
+
+// Refresh translated labels and output without losing imported or edited rows.
+window.addEventListener('race-language-change', () => {
+  log(lastLog);
+  supplementStatus(lastSupplement);
+  clearTimeout(copyTimer);
+  $('copy').innerHTML = '<i class="fa-solid fa-copy"></i> ' + t('copy_button');
+  render();
+});
+log(lastLog);
