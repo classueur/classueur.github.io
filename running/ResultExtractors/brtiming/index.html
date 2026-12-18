@@ -1,10 +1,10 @@
-<!DOCTYPE html>  
+<!doctype html>
 <html lang="de">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>runtix / BR-timing – Ergebnisauswertung</title>
+    <title>runtix / BR-timing – Wettkampfergebnisse extrahieren</title>
 
     <!-- Other metadata and stylesheets -->
 
@@ -27,14 +27,14 @@
 
       <a href="/" class="nav-main-link">
         <i class="fa-solid fa-house" aria-hidden="true"></i>
-        <span>HOME</span>
+        <span data-i18n="nav_home">STARTSEITE</span>
       </a>
 
       <!-- RUNNING -->
 
       <a href="/running/" class="nav-main-link nav-running">
         <i class="fa-solid fa-person-running" aria-hidden="true"></i>
-        <span>RUNNING</span>
+        <span data-i18n="nav_running">LAUFEN</span>
       </a>
 
       <!-- RUNNING SUBSECTIONS -->
@@ -43,20 +43,34 @@
         <a href="/running/#results" class="nav-current" aria-current="location">
           <i class="fa-solid fa-list-ol" aria-hidden="true"></i>
 
-          <span>
-            RESULT<br />
-            EXTRACTION
-          </span>
+          <span data-i18n="nav_results">ERGEBNISSE EXTRAHIEREN</span>
         </a>
 
         <a href="/running/#courses">
           <i class="fa-regular fa-map" aria-hidden="true"></i>
 
-          <span>
-            RUNNING<br />
-            COURSES
-          </span>
+          <span data-i18n="nav_courses">LAUFSTRECKEN</span>
         </a>
+      </div>
+      <div class="extractor-languages" role="group" aria-label="Sprachauswahl">
+        <button
+          type="button"
+          data-language="en"
+          lang="en"
+          aria-label="English"
+          aria-pressed="false"
+        >
+          EN
+        </button>
+        <button
+          type="button"
+          data-language="de"
+          lang="de"
+          aria-label="Deutsch"
+          aria-pressed="false"
+        >
+          DE
+        </button>
       </div>
     </nav>
 
@@ -72,15 +86,15 @@
           rel="noopener noreferrer"
           >BR-timing</a
         >
-        – ERGEBNISAUSWERTUNG
+        – <span data-i18n="heading">WETTKAMPFERGEBNISSE EXTRAHIEREN</span>
       </h1>
 
       <div class="top-grid">
         <section class="import-section">
-          <h3>ERGEBNISSE IMPORTIEREN</h3>
+          <h3 data-i18n="import_title">ERGEBNISSE IMPORTIEREN</h3>
 
           <label>
-            HTML- oder PDF-Ergebnislisten
+            <span data-i18n="pdf_label">HTML- oder PDF-Ergebnislisten</span>
             <input
               id="html"
               type="file"
@@ -90,14 +104,16 @@
           </label>
 
           <button id="import">
-            <i class="fa-solid fa-file-import"></i> Dateien importieren
+            <i class="fa-solid fa-file-import"></i>
+            <span data-i18n="import_button">Dateien importieren</span>
           </button>
 
           <button id="reset" class="reset-button">
-            <i class="fa-solid fa-rotate-left"></i> Zurücksetzen
+            <i class="fa-solid fa-rotate-left"></i>
+            <span data-i18n="reset_button">Zurücksetzen</span>
           </button>
 
-          <p class="hinweis">
+          <p class="hinweis" data-i18n="import_info">
             Bitte geben Sie vor dem Import im nebenstehenden bzw. nachfolgenden
             Abschnitt mindestens einen Vereinsnamen oder einen Namen ein. Wählen
             Sie auf runtix.com den gewünschten Wettbewerb und möglichst den
@@ -110,23 +126,36 @@
         </section>
 
         <section class="runners-section">
-          <h3>VEREINE UND LÄUFER*INNEN</h3>
+          <h3 data-i18n="runners_title">VEREINE UND LÄUFER*INNEN</h3>
 
           <label>
-            Vereinsnamen (eine Variante pro Zeile)
-            <textarea id="clubs" placeholder="Vereinsnamen eingeben"></textarea>
+            <span data-i18n="clubs_label"
+              >Vereinsnamen (eine Variante pro Zeile)</span
+            >
+            <textarea
+              id="clubs"
+              data-i18n-placeholder="clubs_placeholder"
+              placeholder="Vereinsnamen eingeben"
+            ></textarea>
           </label>
 
           <label>
-            Läufer*innen (optional, ein Name pro Zeile)
-            <textarea id="names" placeholder="Vorname Nachname"></textarea>
+            <span data-i18n="names_label"
+              >Läufer*innen (optional, ein Name pro Zeile)</span
+            >
+            <textarea
+              id="names"
+              data-i18n-placeholder="names_placeholder"
+              placeholder="Vorname Nachname"
+            ></textarea>
           </label>
 
           <button id="save">
-            <i class="fa-solid fa-floppy-disk"></i> Listen speichern
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span data-i18n="save_button">Listen speichern</span>
           </button>
 
-          <p class="storage-info">
+          <p class="storage-info" data-i18n="storage_info">
             Die Listen werden lokal in Ihrem Browser gespeichert und stehen beim
             nächsten Besuch dieser Webseite wieder zur Verfügung.
           </p>
@@ -134,23 +163,34 @@
       </div>
 
       <section>
-        <h3>VERANSTALTUNGSDATEN</h3>
+        <h3 data-i18n="event_title">VERANSTALTUNGSDATEN</h3>
 
         <label>
-          Datum – Laufveranstaltung, Ort
-          <input id="title" placeholder="z. B. Datum – Kalmit-Berglauf" />
+          <span data-i18n="title_label">Datum – Laufveranstaltung, Ort</span>
+          <input
+            id="title"
+            data-i18n-placeholder="title_placeholder"
+            placeholder="z. B. Datum – Kalmit-Berglauf"
+          />
         </label>
 
         <div class="distance-fields">
           <label>
-            Wettkampf / Distanz (Standardwert)
-            <input id="distance" placeholder="z. B. 8,3 km" />
+            <span data-i18n="distance_label"
+              >Wettkampf / Distanz (Standardwert)</span
+            >
+            <input
+              id="distance"
+              data-i18n-placeholder="distance_placeholder"
+              placeholder="z. B. 8,3 km"
+            />
           </label>
 
           <label>
-            Höhenmeter (optional)
+            <span data-i18n="elevation_label">Höhenmeter (optional)</span>
             <input
               id="elevation"
+              data-i18n-placeholder="elevation_placeholder"
               type="number"
               min="0"
               step="1"
@@ -160,14 +200,19 @@
         </div>
 
         <label>
-          Tags (durch Komma getrennt)
-          <input id="tags" placeholder="z. B. Volkslauf, Berglauf, Trail" />
+          <span data-i18n="tags_label">Tags (durch Komma getrennt)</span>
+          <input
+            id="tags"
+            data-i18n-placeholder="tags_placeholder"
+            placeholder="z. B. Volkslauf, Berglauf, Trail"
+          />
         </label>
 
         <label>
-          Ergebnislink
+          <span data-i18n="links_label">Ergebnislink</span>
           <input
             id="links"
+            data-i18n-placeholder="links_placeholder"
             type="url"
             placeholder="z. B. https://runtix.com/…"
           />
@@ -175,15 +220,15 @@
 
         <label class="checkbox-label">
           <input type="checkbox" id="podium" checked />
-          AK-Podium fett markieren
+          <span data-i18n="podium_label">AK-Podium fett markieren</span>
         </label>
 
         <button id="supplement">
           <i class="fa-solid fa-arrows-rotate"></i>
-          Fehlende Angaben ergänzen
+          <span data-i18n="supplement_button">Fehlende Angaben ergänzen</span>
         </button>
 
-        <p class="storage-info">
+        <p class="storage-info" data-i18n="supplement_info">
           Fehlende Distanzen und Höhenmeter werden ergänzt. Höhenmeter werden
           nur bei passender Standarddistanz übernommen. Vorhandene Angaben
           bleiben erhalten.
@@ -193,9 +238,9 @@
       </section>
 
       <section>
-        <h3>ERGEBNISSE BEARBEITEN</h3>
+        <h3 data-i18n="edit_title">ERGEBNISSE BEARBEITEN</h3>
 
-        <p class="hinweis">
+        <p class="hinweis" data-i18n="edit_info">
           Namensübereinstimmungen ohne Vereinsnachweis bitte prüfen. Fehlende
           Platzierungen werden mit einem Gedankenstrich angezeigt. Distanz und
           Höhenmeter können je Zeile bearbeitet werden. Insbesondere aus
@@ -207,19 +252,21 @@
         </div>
 
         <button id="add">
-          <i class="fa-solid fa-plus"></i> Zeile hinzufügen
+          <i class="fa-solid fa-plus"></i>
+          <span data-i18n="add_button">Zeile hinzufügen</span>
         </button>
       </section>
 
       <section>
-        <h3>VORSCHAU</h3>
+        <h3 data-i18n="preview_title">VORSCHAU</h3>
 
         <div id="preview"></div>
 
-        <h3 class="code-heading">HTML-CODE</h3>
+        <h3 class="code-heading" data-i18n="html_title">HTML-CODE</h3>
 
         <button id="copy">
-          <i class="fa-solid fa-copy"></i> HTML kopieren
+          <i class="fa-solid fa-copy"></i>
+          <span data-i18n="copy_button">HTML kopieren</span>
         </button>
 
         <textarea
@@ -241,7 +288,9 @@
         <p>© 2026 Caroline Lassueur</p>
 
         <p class="w3-medium">
-          Erstellt mit HTML 5, CSS 3, JavaScript,
+          <span data-i18n="coded_with"
+            >Erstellt mit HTML 5, CSS 3, JavaScript,</span
+          >
           <a
             href="https://www.w3schools.com/w3css/default.asp"
             target="_blank"
@@ -249,20 +298,20 @@
             class="w3-hover-text-green"
             >w3.css</a
           >
-          und Font Awesome
+          <span data-i18n="and_fa">und Font Awesome</span>
         </p>
 
         <p class="site-footer-links">
           <a href="/imprint.html">
             <i class="fa-solid fa-gavel" aria-hidden="true"></i>
-            Impressum
+            <span data-i18n="imprint">Impressum</span>
           </a>
 
           <span aria-hidden="true"> | </span>
 
           <a href="/dataprotection.html">
             <i class="fa-solid fa-shield" aria-hidden="true"></i>
-            Datenschutz
+            <span data-i18n="privacy">Datenschutz</span>
           </a>
         </p>
       </div>
@@ -270,6 +319,7 @@
 
     <!-- End footer -->
 
+    <script src="/translations/brtiming-languages.js"></script>
     <script type="module" src="app.js"></script>
   </body>
 </html>
