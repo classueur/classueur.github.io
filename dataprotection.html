@@ -1,194 +1,149 @@
 <!doctype html>
 <html lang="de">
+
 <head>
-  <meta charset="utf-8">  
+
+  <meta charset="utf-8">
   <meta name="viewport"
         content="width=device-width, initial-scale=1">
 
   <title>Datenschutzerkl&auml;rung | Caroline Lassueur</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+  <!-- Stylesheets -->
 
-    body {
-      margin: 0;
-      background: #101010;
-      color: #ddd;
-      font: 1.04rem/1.7 system-ui, sans-serif;
-    }
+  <link rel="stylesheet"
+        href="https://www.w3schools.com/w3css/5/w3.css">
 
-    nav {
-      position: fixed;
-      inset: 0 auto 0 0;
-      width: 12rem;
-      background: #222;
-      padding: 3rem 1rem;
-    }
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css?family=Montserrat">
 
-    nav a {
-      display: block;
-      padding: .8rem;
-      color: white;
-      text-decoration: none;
-    }
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
 
-    nav a:hover,
-    nav [aria-current] {
-      background: #000;
-    }
+  <link rel="stylesheet" href="/css/style.css">
 
-    main,
-    footer {
-      margin-left: 12rem;
-      padding: 2rem clamp(1rem, 6vw, 6rem);
-    }
-
-    article {
-      max-width: 72ch;
-      overflow-wrap: anywhere;
-    }
-
-    h1,
-    h2 {
-      color: white;
-      line-height: 1.25;
-      font-weight: 500;
-      hyphens: auto;
-    }
-
-    h1 {
-      font-size: clamp(1.7rem, 4vw, 3rem);
-      border-bottom: 1px solid #777;
-      padding-bottom: .6em;
-    }
-
-    h2 {
-      font-size: 1.3rem;
-      margin-top: 2em;
-    }
-
-    address {
-      font-style: normal;
-    }
-
-    a {
-      color: #baddff;
-      text-underline-offset: .2em;
-    }
-
-    mark {
-      background: #ffe5a0;
-      color: #201700;
-    }
-
-    aside {
-      border-left: 3px solid #baddff;
-      padding: 1rem 1.4rem;
-      background: #222;
-    }
-
-    aside h2 {
-      margin-top: 0;
-    }
-
-    footer {
-      background: #191919;
-      font-size: .92rem;
-    }
-
-    @media (max-width: 850px) {
-      nav {
-        position: static;
-        width: auto;
-        display: flex;
-        flex-wrap: wrap;
-        padding: .4rem;
-      }
-
-      nav a {
-        padding: .5rem;
-      }
-
-      main,
-      footer {
-        margin: 0;
-        padding: 1rem;
-      }
-    }
-
-    @media print {
-      body,
-      aside {
-        color: black;
-        background: white;
-      }
-
-      main {
-        margin: 0;
-        padding: 0;
-      }
-
-      nav,
-      footer {
-        display: none;
-      }
-
-      h1,
-      h2,
-      a {
-        color: black;
-      }
-    }
-  </style>
 </head>
 
-<body>
+<body class="w3-black">
 
-  <nav aria-label="Hauptnavigation">
-    <a href="https://classueur.github.io/">
-      Caroline Lassueur
+  <!-- Sidebar -->
+
+  <nav class="w3-sidebar w3-bar-block w3-small w3-hide-small
+              w3-center home-sidebar"
+       aria-label="Hauptnavigation">
+
+    <!-- HOME -->
+
+    <a href="/"
+       class="w3-bar-item w3-button w3-padding-large w3-hover-black">
+
+      <i class="fa-solid fa-house w3-xxlarge"
+         aria-hidden="true"></i>
+
+      <p>HOME</p>
+
     </a>
 
-    <a href="https://classueur.github.io/maths/">
-      Mathematik
-    </a>
+    <!-- Submenu -->
 
-    <a href="https://classueur.github.io/running/">
-      Laufen
-    </a>
+    <div class="w3-border-left w3-border-dark-grey w3-tiny
+                w3-text-light-grey w3-margin-left">
 
-    <a href="imprint.html">
-      Impressum
-    </a>
+      <a href="/dataprotection.html"
+         class="w3-block w3-padding-16 w3-hover-black w3-dark-grey"
+         aria-current="page">
 
-    <a aria-current="page" href="dataprotection.html">
-      Datenschutz
-    </a>
+        <i class="fa-solid fa-shield-halved w3-xlarge"
+           aria-hidden="true"></i>
+
+        <p>DATENSCHUTZ</p>
+
+      </a>
+
+      <a href="/imprint.html"
+         class="w3-block w3-padding-16 w3-hover-black">
+
+        <i class="fa-solid fa-circle-info w3-xlarge"
+           aria-hidden="true"></i>
+
+        <p>IMPRESSUM</p>
+
+      </a>
+
+    </div>
+
   </nav>
 
-  <main>
-    <article>
+  <!-- Mobile navigation -->
 
-      <h1>Datenschutzerkl&auml;rung</h1>
+  <nav class="w3-hide-large w3-hide-medium"
+       id="myNavbar"
+       aria-label="Mobile Navigation">
 
-      <h2>1. Verantwortliche</h2>
+    <div class="w3-row w3-black w3-center w3-tiny">
+
+      <a href="/"
+         class="w3-third w3-padding-16">
+        HOME
+      </a>
+
+      <a href="/dataprotection.html"
+         class="w3-third w3-padding-16 w3-dark-grey"
+         aria-current="page">
+        DATENSCHUTZ
+      </a>
+
+      <a href="/imprint.html"
+         class="w3-third w3-padding-16">
+        IMPRESSUM
+      </a>
+
+    </div>
+
+  </nav>
+
+  <!-- Page content -->
+
+  <div class="w3-padding-large" id="main">
+
+    <main class="w3-content w3-padding-64 w3-text-light-grey">
+
+      <!-- Title -->
+
+      <h1 class="w3-xxlarge w3-text-light-grey">
+        Datenschutzerkl&auml;rung
+      </h1>
+
+      <hr class="w3-opacity">
+
+      <!-- Section 1 -->
+
+      <h2 class="w3-xlarge w3-text-light-grey w3-padding-16"
+          id="kontakt"
+          tabindex="-1">
+        1. Verantwortliche
+      </h2>
 
       <address>
         Dr. Caroline Lassueur<br>
-        Casimirring 35<br>
-        D-67663 Kaiserslautern<br>
-        Deutschland<br>
-        E-Mail: caroline[point]lassueur[at]protonmail[dot]com
+        E-Mail: caroline[punkt]<wbr>lassueur[at]<wbr>mathematik.uni-kl.de
       </address>
+
+      <p>
+        Weitere Angaben finden Sie im
+        <a href="imprint.html#kontakt">Impressum</a>.
+      </p>
 
       <p>
         Bei Fragen zum Datenschutz oder zur Aus&uuml;bung Ihrer
         Rechte k&ouml;nnen Sie sich direkt an mich wenden.
       </p>
 
-      <h2>2. Aufruf der Website und Hosting</h2>
+      <!-- Section 2 -->
+
+      <h2 class="w3-xlarge w3-text-light-grey w3-padding-16">
+        2. Aufruf der Website und Hosting
+      </h2>
 
       <p>
         Ich nutze GitHub Pages f&uuml;r die Bereitstellung dieser
@@ -228,7 +183,9 @@
         Aufbewahrungspflichten.
       </p>
 
-      <h2>
+      <!-- Section 3 -->
+
+      <h2 class="w3-xlarge w3-text-light-grey w3-padding-16">
         3. Verarbeitung au&szlig;erhalb des Europ&auml;ischen
         Wirtschaftsraums
       </h2>
@@ -252,7 +209,11 @@
         </a>.
       </p>
 
-      <h2>4. Kontakt per E-Mail und Kontaktformular</h2>
+      <!-- Section 4 -->
+
+      <h2 class="w3-xlarge w3-text-light-grey w3-padding-16">
+        4. Kontakt per E-Mail und Kontaktformular
+      </h2>
 
       <p>
         Wenn Sie mir schreiben, verarbeite ich Ihre E-Mail-Adresse,
@@ -296,15 +257,19 @@
         der Anspr&uuml;che auf.
       </p>
 
-      <h2>5. Auswertung von Wettkampfergebnissen</h2>
+      <!-- Section 5 -->
+
+      <h2 class="w3-xlarge w3-text-light-grey w3-padding-16">
+        5. Auswertung von Wettkampfergebnissen
+      </h2>
 
       <p>
-        Im Bereich „Laufen“ k&ouml;nnen Sie Ergebnislisten von
-        my.raceresult, runtix / BR-Timing und parkrun auswerten.
-        Je nach Datei enthalten die Listen Namen,
-        Vereinszugeh&ouml;rigkeiten, Startnummern, Altersklassen,
-        Jahrg&auml;nge, Geschlechtsangaben, Platzierungen, Zeiten
-        oder parkrun-IDs.
+        Im Bereich &bdquo;Laufen&ldquo; k&ouml;nnen Sie
+        Ergebnislisten von my.raceresult, runtix / BR-Timing und
+        parkrun auswerten. Je nach Datei enthalten die Listen
+        Namen, Vereinszugeh&ouml;rigkeiten, Startnummern,
+        Altersklassen, Jahrg&auml;nge, Geschlechtsangaben,
+        Platzierungen, Zeiten oder parkrun-IDs.
       </p>
 
       <p>
@@ -335,12 +300,16 @@
         k&ouml;nnen Sie auf Ihrem Ger&auml;t l&ouml;schen.
       </p>
 
-      <h2>6. Speicherung im Browser</h2>
+      <!-- Section 6 -->
+
+      <h2 class="w3-xlarge w3-text-light-grey w3-padding-16">
+        6. Speicherung im Browser
+      </h2>
 
       <p>
         Bei my.raceresult und runtix / BR-Timing k&ouml;nnen Sie
-        mit „Listen speichern“ Vereinsnamen und Namen von
-        L&auml;uferinnen und L&auml;ufern im Browser hinterlegen.
+        mit &bdquo;Listen speichern&ldquo; Vereinsnamen und Namen
+        von L&auml;uferinnen und L&auml;ufern im Browser hinterlegen.
         So k&ouml;nnen Sie Ihre Auswahl beim n&auml;chsten Besuch
         wiederverwenden. Wer dasselbe Browserprofil verwendet,
         kann unter Umst&auml;nden auf diese Angaben zugreifen.
@@ -358,10 +327,10 @@
         Soweit die Speicherung und das Auslesen unbedingt
         erforderlich sind, um die von Ihnen ausdr&uuml;cklich
         gew&uuml;nschte Speicherfunktion bereitzustellen, gilt
-        § 25 Abs. 2 Nr. 2 TDDDG. Soweit ich dabei personenbezogene
-        Daten verarbeite, ist mein berechtigtes Interesse
-        gem&auml;&szlig; Art. 6 Abs. 1 lit. f DSGVO die
-        Bereitstellung der von Ihnen gew&auml;hlten
+        &sect; 25 Abs. 2 Nr. 2 TDDDG. Soweit ich dabei
+        personenbezogene Daten verarbeite, ist mein berechtigtes
+        Interesse gem&auml;&szlig; Art. 6 Abs. 1 lit. f DSGVO
+        die Bereitstellung der von Ihnen gew&auml;hlten
         wiederverwendbaren Filter.
       </p>
 
@@ -374,7 +343,11 @@
         </mark>
       </p>
 
-      <h2>7. Externe Links und eingebundene Ressourcen</h2>
+      <!-- Section 7 -->
+
+      <h2 class="w3-xlarge w3-text-light-grey w3-padding-16">
+        7. Externe Links und eingebundene Ressourcen
+      </h2>
 
       <p>
         Diese Website verlinkt unter anderem auf Hochschulen,
@@ -396,7 +369,11 @@
         </mark>
       </p>
 
-      <h2>8. Ihre Rechte</h2>
+      <!-- Section 8 -->
+
+      <h2 class="w3-xlarge w3-text-light-grey w3-padding-16">
+        8. Ihre Rechte
+      </h2>
 
       <p>
         Unter den gesetzlichen Voraussetzungen k&ouml;nnen Sie
@@ -413,17 +390,23 @@
         Widerruf bleibt unber&uuml;hrt.
       </p>
 
-      <aside>
+      <!-- Right to object -->
 
-        <h2>Ihr Widerspruchsrecht nach Art. 21 DSGVO</h2>
+      <aside class="w3-panel w3-leftbar w3-dark-grey">
+
+        <h2 class="w3-xlarge w3-text-light-grey w3-padding-16">
+          Ihr Widerspruchsrecht nach Art. 21 DSGVO
+        </h2>
 
         <p>
           Sie k&ouml;nnen aus Gr&uuml;nden, die sich aus Ihrer
           besonderen Situation ergeben, jederzeit der Verarbeitung
           Ihrer personenbezogenen Daten auf Grundlage von
           Art. 6 Abs. 1 lit. f DSGVO widersprechen.
-          Schreiben Sie mir dazu beispielsweise an die unter
-          Abschnitt 1 genannte E-Mail-Adresse.
+          Schreiben Sie mir dazu beispielsweise an die
+          <a href="#kontakt">
+            in Abschnitt 1 genannte E-Mail-Adresse
+          </a>.
         </p>
 
         <p>
@@ -437,7 +420,11 @@
 
       </aside>
 
-      <h2>9. Beschwerde bei einer Aufsichtsbeh&ouml;rde</h2>
+      <!-- Section 9 -->
+
+      <h2 class="w3-xlarge w3-text-light-grey w3-padding-16">
+        9. Beschwerde bei einer Aufsichtsbeh&ouml;rde
+      </h2>
 
       <p>
         Wenn Sie der Ansicht sind, dass die Verarbeitung Ihrer
@@ -460,14 +447,50 @@
 
       <p>Stand: Dezember 2026</p>
 
-    </article>
-  </main>
+    </main>
 
-  <footer>
-    © 2026 Caroline Lassueur ·
-    <a href="imprint.html">Impressum</a> ·
-    <a href="dataprotection.html">Datenschutz</a>
-  </footer>
+    <!-- Footer -->
+
+    <footer class="site-footer">
+
+      <br>
+
+      <div class="site-footer-content">
+
+        <p>&copy; 2026 Caroline Lassueur</p>
+
+        <p class="w3-medium">
+          Erstellt mit HTML 5, CSS 3, JavaScript,
+          <a href="https://www.w3schools.com/w3css/default.asp"
+             class="w3-hover-text-green">
+            w3.css
+          </a>
+          und Font Awesome
+        </p>
+
+        <p class="site-footer-links">
+
+          <a href="/imprint.html">
+            <i class="fa-solid fa-gavel"
+               aria-hidden="true"></i>
+            Impressum
+          </a>
+
+          <span aria-hidden="true"> | </span>
+
+          <a href="/dataprotection.html">
+            <i class="fa-solid fa-shield"
+               aria-hidden="true"></i>
+            Datenschutz
+          </a>
+
+        </p>
+
+      </div>
+
+    </footer>
+
+  </div>
 
 </body>
 </html>
