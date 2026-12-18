@@ -1,189 +1,130 @@
 <!doctype html>
 <html lang="de">
-<head> 
+
+<head>
+
   <meta charset="utf-8">
   <meta name="viewport"
         content="width=device-width, initial-scale=1">
 
   <title>Impressum | Caroline Lassueur</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+  <!-- Stylesheets -->
 
-    body {
-      margin: 0;
-      background: #101010;
-      color: #ddd;
-      font: 1.04rem/1.7 system-ui, sans-serif;
-    }
-  
-    nav {
-      position: fixed;
-      inset: 0 auto 0 0;
-      width: 12rem;
-      background: #222;
-      padding: 3rem 1rem;
-    }
+  <link rel="stylesheet"
+        href="https://www.w3schools.com/w3css/5/w3.css">
 
-    nav a {
-      display: block;
-      padding: .8rem;
-      color: white;
-      text-decoration: none;
-    }
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css?family=Montserrat">
 
-    nav a:hover,
-    nav [aria-current] {
-      background: #000;
-    }
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
 
-    main,
-    footer {
-      margin-left: 12rem;
-      padding: 2rem clamp(1rem, 6vw, 6rem);
-    }
+  <link rel="stylesheet" href="/css/style.css">
 
-    article {
-      max-width: 72ch;
-      overflow-wrap: anywhere;
-    }
-
-    h1,
-    h2 {
-      color: white;
-      line-height: 1.25;
-      font-weight: 500;
-      hyphens: auto;
-    }
-
-    h1 {
-      font-size: clamp(1.7rem, 4vw, 3rem);
-      border-bottom: 1px solid #777;
-      padding-bottom: .6em;
-    }
-
-    h2 {
-      font-size: 1.3rem;
-      margin-top: 2em;
-    }
-
-    address {
-      font-style: normal;
-    }
-
-    a {
-      color: #baddff;
-      text-underline-offset: .2em;
-    }
-
-    mark {
-      background: #ffe5a0;
-      color: #201700;
-    }
-
-    aside {
-      border-left: 3px solid #baddff;
-      padding: 1rem 1.4rem;
-      background: #222;
-    }
-
-    aside h2 {
-      margin-top: 0;
-    }
-
-    footer {
-      background: #191919;
-      font-size: .92rem;
-    }
-
-    @media (max-width: 850px) {
-      nav {
-        position: static;
-        width: auto;
-        display: flex;
-        flex-wrap: wrap;
-        padding: .4rem;
-      }
-
-      nav a {
-        padding: .5rem;
-      }
-
-      main,
-      footer {
-        margin: 0;
-        padding: 1rem;
-      }
-    }
-
-    @media print {
-      body,
-      aside {
-        color: black;
-        background: white;
-      }
-
-      main {
-        margin: 0;
-        padding: 0;
-      }
-
-      nav,
-      footer {
-        display: none;
-      }
-
-      h1,
-      h2,
-      a {
-        color: black;
-      }
-    }
-  </style>
 </head>
 
-<body>
+<body class="w3-black">
 
-  <nav aria-label="Hauptnavigation">
-    <a href="https://classueur.github.io/">
-      Caroline Lassueur
+  <!-- Sidebar -->
+
+  <nav class="w3-sidebar w3-bar-block w3-small w3-hide-small
+              w3-center home-sidebar"
+       aria-label="Hauptnavigation">
+
+    <!-- HOME -->
+
+    <a href="/"
+       class="w3-bar-item w3-button w3-padding-large w3-hover-black">
+
+      <i class="fa-solid fa-house w3-xxlarge"
+         aria-hidden="true"></i>
+
+      <p>HOME</p>
+
     </a>
 
-    <a href="https://classueur.github.io/maths/">
-      Mathematik
-    </a>
+    <!-- Submenu -->
 
-    <a href="https://classueur.github.io/running/">
-      Laufen
-    </a>
+    <div class="w3-border-left w3-border-dark-grey w3-tiny
+                w3-text-light-grey w3-margin-left">
 
-    <a aria-current="page" href="imprint.html">
-      Impressum
-    </a>
+      <a href="/dataprotection.html"
+         class="w3-block w3-padding-16 w3-hover-black">
 
-    <a href="dataprotection.html">
-      Datenschutz
-    </a>
+        <i class="fa-solid fa-shield-halved w3-xlarge"
+           aria-hidden="true"></i>
+
+        <p>DATENSCHUTZ</p>
+
+      </a>
+
+      <a href="/imprint.html"
+         class="w3-block w3-padding-16 w3-hover-black w3-dark-grey"
+         aria-current="page">
+
+        <i class="fa-solid fa-circle-info w3-xlarge"
+           aria-hidden="true"></i>
+
+        <p>IMPRESSUM</p>
+
+      </a>
+
+    </div>
+
   </nav>
 
-  <main>
-    <article>
+  <!-- Mobile navigation -->
 
-      <h1>Impressum</h1>
+  <nav class="w3-hide-large w3-hide-medium"
+       id="myNavbar"
+       aria-label="Mobile Navigation">
 
-      <h2>Angaben gem&auml;&szlig; § 18 Abs. 1 MStV</h2>
+    <div class="w3-row w3-black w3-center w3-tiny">
 
-      <address>
-        Dr. Caroline Lassueur<br>
-        Casimirring 35<br>
-        D-67663 Kaiserslautern<br>
-        Deutschland<br>
-        E-Mail: caroline[point]lassueur[at]protonmail[dot]com
-      </address>
+      <a href="/"
+         class="w3-third w3-padding-16">
+        HOME
+      </a>
 
-      <h2>&Uuml;ber diese Website</h2>
+      <a href="/dataprotection.html"
+         class="w3-third w3-padding-16">
+        DATENSCHUTZ
+      </a>
+
+      <a href="/imprint.html"
+         class="w3-third w3-padding-16 w3-dark-grey"
+         aria-current="page">
+        IMPRESSUM
+      </a>
+
+    </div>
+
+  </nav>
+
+  <!-- Page content -->
+
+  <div class="w3-padding-large" id="main">
+
+    <main class="w3-content w3-padding-64 w3-text-light-grey">
+
+      <!-- Title -->
+
+      <h1 class="w3-xxlarge w3-text-light-grey">
+        Impressum
+      </h1>
+
+      <hr class="w3-opacity">
+
+      <p>
+        <a href="#kontakt">Kontakt</a>
+      </p>
+
+      <!-- About this website -->
+
+      <h2 class="w3-xlarge w3-text-light-grey w3-padding-16">
+        &Uuml;ber diese Website
+      </h2>
 
       <p>
         Ich betreibe diese Website privat und ohne kommerzielle
@@ -192,7 +133,11 @@
         Ich spreche dabei ausschlie&szlig;lich f&uuml;r mich selbst.
       </p>
 
-      <h2>Urheberrecht</h2>
+      <!-- Copyright -->
+
+      <h2 class="w3-xlarge w3-text-light-grey w3-padding-16">
+        Urheberrecht
+      </h2>
 
       <p>
         F&uuml;r Publikationen, Lehrmaterialien, Fotografien und
@@ -202,7 +147,11 @@
         jeweiligen Rechteinhaber.
       </p>
 
-      <h2>Wettkampfergebnisse</h2>
+      <!-- Race results -->
+
+      <h2 class="w3-xlarge w3-text-light-grey w3-padding-16">
+        Wettkampfergebnisse
+      </h2>
 
       <p>
         Die Programme zur Auswertung von Wettkampfergebnissen
@@ -212,26 +161,82 @@
         Ergebnisliste des Veranstalters.
       </p>
 
-      <h2>Hinweise und R&uuml;ckfragen</h2>
+      <!-- Questions -->
+
+      <h2 class="w3-xlarge w3-text-light-grey w3-padding-16">
+        Hinweise und R&uuml;ckfragen
+      </h2>
 
       <p>
         Wenn Ihnen Fehler oder m&ouml;gliche Rechtsverletzungen
-        auffallen, schreiben Sie mir bitte an die oben angegebene
-        E-Mail-Adresse. Informationen zur Verarbeitung Ihrer Daten
-        finden Sie in der
+        auffallen, schreiben Sie mir bitte an die
+        <a href="#kontakt">unten angegebene E-Mail-Adresse</a>.
+        Informationen zur Verarbeitung Ihrer Daten finden Sie
+        in der
         <a href="dataprotection.html">
           Datenschutzerkl&auml;rung
         </a>.
       </p>
 
-    </article>
-  </main>
+      <!-- Contact -->
 
-  <footer>
-    © 2026 Caroline Lassueur ·
-    <a href="imprint.html">Impressum</a> ·
-    <a href="dataprotection.html">Datenschutz</a>
-  </footer>
+      <h2 class="w3-xlarge w3-text-light-grey w3-padding-16"
+          id="kontakt"
+          tabindex="-1">
+        Kontakt
+      </h2>
+
+      <address>
+        Dr. Caroline Lassueur<br>
+        67663 Kaiserslautern<br>
+        Deutschland<br>
+        E-Mail: caroline[punkt]<wbr>lassueur[at]<wbr>mathematik.uni-kl.de
+      </address>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer class="site-footer">
+
+      <br>
+
+      <div class="site-footer-content">
+
+        <p>&copy; 2026 Caroline Lassueur</p>
+
+        <p class="w3-medium">
+          Erstellt mit HTML 5, CSS 3, JavaScript,
+          <a href="https://www.w3schools.com/w3css/default.asp"
+             class="w3-hover-text-green">
+            w3.css
+          </a>
+          und Font Awesome
+        </p>
+
+        <p class="site-footer-links">
+
+          <a href="/imprint.html">
+            <i class="fa-solid fa-gavel"
+               aria-hidden="true"></i>
+            Impressum
+          </a>
+
+          <span aria-hidden="true"> | </span>
+
+          <a href="/dataprotection.html">
+            <i class="fa-solid fa-shield"
+               aria-hidden="true"></i>
+            Datenschutz
+          </a>
+
+        </p>
+
+      </div>
+
+    </footer>
+
+  </div>
 
 </body>
 </html>
