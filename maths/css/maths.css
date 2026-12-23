@@ -10,7 +10,7 @@ menu,nav,footer{margin:0;padding:0;background:var(--blue);color:white}
 menu{text-align:center;background:#edf1f6;padding:8px;position:sticky;top:0;z-index:3}
 button{border:none;background:none;padding:7px 14px;color:var(--blue);font-weight:bold;cursor:pointer;border-radius:4px}
 button[aria-pressed=true]{color:white;background:#203346}
-.wrap,main{width:min(1120px,92%);margin:auto}
+.wrap,main{width:min(1240px,92%);margin:auto}
 nav .wrap,.profiles,footer .wrap{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
 nav a,footer a{color:inherit}
 nav a{font-size:15px;font-weight:600;padding:19px 0}
@@ -322,9 +322,9 @@ main :is(h1,h2,h3,summary,ul,ol,li){text-align:left;hyphens:manual}
 .B .bibliography ul.bib-list li{grid-template-columns:24px minmax(0,1fr);gap:10px}
 .bib-icon{color:var(--blue);display:flex;justify-content:center;padding-top:1px}
 .fa-solid.fa-cubes::before{content:"\f1b3"}
-nav a[aria-label="Home"]{position:relative;z-index:5}
-nav a[aria-label="Home"]::after{content:"Home";position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);background:var(--blue);color:white;font:600 13px/1.4 Arial;padding:5px 11px;border-radius:3px;box-shadow:0 2px 6px #142c4926;pointer-events:none;visibility:hidden}
-nav a[aria-label="Home"]:is(:hover,:focus-visible)::after{visibility:visible}
+nav a[aria-label="Home maths"]{position:relative;z-index:5}
+nav a[aria-label="Home maths"]::after{margin-left:max(0px,45px - 4vw);content:"Home maths";white-space:nowrap;position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);background:var(--blue);color:white;font:600 13px/1.4 Arial;padding:5px 11px;border-radius:3px;box-shadow:0 2px 6px #142c4926;pointer-events:none;visibility:hidden}
+nav a[aria-label="Home maths"]:is(:hover,:focus-visible)::after{visibility:visible}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:100}
 #snow-switch{background:transparent;color:inherit;border:0;padding:4px;cursor:pointer;line-height:0;border-radius:4px}
 #snow-switch:hover,#snow-switch:focus-visible{background:#ffffff24}
