@@ -148,7 +148,8 @@ function time(s) {
 }
 
 function nameFix(s) {
-  let p = s.split(/,+/);
+  // Some reports insert a space inside hyphenated surnames.
+  let p = s.replace(/(\p{L})-\s+(?=\p{Lu})/gu, '$1-').split(/,+/);
 
   return p.length === 2 ? p[1].trim() + ' ' + p[0].trim() : s.trim();
 }
@@ -302,6 +303,15 @@ $('supplement').onclick = () => {
 
 function parseLines(lines) {
   const all = [];
+  let ranking = 'overall', group = '', race = '';
+  // The leftmost rank can refer to a category instead of the entire race.
+  const sexHeading = /^(?:M\/?W-?(?:Pl?\.?)?|-?MWP)\s/i;
+  const ageHeading = /^AK-(?:P|Pl\.?)?\s/i;
+  let groupedResults = false;
+  let twoLine = false, pending = null;
+  const paired = new Map();
+  const clock = /^\d+:\d{2}(?::\d{2})?(?:[,.]\d+)?$/;
+
 
   let columns = null;
 
@@ -358,14 +368,14 @@ function parseLines(lines) {
       place: [
         'platz',
         'pl',
-        'gespl',
+        'gesamtplatzi', 'gesamtplatzierung', 'mwp', 'gespl', 'gesp', 'ges',
         'gesamtplatz',
         'gesamtpl',
         'rang',
         'rank',
       ],
 
-      bib: ['start', 'stnr', 'snr', 'startnr', 'startnummer', 'bib'],
+      bib: ['start', 'sta', 'star', 'startn', 'stn', 'stnr', 'snr', 'startnr', 'startnummer', 'bib'],
 
       name: [
         'name',
@@ -376,13 +386,15 @@ function parseLines(lines) {
         'participant',
       ],
 
-      club: ['verein', 'vereinteam', 'vereinwohnort', 'club', 'team'],
+      laps: ['anzahlru', 'runden', 'anzahlrunden'], yearsOld: ['alter'],
+      first: ['vorname', 'vornam'], points: ['pkt', 'punkte'], diff: ['dif', 'diff'],
+      club: ['vereinort', 'verein', 'vereinteam', 'vereinwohnort', 'club', 'team'],
 
-      year: ['jg', 'jahrg', 'jahrgang', 'geburtsjahr', 'year'],
+      year: ['ja', 'jah', 'jahr', 'jg', 'jahrg', 'jahrgang', 'geburtsjahr', 'year'],
 
-      nationality: ['nat', 'nation', 'nationalität'],
+      nationality: ['nat', 'nati', 'nation', 'nationalität'],
 
-      age: ['ak', 'akpl', 'plak', 'altersklasse', 'agegroup'],
+      age: ['alterskl', 'ak', 'akpl', 'plak', 'altersklasse', 'agegroup'],
 
       gender: ['mw', 'mwpl', 'geschlecht', 'gender'],
 
@@ -390,7 +402,7 @@ function parseLines(lines) {
 
       gross: ['brutto', 'bruttozeit', 'gross', 'grosstime'],
 
-      time: ['zeit', 'time', 'endzeit', 'ergebnis'],
+      time: ['ziel', 'zeit', 'time', 'endzeit', 'ergebnis'],
     };
 
     return Object.keys(aliases).find((key) => aliases[key].includes(label));
@@ -407,10 +419,54 @@ function parseLines(lines) {
 
   function readHeader(tokens) {
     const cols = [];
+    // Preserve the distinct overall columns before regional classifications.
+    const labels = tokens.map(t => t.text).join(' ');
+    // Overall and regional placings may share a header.
+    const triple = /Ges\. Ges\. M\/W Ges\. AK/i.test(labels);
+    if (triple) {
+      let n = 0;
+      for (const t of tokens) {
+        if (/^RLP$/i.test(t.text)) { cols.push({type:'regional', x:t.x}); break; }
+        const type = /^Ges\.$/i.test(t.text) ? ['place','sexRank','ageRank'][n++] :
+          /^(M\/W|AK)$/i.test(t.text) && n ? null : headerType(t.text);
+        if (type) cols.push({type,x:t.x});
+      }
+      return cols;
+    }
+    const split = /^AKPl\.? .*Name/i.test(labels) && !/Zeit/i.test(labels);
+
 
     for (const token of tokens) {
-      const type = headerType(token.text);
+      let type = headerType(token.text);
+      const label = token.text;
+      if (token === tokens[0] && (sexHeading.test(labels) || ageHeading.test(labels) ||
+          /^(Rng|GesamtPlatzier)\s/i.test(labels))) type = 'place';
+      if (/^(Jhg\.|Jahrga)$/i.test(label)) type = 'year';
+      if (/^AnzahlRunde$/i.test(label)) type = 'laps';
+      if (/^(Land|Messpu|Geschle)$/i.test(label)) type = 'boundary';
+      if (/^G\.-Pl\.$/i.test(label)) type = 'otherRank';
+      if (/^(AKP|AkRng)$/i.test(label)) type = 'ageRank';
+      if (/^Platz Name Verein Jhg\./i.test(labels)) {
+        if (label === 'Klasse') type = 'age';
+        if (label === 'M/F') type = 'sexRank';
+        if (label === 'AK') type = 'ageRank';
+        if (label === 'Nr') type = 'bib';
+      }
+      if (/^Platz Altersklasse Vorname und Verein/i.test(labels) && label === 'Vorname') type = 'name';
+      if (/^Rng Snr Name,/i.test(labels) && label === 'Vorname') type = null;
+      if (/^Pl\. St Nr Name .*Schwimmen .*Gesamt$/i.test(labels)) {
+        if (label === 'St') type = 'bib';
+        if (label === 'Schwimmen') type = 'splits';
+        if (label === 'Gesamt') type = 'time';
+        if (label === 'Pl.' && token !== tokens[0]) type = 'ageRank';
+      }
+      if (/^AK-?Pl\.?\s/i.test(labels) && !/\b(?:GesPl|Platz)\b/i.test(labels) && token === tokens[0]) type = 'place';
+      if (/^Platz$/i.test(token.text) && cols.some(c=>c.type==='place') && /Platz AK AK/i.test(labels)) type='age';
+      if (/^Runde$/i.test(token.text) || /^\d+(?:[,.]\d*)?$/.test(token.text) && /\bkm\b/i.test(labels)) type='splits';
 
+      if (type === 'time' && /Zeit Zeit$/i.test(labels) && token !== tokens[tokens.length-1]) type = 'net';
+      if (type === 'time' && /Zeit Zeit$/i.test(labels) && token === tokens[tokens.length-1]) type = 'gross';
+      if (type === 'time' && /^Ziel$/i.test(token.text) && /Netto|Brutto/i.test(labels)) type = 'status';
       if (type && !cols.some((c) => c.type === type)) {
         cols.push({
           type,
@@ -423,13 +479,14 @@ function parseLines(lines) {
     const has = (type) => cols.some((c) => c.type === type);
 
     if (
-      !has('place') ||
+      (!has('place') && !/^(?:Snr\. Name Nat\. Jg\. (?:m\/w Zeit|Verein AnzahlRunde Ziel)|Vorname Name Verein Jahrga Geschle Nettozeit)$/i.test(labels)) ||
       !has('name') ||
-      !(has('net') || has('gross') || has('time'))
+      !(split || has('net') || has('gross') || has('time'))
     ) {
       return null;
     }
 
+    if (split) cols.push({type:'secondLine', x:10000});
     return cols.sort((a, b) => a.x - b.x);
   }
 
@@ -452,7 +509,7 @@ function parseLines(lines) {
       let selected = cols[0];
 
       for (const col of cols) {
-        if (token.x >= col.x - 18) {
+        if (token.x >= col.x - (col.type === 'bib' && cols.some(c=>c.type==='splits') ? 3 : col.type === 'age' && /^\d+\.$/.test(token.text) ? 23 : col.type === 'name' && cols.some(c=>c.type==='laps') ? 18 : col.type === 'age' ? 16 : 10)) {
           selected = col;
         }
       }
@@ -484,22 +541,76 @@ function parseLines(lines) {
 
     const header = readHeader(tokens);
 
+    if (/^Ergebnisse$/i.test(text)) groupedResults = true;
+    if (groupedResults && /^(?:Master [MW]\d+|Junior\w* U\d+|(?:männliche|weibliche) (?:Kinder|Jugend) U\d+|Männer|Frauen)$/i.test(text)) {
+      ranking = 'age';
+      group = text.replace(/^Master /i, '');
+      continue;
+    }
+    if (groupedResults && /^(Männlich|Weiblich)$/i.test(text)) {
+      ranking = 'gender';
+      group = '';
+      continue;
+    }
+    if (/^\d+(?:[,.]\d+)?-Meilen-(?:Trail|Walker)$/i.test(text)) {
+      contest = text;
+      continue;
+    }
+    const title = text.match(/^Ergebnisliste\s+(AK|M\/?W)\b\s*(.*)/i);
+    if (/^Ergebnisliste .*Durchschnitt\s+\d+:/i.test(text)) {
+      columns = null;
+      ranking = 'average';
+      continue;
+    }
+    if (ranking === 'average' && !title) continue;
+    if (title) {
+      ranking = title[1].toUpperCase() === 'AK' ? 'age' : 'gender';
+      if (race !== title[2]) { group = ''; contest = ''; }
+      race = title[2];
+    } else if (/^(Zieleinlaufliste|Ergebnisliste)\b/i.test(text)) {
+      ranking = 'overall';
+    }
     if (header) {
+      if (sexHeading.test(text) || /^Pl\. St Nr Name .*Schwimmen/i.test(text)) ranking = 'gender';
+      if (/^GesamtPlatzier\s/i.test(text)) ranking = 'age';
+      if (ageHeading.test(text)) ranking = 'age';
+      if (!header.some(col => col.type === 'place')) ranking = 'unranked';
+      if (/^MWP\b/i.test(text)) ranking = 'gender';
+      if (/^AK-?Pl\.?\s/i.test(text) && !/\b(?:GesPl|Platz)\b/i.test(text)) ranking = 'age';
+      twoLine = header.some(c=>c.type==='secondLine');
       columns = header;
 
       continue;
     }
 
+    if (title || /^Ergebnisliste\b/i.test(text)) {
+      if (title && race) contest = race;
+      if (!title && /\d\s*(km|m)\b/i.test(text)) contest = text;
+      continue;
+    }
+    if (columns && columns.some(col=>col.type==='laps') && /^[mwf]$/i.test(text)) {
+      if (ranking === 'age') group = text;
+      else ranking = columns.some(col=>col.type==='place') ? 'gender' : 'unranked';
+      continue;
+    }
+    if (ranking === 'age' && /^(?:[MW]\s*U?\d+|Männer|Frauen|Senior\w*\s+[MW]\d+|Allg\. .+|Bambini .+|(?:männliche|weibliche) Jugend U\s*\d+|[mw]\. Jugend .+|[MW]J\s*U\d+)$/i.test(text)) {
+      group = text.replace(/^Senior\w*\s+/i,'');
+      continue;
+    }
+    if (/^\d+\s+Meter\b/i.test(text)) {
+      contest = text.replace(/Meter/i,'m'); group = ''; continue;
+    }
     // Try to identify a competition heading
     // containing a distance.
 
     if (
       !/^\d+\.\s/.test(text) &&
-      !/^\d+\.?\s+.*\b\d+:\d{2}(?::\d{2})?\b/.test(text) &&
+      !tokens.some(t => clock.test(t.text)) &&
       /(?:\d\s*km\b|\d{3,5}\s*m(?![\p{L}\p{N}_]))/iu.test(text) &&
       !/zeit/i.test(text)
     ) {
-      if (contest !== text) {
+      const heading = text.replace(/^(?:Zieleinlaufliste|Ergebnisliste)\s+/i,'');
+      if (contest !== heading) {
         counts = {
           M: 0,
           W: 0,
@@ -510,7 +621,7 @@ function parseLines(lines) {
         countsReliable = true;
       }
 
-      contest = text;
+      contest = heading;
 
       continue;
     }
@@ -521,13 +632,56 @@ function parseLines(lines) {
       continue;
     }
 
-    const c = cells(tokens, columns);
+    let c = cells(tokens, columns);
+    if (twoLine) {
+      if (/^\d+\.?$/.test(c.place) && c.name && c.bib) {
+        pending = c;
+        continue;
+      }
+      if (!pending || !clock.test(tokens[0].text)) continue;
+      c = pending;
+      pending = null;
+      c.club = tokens.slice(1).map(t=>t.text).join(' ');
+      c.time = tokens[0].text;
+    }
+    // A second placing can be printed between place and bib without a heading.
+    if (c.place === undefined) {
+      if (!tokens.some(t=>clock.test(t.text)) || !c.name || (c.bib !== undefined && !/^\d+$/.test(c.bib))) continue;
+      ranking = 'unranked';
+    }
+    const extraAge = (c.place || '').match(/^(\d+)\.?\s+(\d+)\.\s*(.*)$/);
+    if (extraAge && groupedResults && !c.place.split(' ')[0].endsWith('.')) {
+      // Finish order and AK placing printed side by side.
+      c.place = extraAge[1];
+      c.age = extraAge[2] + '. ' + extraAge[3];
+      ranking = 'overall';
+    } else if (extraAge && groupedResults) {
+      c.place = extraAge[1];
+      if (extraAge[3] || group) {
+        ranking = 'age';
+        group = extraAge[3] || group;
+        c.place = extraAge[2];
+      }
+    }
+    if (ranking === 'gender' && c.age && /\s\d+\.$/.test(c.bib || '')) {
+      c.age = c.bib.split(' ').pop() + ' ' + c.age;
+    }
+    if (c.age && c.year && /^\d{2}\s+[MW]/i.test(c.year) && /^\d+$/.test(c.age)) {
+      c.age = c.age + '. ' + c.year.split(' ').slice(1).join(' ');
+    }
+    if (c.age && /^\D.*\s\d+$/.test(c.age) && columns.some(col=>col.type==='boundary')) {
+      c.age = c.age.replace(/^(.+)\s+(\d+)$/, '$2. $1');
+    }
+    if (c.year === '' && c.name) c.name = c.name.replace(/\s+(?:19|20)\d{0,2}$/, '');
+    if (c.first) c.first = c.first.replace(/(\D)(?:19|20)\d{2}$/, '$1');
+    if (c.first) c.name = (c.first + ' ' + (c.name || '')).trim();
+    if (c.ageRank) c.age = c.ageRank + ' ' + c.age;
 
     // ==================================================
     // OVERALL PLACE
     // ==================================================
 
-    const place = (c.place || '').match(/^\s*(\d+)\.?\s*$/);
+    const place = (c.place === undefined ? '0' : c.place).match(/^\s*(\d+)\.?\s*$/);
 
     if (!place) {
       continue;
@@ -555,16 +709,18 @@ function parseLines(lines) {
       /^\d+:\d+(?::\d+)?(?:[,.]\d+)?$/.test(token.text)
     );
 
-    for (const token of timeTokens) {
+    for (const token of twoLine ? [] : timeTokens) {
       const closest = timeCols.reduce((a, b) =>
         Math.abs(token.x - a.x) < Math.abs(token.x - b.x) ? a : b
       );
 
+      if (columns.some(col=>['diff','splits'].includes(col.type)) &&
+          Math.abs(token.x-closest.x)>18) continue;
       parsedTimes[closest.type] = token.text;
     }
 
     const raceTime =
-      parsedTimes.net || parsedTimes.time || parsedTimes.gross || '';
+      twoLine ? c.time : parsedTimes.net || parsedTimes.time || parsedTimes.gross || '';
 
     // ==================================================
     // CHECK CONTINUITY OF THE OVERALL PLACES
@@ -623,6 +779,9 @@ function parseLines(lines) {
         : null;
 
     if (combined) {
+      if (c.club && c.club.endsWith(' ' + combined[1] + '.')) {
+        c.club = c.club.slice(0, -combined[1].length-2);
+      }
       c.age = combined[1] + '. ' + combined[2];
 
       c.gender = combined[3] + '. ' + combined[4];
@@ -633,15 +792,20 @@ function parseLines(lines) {
 
     const ageMatch = (c.age || '').match(/^\s*(\d+)\.?\s*(.*?)\s*$/);
 
-    const genderMatch = (c.gender || '').match(/^\s*(\d+)\.?\s*([MW])\s*$/i);
+    if (/^\d+\.$/.test(c.gender || '') && /^[MW]\s/i.test(c.net || '')) {
+      c.gender += ' ' + c.net[0];
+    }
+    const genderMatch = (c.gender || '').replace(/f$/i, 'W').match(/^\s*(\d+)\.?\s*([MW])\s*$/i);
 
-    const ak = ageMatch ? ageMatch[2] : c.age || '';
+    const ak = (ranking === 'age' ? c.age || group : ageMatch ? ageMatch[2] : c.age || '')
+      .replace(/^Senior(?:en|innen)\s+(?=[MW])/i, '');
 
     const sex = genderMatch
       ? genderMatch[2].toUpperCase()
+      : /^[MW]$/i.test(c.gender || '') ? c.gender.toUpperCase()
       : /^M/i.test(ak)
       ? 'M'
-      : /^W/i.test(ak)
+      : /^(W|Frauen)/i.test(ak)
       ? 'W'
       : '';
 
@@ -674,7 +838,13 @@ function parseLines(lines) {
 
     let distance = '';
 
-    if (km) {
+    const miles = contest.match(/^(\d+(?:[,.]\d+)?)-Meilen-/i);
+    if (/Schwimmen.*(?:Rad|Bike).*Laufen/i.test(contest)) {
+      // Multi-sport events have separate distances for each leg.
+      distance = '';
+    } else if (miles) {
+      distance = miles[1] + ' Meilen';
+    } else if (km) {
       distance = km[1].replace('.', ',') + ' km';
     } else if (metres) {
       distance = String(Number(metres[1]) / 1000).replace('.', ',') + ' km';
@@ -699,11 +869,32 @@ function parseLines(lines) {
 
       time: time(raceTime),
 
-      distance,
+      distance: distance || (c.laps && /^\d+$/.test(c.laps) ? c.laps + ' Runden' : ''),
     };
 
     r.reason = match(r.name, r.club);
 
+    if (c.sexRank) r.gender = c.sexRank.replace(/\.$/,'');
+    if (ranking !== 'overall') {
+      r.overall = '';
+      r.gender = ranking === 'gender' ? place[1] : '';
+      if (ranking === 'age') {
+        r.akrank = place[1];
+        if (genderMatch) r.gender = genderMatch[1];
+        const explicit = (c.gender || '').match(/^(\d+)\.\s*[MW]\b/i);
+        if (explicit) r.gender = explicit[1];
+      }
+      // Some files print each race twice, by sex and by age class.
+      const key = JSON.stringify([race,contest,c.bib,raceTime]);
+      const old = paired.get(key);
+      if (ranking !== 'unranked' && old && old.ranking !== ranking && c.bib) {
+        if (r.gender) old.row.gender = r.gender;
+        if (r.akrank) { old.row.akrank = r.akrank; old.row.ak = r.ak; }
+        paired.delete(key);
+        continue;
+      }
+      if (ranking !== 'unranked') paired.set(key,{ranking,row:r});
+    }
     all.push(r);
   }
 
