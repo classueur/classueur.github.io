@@ -365,7 +365,7 @@ function parseLines(lines) {
         'rank',
       ],
 
-      bib: ['stnr', 'snr', 'startnr', 'startnummer', 'bib'],
+      bib: ['start', 'stnr', 'snr', 'startnr', 'startnummer', 'bib'],
 
       name: [
         'name',
@@ -495,7 +495,8 @@ function parseLines(lines) {
 
     if (
       !/^\d+\.\s/.test(text) &&
-      /(?:\d\s*km\b|\d{3,5}\s*m\b)/i.test(text) &&
+      !/^\d+\.?\s+.*\b\d+:\d{2}(?::\d{2})?\b/.test(text) &&
+      /(?:\d\s*km\b|\d{3,5}\s*m(?![\p{L}\p{N}_]))/iu.test(text) &&
       !/zeit/i.test(text)
     ) {
       if (contest !== text) {
@@ -572,6 +573,10 @@ function parseLines(lines) {
     // may no longer be reliable.
     // ==================================================
 
+    // Repeated event titles can start with an edition number.
+    // Only timed rows should affect the sequence of places.
+    if (!raceTime) continue;
+
     const rank = Number(place[1]);
 
     // A lower place can indicate a new competition.
@@ -623,6 +628,9 @@ function parseLines(lines) {
       c.gender = combined[3] + '. ' + combined[4];
     }
 
+    // Normalise class-first results (e.g. "W40 11.") to rank first.
+    c.age = (c.age || '').replace(/^([MW]\S*)\s+(\d+)\.?$/i, '$2. $1');
+
     const ageMatch = (c.age || '').match(/^\s*(\d+)\.?\s*(.*?)\s*$/);
 
     const genderMatch = (c.gender || '').match(/^\s*(\d+)\.?\s*([MW])\s*$/i);
@@ -662,7 +670,7 @@ function parseLines(lines) {
 
     const km = contest.match(/(\d+(?:[,.]\d+)?)\s*km/i);
 
-    const metres = contest.match(/(\d{3,5})\s*m\b/i);
+    const metres = contest.match(/(\d{3,5})\s*m(?![\p{L}\p{N}_])/iu);
 
     let distance = '';
 
