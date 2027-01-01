@@ -316,8 +316,8 @@ const intlFields = {
  sexRank:'genderrank genderplace sexrank sexplace genderpos genderposition mfplace mfrank rangsexe plsexe cltsexe cltgen ranghf plhf possex possesso classificasesso',
  age:'agegroup category agecategory division class categorie cat categoria fascia',
  ageRank:'categoryrank categoryplace agegrouprank agegroupplace agplace agrank divisionrank catrank catplace catpos rankcat rangcat rangcategorie placecat plcat cltcat classementcategorie poscat classificacategoria posizionecategoria',
- net:'net nettime chiptime chip realtime tempsnet tempsreel tempspuce tpsreel tpsnet temponetto temporeale',
- gross:'gross grosstime guntime officialtime tempsbrut tempsofficiel tpsbrut tempolordo tempoufficiale',
+ net:'net nett nettime netttime tempsreels tpsreels chiptime chip realtime tempsnet tempsreel tempspuce tpsreel tpsnet temponetto temporeale',
+ gross:'gross brut gun grosstime guntime officialtime tempsbrut tempsofficiel tpsbrut tempolordo tempoufficiale',
  time:'time finishtime elapsed elapsedtime result finish temps tps tempsfinal chrono duree tempo tempofinale tempoimpiegato arrivo',
  distance:'distance parcours distanza percorso',
  splits:'split splits intermediate intermediaire intermedio passaggio',
@@ -330,7 +330,7 @@ function internationalHeader(words){
  const line=words.map(word).join(' ');
  if(!/\b(?:time|net|gross|finish|elapsed|chip|temps|tps|chrono|tempo|arrivo|duree|real|reel|netto|zeit|brutto|nettozeit)\b|(?:time|tempo|temps|zeit)\b/i.test(line) ||
  !/\b(?:name|nom|cognome|nome|nominativo|atleta|participant|runner|athlete|surname|competitor|concorrente|coureur|lastname)\b/i.test(line) ||
- !/\b(?:bib|place|rank|position|overall|runner|athlete|surname|nom|dossard|temps|tps|chrono|cognome|nome|pettorale|atleta|tempo|classifica|nominativo|time|finishtime|nettime|chiptime|guntime|category|categorie|sexe|sesso|sex|gender|agegroup|competitor|coureur|arrivo|concorrente|firstname|lastname)\b/i.test(internationalKeyWords(line)))return words;
+ !/\b(?:bib|place|rank|position|overall|runner|athlete|surname|nom|dossard|temps|tps|chrono|cognome|nome|pettorale|atleta|tempo|classifica|nominativo|time|finishtime|netttime|nettime|chiptime|guntime|category|categorie|sexe|sesso|sex|gender|agegroup|competitor|coureur|arrivo|concorrente|firstname|lastname)\b/i.test(internationalKeyWords(line)))return words;
  const out=[];
  for(let i=0;i<words.length;){
   let n=1,field;
@@ -1748,12 +1748,12 @@ function mapped(doc,cols){
   let v={},cells=cellsOf(line.words,cols);
   cols.forEach((c,j)=>v[c.role]=cells[j]);
   const name=v.name?(v.first?[v.first,v.name].join(' '):nameFix(v.name)):[v.first,v.last].filter(Boolean).join(' ');
-  const raw=v.net||v.time||v.gross;
+  const raw=[v.net,v.time,v.gross].find(t=>t&&clockRE.test(t));
   if(!clockRE.test(raw)||!/[\p{L}]/u.test(name)||/^(?:DNF|DNS|DSQ|DQ)\b/i.test(line.text))continue;
-  const rank=s=>s?.match(/^(\d+)\.?(?:\s*[mwfh])?$/i)?.[1]||'';
-  const pair=v.rankAge?.match(/^(\d+)\.?\s*(.+)$/),rev=v.ageRank?.match(/^(.+?)\s+(\d+)\.?$/);
-  let r={name,club:v.club||'',overall:rank(v.overall),gender:rank(v.gender),ak:v.ak||pair?.[2]||rev?.[1]||'',
-    akrank:rank(v.akrank)||pair?.[1]||rev?.[2]||'',distance:v.distance||'',time:time(raw)};
+  const [category,place]=splitClass(v.rankAge||v.ageRank||v.ak);
+  const rev=v.ageRank?.match(/^(.+?)\s+(\d+)\.?$/);
+  let r={name:v.name&&!v.first?orderedName(name):name,club:v.club||'',overall:ordinal(v.overall),gender:sexPlace(v.gender),ak:rev?.[1]||category,
+    akrank:ordinal(v.akrank)||place||rev?.[2]||'',distance:v.distance||'',time:time(raw)};
   const old=previous.get(JSON.stringify([name,r.time,r.overall]));
   if(old&&!seen.has('distance'))r.distance=old.distance;
   if(old&&r.overall&&r.ak===old.ak&&!seen.has('gender'))r.gender=old.gender;
@@ -1776,10 +1776,212 @@ function cleanRules(list){
 }
 let library=[],batch=[],selected=0;
 try{library=cleanRules(JSON.parse(localStorage.getItem(storageKey)||'[]'))}catch{}
+// International result tables: distinguish rank values from category codes.
+function ordinal(value) {
+ const m=String(value||'').trim().match(/^\(?(\d+)(?:st|nd|rd|th|er|re|e|ème|º|°|\.)?\)?$/i);
+ return m && +m[1]>0 ? m[1] : '';
+}
+function splitClass(value) {
+ const s=(value||'').trim();
+ const before=s.match(/^(\d+)(?:\.\s*|\s+|(?:st|nd|rd|th)\s+)([\p{L}].*)$/iu);
+ const after=s.match(/^(.+?)\s*\((\d+)\.?\)$/);
+ if(before)return [before[2],ordinal(before[1])];
+ if(after)return [after[1],ordinal(after[2])];
+ return [s,''];
+}
+function sexPlace(value){
+ const s=(value||'').trim();
+ return ordinal(s)||ordinal(s.match(/^(?:[FWHM]\s*\(?(\d+)\.?\)?|(\d+)\.?\s*[FWHM])$/i)?.slice(1).find(Boolean));
+}
+function orderedName(raw){
+ const s=raw.replace(/\s*\(\d+\)\s*$/,'').trim();
+ if(s.includes(','))return nameFix(s);
+ const parts=s.split(/\s+/);
+ const start=parts.findIndex(w=>/\p{Ll}/u.test(w));
+ // Keep accents, original spelling, and fully capitalised ambiguous names.
+ if(start>0 && parts.slice(0,start).every(w=>/\p{Lu}.*\p{Lu}/u.test(w))
+    && /^\p{Lu}/u.test(parts[start]) && parts.slice(start).every(w=>/\p{Ll}/u.test(w)))
+  return [...parts.slice(start),...parts.slice(0,start)].join(' ');
+ return s;
+}
+function raceDistance(s){
+ if(/\d\s*(?:&|and|\/)\s*\d/i.test(s))return '';
+ const m=s.match(/\b(\d+(?:[.,]\d+)?)\s*(km|k|m|miles?)\b/i);
+ if(!m)return '';
+ const n=Number(m[1].replace(',','.'));
+ return String(/^m$/i.test(m[2])?n/1000:n).replace('.',',')+(/mile/i.test(m[2])?' Meilen':' km');
+}
+function teamPanels(d,h){
+ // Read each printed column top to bottom before moving to the next.
+ const right=h.words[3].x,cut=right-8;
+ let team='',distance='',out=[];
+ const headers=d.data.filter(r=>r.text===h.text).map(r=>r.i);
+ headers.forEach((start,i)=>{
+  const page=d.data.slice(start+1,headers[i+1]);
+  for(const side of [false,true])for(const row of page){
+   const words=row.words.filter(w=>(w.x>=cut)===side);
+   if(!words.length)continue;
+   const text=words.map(w=>w.v).join(' ');
+   if(/^\d+(?:[.,]\d+)?\s*km$/i.test(text)){distance=raceDistance(text);team='';continue}
+   if(!clockRE.test(words.at(-1).v))continue;
+   const label=words.slice(1,-1).map(w=>w.v).join(' ');
+   if(/^\d+\.$/.test(words[0].v)){team=label;continue}
+   if(!/^\d+$/.test(words[0].v)||!label)continue;
+   const name=orderedName(label);
+   out.push({name,club:'',team,distance,time:time(words.at(-1).v),gender:'',ak:'',akrank:'',overall:'',reason:match(name,'')});
+  }
+ });
+ d.team=true;
+ return out;
+}
+function readInternational(d){
+ const headers=d.data.slice(0,40).filter(r=>!r.timed);
+ const team=headers.find(r=>/^Dos\. Nom Temps Dos\. Nom Temps$/i.test(r.text));
+ if(team&&headers.some(r=>/classement par équipe/i.test(r.text)))return teamPanels(d,team);
+ const patterns=[
+  ['positions',/^(?:Pos|Pl\.) (?:Cat|MF|AG) (?:MF|AG|Cat) Bib Name Cat Club /i],
+  ['ordinal',/^Pos Bib Name M\/F AG AG Pos Club /i],
+  ['compact',/^Rang # Prénom NOM M\|F Cat\./i],
+  ['french',/^Class(?:e|em|ement) Dos\w* Nom Prénom /i],
+  ['paired',/^Rang Dos\.? Nom M\/F Cat\. Club Temps/i],
+  ['pace',/^Ran\w* Bib Name Sex Club Age .*Time Per/i],
+  ['awards',/^Rank Bib Name Last Name CAT Entered Sex /i],
+  ['embedded',/^Rank Name \(Bib\) Gun Time Pace /i],
+  ['event',/^Overall Pos Overall Time Bib Name Surname Gender Category /i],
+  ['stacked',/^Bib First Name Last Name Gender Group Time Place Place Place/i],
+  ['clt',/^Clt Nom - Prénom Nat .*Clt Cat Clt Sx /i],
+  ['implicit',/^Dossard Nom Pr[eé]nom Sexe \/sx Cat \/cat/i]
+ ];
+ let h,kind;
+ for(const [key,re] of patterns){h=headers.find(r=>re.test(r.text));if(h){kind=key;break}}
+ if(!h)return null;
+ const titles=h.words.map(w=>w.v.toLowerCase());
+ const data=d.timed.filter(r=>/^\d+\.?\s/.test(r.text));
+ if(!data.length)return null;
+ const sample=data.slice(0,80);
+ // Check the distributions before trusting duplicated labels.
+ const numeric=j=>sample.filter(r=>ordinal(r.words[j]?.v)).length>sample.length*.7;
+ if(kind==='positions'&&(!numeric(1)||!numeric(2)||!numeric(3)))return null;
+ const fields={};h.words.forEach(w=>{fields[keyOf(w.v)]=w.x});
+ const catX=fields.cat, clubX=fields.club;
+ const repeated=kind==='positions';
+ const rankAG=titles[1]==='mf'?2:1,rankMF=3-rankAG;
+ // Use recurring data anchors to refine the printed heading positions.
+ function anchor(x,accept,radius=14){
+  const values=sample.flatMap(r=>r.words.filter(w=>Math.abs(w.x-x)<=radius&&accept(w.v)).map(w=>Math.round(w.x)));
+  if(values.length<sample.length*.35)return x;
+  return values.sort((a,b)=>a-b)[Math.floor(values.length/2)];
+ }
+ const categoryStart=repeated?anchor(catX,v=>/^[MFWSV]/i.test(v))-6:0;
+ const clubStart=clubX===undefined?Infinity:anchor(clubX,v=>/^\p{L}/u.test(v),12)-6;
+ const output=[];
+ let distance='',group='',lastSection='';
+ const groups=kind==='awards'&&headers.some(r=>/age group awards/i.test(r.text));
+ 
+ const lastClock=/\b(?:gun|brut|gross|official)\b.*\b(?:chip|nett?)\b/i.test(h.text);
+ for(const line of d.data){
+  const s=line.text;
+  if(!line.timed){
+   if(groups&&/^(?:U-?\d+[MF]|[FM]\d+(?:-\d+|\+)?)$/i.test(s)){group=s;continue}
+   const dist=raceDistance(s.split(/Page\s+\d+/i)[0]);
+   if(dist&&!/\d\s*k(?:m)?\s*(?:&|and|\/)\s*\d/i.test(s)&&(!distance||s.length<25||/^Le \d/.test(s))){
+    if(!lastSection||/^\d+(?:[.,]\d+)?\s*km?$/i.test(s))distance=dist;
+    if(/^\d+(?:[.,]\d+)?\s*km?$/i.test(s))lastSection=s;
+   }
+   continue;
+  }
+  if(!/^\d+\.?\s/.test(s))continue;
+  const w=line.words,v=w.map(t=>t.v);
+  const clocks=w.filter(t=>clockRE.test(t.v));
+  if(!clocks.length)continue;
+  const at=(a,b)=>w.filter(t=>t.x>=a&&t.x<b).map(t=>t.v).join(' ');
+  const firstTime=v.findIndex(t=>clockRE.test(t));
+  let raw=clocks[lastClock?clocks.length-1:0].v;
+  let overall=ordinal(v[0]),name='',club='',ak='',akrank='',gender='';
+  if(repeated){
+   // Pos Cat MF Bib ... Cat and Pl MF AG Bib ... Cat
+   akrank=ordinal(v[rankAG]);gender=ordinal(v[rankMF]);
+   const cut=w.findIndex((t,j)=>j>=4&&t.x>=categoryStart);
+   if(cut<0)continue;
+   name=v.slice(4,cut).join(' ');
+   const body=w.slice(cut,firstTime);
+   ak=body[0]?.v||'';
+   club=body.slice(1).map(t=>t.v).join(' ');
+  }else if(kind==='ordinal'){
+   const a=v.findIndex(t=>/^\d+(st|nd|rd|th)$/i.test(t)),b=v.findIndex((t,j)=>j>a&&/^\d+(st|nd|rd|th)$/i.test(t));
+   if(a<0||b<0)continue;
+   name=v.slice(2,a).join(' ');gender=ordinal(v[a]);ak=v.slice(a+1,b).join(' ');akrank=ordinal(v[b]);club=v.slice(b+1,firstTime).join(' ');
+  }else if(kind==='compact'){
+   const j=v.findIndex(t=>/^\d+\.[MF]$/i.test(t));
+   if(j<0)continue;
+   name=v.slice(2,j).join(' ');gender=sexPlace(v[j]);[ak,akrank]=splitClass(v.slice(j+1,firstTime).join(' '));
+  }else if(kind==='paired'){
+   const j=v.findIndex((t,i)=>/^[MF]$/i.test(t)&&/^\(/.test(v[i+1]));
+   if(j<0)continue;
+   name=v.slice(2,j).join(' ');gender=ordinal(v[j+1]);
+   const k=v.findIndex((t,i)=>i>=j+2&&/^\(\d+\.?\)$/.test(t));
+   if(k>0){ak=v.slice(j+2,k).join(' ');akrank=ordinal(v[k]);club=v.slice(k+1,firstTime).join(' ')}
+  }else if(kind==='french'){
+   const j=v.findIndex((t,i)=>i>2&&/^[mf]$/i.test(t));
+   if(j<0)continue;
+   name=v.slice(2,/^\d{2,4}$/.test(v[j-1])?j-1:j).join(' ');
+   const body=w.slice(j+1,firstTime);
+   ak=body.filter(t=>t.x<clubStart).map(t=>t.v).join(' ');
+   club=body.filter(t=>t.x>=clubStart).map(t=>t.v).join(' ');
+  }else if(kind==='pace'){
+   name=at(fields.name-8,fields.sex-7);
+   club=at(fields.club-6,fields.age-8);
+   ak=at(fields.age-8,fields.agegroup1ran-7);
+   akrank=ordinal(at(fields.agegroup1ran-7,fields.per-43));
+  }else if(kind==='awards'){
+   name=v.slice(2,v.findIndex((t,i)=>i>2&&/^\d+$/.test(t))).join(' ');
+   if(!name||name.includes(':'))name=at(fields.name-7,fields.cat-7);
+   ak=group;akrank=overall;overall='';
+   const entry=at(fields.club-8,fields.finish-8);
+   if(!/^(?:#?n\/?a|[\d.\/-]+)$/i.test(entry))club=entry;
+  }else if(kind==='embedded'){
+   name=v.slice(1,firstTime).join(' ');akrank=ordinal(v[firstTime+2]);
+   ak=v.slice(firstTime+3,-1).join(' ');
+  }else if(kind==='event'){
+   const j=v.findIndex(t=>/^(male|female)$/i.test(t));
+   if(j<0)continue;
+   name=v.slice(3,j).join(' ');
+   const event=v.indexOf('Race',j+1);
+   const end=w.findIndex((t,i)=>i>j&&t.x>=fields.gender-5&&ordinal(t.v));
+   ak=event===j+1?'':v[j+1];club=v.slice(event>=0?event+2:j+2,end).join(' ');
+   gender=ordinal(at(fields.gender-5,fields.category-6));akrank=ordinal(at(fields.category-6,fields.avg-6));raw=clocks.at(-1).v;
+  }else if(kind==='stacked'){
+   name=v.slice(1,firstTime-2).join(' ');ak=v[firstTime-1];
+   overall=ordinal(v[firstTime+1]);gender=ordinal(v[firstTime+2]);akrank=ordinal(v[firstTime+3]);
+  }else if(kind==='clt'){
+   name=at(fields.nom-5,fields.nat-7);
+   ak=v[firstTime-3];akrank=ordinal(v[firstTime-4]);gender=ordinal(v[firstTime-2]);
+   club=v.slice(firstTime+2).join(' ');
+  }else if(kind==='implicit'){
+   const j=v.findIndex((t,i)=>i>2&&/^[mf]$/i.test(t)&&ordinal(v[i+1]));
+   if(j<0)continue;
+   const mid=fields.prenom-(fields.prenom-fields.nom)*.28;
+   const surname=v.slice(2,j).filter((_,n)=>w[n+2].x<mid).join(' '),first=w.slice(2,j).filter(t=>t.x>=mid).map(t=>t.v).join(' ');
+   name=first+' '+surname;gender=ordinal(v[j+1]);ak=v[j+2];akrank=ordinal(v[j+3]);
+   club=v.slice(j+4,firstTime-1).join(' ');
+  }
+  name=orderedName(name).trim();
+  if(!name||!clockRE.test(raw))continue;
+  output.push({overall,name,club,akrank,ak,gender,time:time(raw),distance,reason:match(name,club)});
+ }
+ d.layout=kind;
+ return output;
+}
+
 function prepare(lines,base,file){
  const d=analyse(lines,base,file);
+ const extra=readInternational(d);
+ if(extra?.length && extra.length>=base.length){
+  d.base=d.active=extra;
+  base=extra;
+ }
  const saved=library.find(r=>r.id===d.id);
- if(saved){
+ if(saved&&!d.team){
   d.cols=structuredClone(saved.cols);
   const a=mapped(d,d.cols);
   if(a?.length && a.length>=base.length){d.active=a;d.mode='saved'}
@@ -1805,15 +2007,32 @@ function stats(d){
  let gaps=ranks.filter((n,i)=>i&&n>ranks[i-1]+1).length;
  return [d.timed.length,d.active.length,d.active.filter(r=>r.reason).length,d.active.filter(r=>r.ak).length,d.active.filter(r=>r.gender).length,ranks.length?gaps:'–'];
 }
+function classificationNotes(d){
+ if(d.team)return [tr('Mannschaftswertung. Suche über Namen. Mannschaftszeiten und -plätze wurden ausgelassen.','Team results. Search by name. Team totals and team places were omitted.')];
+ const a=d.active,notes=[];
+ if(!a.length)return notes;
+ if(d.layout==='awards')notes.push(tr('Nur Klassenplätze. Keine Gesamtplätze übernommen.','Category places only. No overall ranks imported.'));
+ const suspect=a.filter(r=>[r.gender,r.akrank].some(x=>x&&(!ordinal(x)||(+r.overall>0&&+x>+r.overall)))||
+  (r.ak&&(/^\d+\.?$/.test(r.ak)||r.ak.includes(':')||r.ak.length>36))||(!r.ak&&r.akrank)).length;
+ if(suspect)notes.push(tr('Unklare Klassen oder Platzierungen prüfen','Check ambiguous classes or ranks')+' ('+suspect+')');
+ const missing=['ak','akrank','gender'].map((k,i)=>{
+  const n=a.filter(r=>!r[k]).length;
+  return n?tr(['AK','AK-Platz','M/W-Platz'],['age class','class rank','sex rank'])[i]+' ('+n+')':'';
+ }).filter(Boolean);
+ if(missing.length)notes.push(tr('Fehlende Angaben','Missing fields')+' – '+missing.join(', '));
+ return notes;
+}
 function draw(open=false,manage=false){
  const d=batch[selected];
  const counts=d?stats(d):[];
- const review=d&&(d.warning||!counts[1]||counts[0]!==counts[1]||counts[5]>0);
+ const notes=d?classificationNotes(d):[];
+ const review=d&&(notes.length||d.warning||!counts[1]||counts[0]!==counts[1]||counts[5]>0);
  const caption=tr('Erkennung prüfen','Check recognition');
  panel.innerHTML=`<h3>${caption}</h3>
  ${d?`<select class="file" id="rr-file" aria-label="PDF">${batch.map((p,i)=>`<option value="${i}" ${i===selected?'selected':''}>${esc(p.file)} · ${p.active.length} / ${p.timed.length}</option>`).join('')}</select>
  <div class="grid">${tr(['Zeitzeilen','Ergebnisse','Treffer','Mit AK','Mit M/W-Platz','Ranglücken'],['Timed lines','Results','Matches','Age classes','Sex ranks','Rank gaps']).map((s,i)=>`<div><b>${counts[i]}</b>${s}</div>`).join('')}</div>
  <div class="${review?'alert':'good'}">${({base:tr('Standardimport','Standard import'),saved:tr('Gespeicherte Zuordnung','Saved mapping'),manual:tr('Manuelle Zuordnung','Manual mapping')})[d.mode]} · ${review?tr('Bitte prüfen','Review required'):tr('Zeilenzahl stimmt überein','Line counts agree')}</div>
+ ${notes.map(n=>`<div class="alert" role="status">${esc(n)}</div>`).join('')}
  <p class="hint">${tr('Zwischenzeiten, Kopfzeilen und mehrere Wertungen können die Zählung beeinflussen. Die Zahlen prüfen keine einzelnen Zuordnungen.','Splits, headers and multiple rankings can affect counts. Counts do not verify individual fields.')}</p>
  <details id="rr-editor" ${open?'open':''}><summary>${tr('Spaltenzuordnung','Column mapping')}</summary>
  <p class="hint">${tr('Vorschau vor dem Vereinsfilter. Die Zahl unter jedem Feld ist der linke Spaltenrand in PDF-Punkten. Kleinere Werte verschieben ihn nach links. Die Zuordnung gilt für die gesamte Datei.','Preview before club filtering. Each number is the left boundary in PDF points. Lower values move it left. Mapping applies to the whole file.')}</p>
@@ -1892,7 +2111,7 @@ function preview(d){
   note.textContent=tr('Beispiel','Example')+' · '+['name','club','time','distance','ak','akrank','gender','overall'].map(k=>roleLabel(k)+' '+(example[k]||'–')).join(' · ');
   el('preview').append(note);
  }
- el('apply').disabled=!a?.length;el('learn').disabled=!a?.length||!d.id;
+ el('apply').disabled=d.team||!a?.length;el('learn').disabled=d.team||!a?.length||!d.id;
 }
 function commit(d,save,original=false){
  const a=original?d.base:mapped(d,d.cols);
