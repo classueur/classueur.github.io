@@ -987,10 +987,11 @@ async function pdfLines(data) {
 // PDF AUSWERTEN UND TITEL FORMATIEREN
 // ==================================================
 
-async function loadPDF(data) {
+async function loadPDF(data,file) {
   let lines = await pdfLines(data);
 
-  let all = parseLines(lines);
+  const report = prepare(lines,parseLines(lines),file);
+  const all=report.active;
 
   // Erste nicht leere Zeile als Titel verwenden.
 
@@ -1001,7 +1002,7 @@ async function loadPDF(data) {
   const formattedTitle = formatEventTitle(rawTitle);
 
   return {
-    title: formattedTitle,
+    report, title: formattedTitle,
 
     all,
 
@@ -1032,6 +1033,7 @@ $('import').onclick = async () => {
     }
 
     let out = [];
+    const reports=[];
 
     let total = 0;
 
@@ -1042,7 +1044,7 @@ $('import').onclick = async () => {
 
       log(`Lese Datei ${i + 1} von ${files.length}:\n` + f.name);
 
-      let a = await loadPDF(new Uint8Array(await f.arrayBuffer()));
+      let a = await loadPDF(new Uint8Array(await f.arrayBuffer()), f.name);
 
       if (currentImport !== importVersion) {
         return;
@@ -1054,7 +1056,8 @@ $('import').onclick = async () => {
 
       total += a.all.length;
 
-      out.push(...a.matched);
+      reports.push(a.report);
+      out.push(...a.matched.map(r=>({...r,source:a.report})));
     }
 
     if (currentImport !== importVersion) {
@@ -1069,6 +1072,9 @@ $('import').onclick = async () => {
     }
 
     rows = out;
+    batch=reports;
+    selected=Math.max(0,batch.findIndex(d=>!d.active.length||d.warning));
+    draw(!batch[selected].active.length||batch[selected].warning);
 
     // Vorhandene Veranstaltungsdaten übernehmen.
 
@@ -1236,26 +1242,69 @@ function readLinks() {
 // LINKSYMBOL
 // ==================================================
 
-// Eigenständiges SVG-Symbol.
-// Keine Font-Awesome-Abhängigkeit im exportierten HTML.
+const linkIcon = '<i class="fa-solid fa-link"></i>';
+const wpCSS = `.ergebnis-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1px solid #bdbdbd;
+  border-radius: 4px;
+  background: #f5f5f5;
+  color: #555;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
 
-const linkIcon =
-  '<svg xmlns="http://www.w3.org/2000/svg"' +
-  ' width="15" height="15"' +
-  ' viewBox="0 0 24 24"' +
-  ' fill="none" stroke="currentColor"' +
-  ' stroke-width="2"' +
-  ' stroke-linecap="round"' +
-  ' stroke-linejoin="round"' +
-  ' style="vertical-align:-2px;margin-right:4px"' +
-  ' aria-hidden="true">' +
-  '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>' +
-  '<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>' +
-  '</svg>';
+a.laufcups-link {
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: black;
+  text-decoration: none;
+}
 
-// ==================================================
-// HTML-CODE GENERIEREN
-// ==================================================
+a.laufcups-link:hover,
+a.laufcups-link:focus-visible {
+  color: red;
+}`;
+const formatBar = document.createElement('div');
+formatBar.id='rr-format';
+formatBar.innerHTML=`
+ <div class="rr-switch" role="group">
+   <button type="button" id="rr-inline">Inline</button>
+   <button type="button" id="rr-wp">TSG KL Homepage code</button>
+ </div>
+ <span id="rr-format-note"></span>
+ <details id="rr-css" hidden>
+   <summary>CSS</summary>
+   <textarea readonly aria-label="CSS"></textarea>
+   <button type="button" id="rr-copy-css"></button>
+   <span role="status" id="rr-css-message"></span>
+ </details>`;
+$('preview').before(formatBar);
+const cssField=formatBar.querySelector('textarea');
+cssField.value=wpCSS;
+
+let useWP=false;
+function formatText(de,en){return window.RaceLang?.language==='en'?en:de}
+function showFormat(){
+ $('rr-inline').setAttribute('aria-pressed',String(!useWP));
+ $('rr-wp').setAttribute('aria-pressed',String(useWP));
+ formatBar.firstElementChild.setAttribute('aria-label',formatText('Ausgabeformat für Tags und Link','Tag and link format'));
+ $('rr-format-note').textContent=useWP?formatText('Tags und Link mit CSS-Klassen','Tags and link with CSS classes'):formatText('Tags und Link mit eingebetteten Stilen','Tags and link with inline styles');
+ $('rr-css').hidden=!useWP;
+ $('rr-copy-css').textContent=formatText('CSS kopieren','Copy CSS');
+ $('rr-css-message').textContent='';
+}
+$('rr-copy-css').onclick=async()=>{
+ try{await navigator.clipboard.writeText(wpCSS);$('rr-css-message').textContent=formatText('CSS kopiert','CSS copied')}
+ catch{cssField.focus();cssField.select();$('rr-css-message').textContent=formatText('Bitte markierten Text kopieren.','Copy the selected text.')}
+};
+$('rr-inline').onclick=()=>{useWP=false;showFormat();output()};
+$('rr-wp').onclick=()=>{useWP=true;showFormat();output()};
+window.addEventListener('race-language-change',showFormat);
+showFormat();
 
 function output() {
   // Tabellenkopf
@@ -1325,46 +1374,59 @@ function output() {
   if (tags.length || links.length) {
     html.push('', '<p>');
 
-    // Tags einfügen
-
-    tags.forEach((tag) => {
-      html.push(
-        '  <span class="race-tag"',
-
-        '        style="display:inline-block;background:#f5f5f5;border:1px solid #ccc;',
-
-        '               border-radius:4px;padding:6px 10px;text-transform:uppercase;',
-
-        '               font-size:12px;font-weight:bold;margin-right:8px">',
-
-        `    ${esc(tag)}`,
-
-        '  </span>'
-      );
-    });
-
-    // Ergebnislink mit Linksymbol einfügen
-
-    links.forEach((link, i) => {
-      if (i > 0) {
-        html.push('  ·');
+    if (useWP) {
+      for (const tag of tags) html.push(`<span class="ergebnis-tag">${esc(tag)}</span>`);
+      for (const link of links) {
+        if (tags.length) html.push('  &nbsp;');
+        html.push(
+          '  ' + linkIcon,
+          '  <a class="laufcups-link"',
+          `     href="${esc(link.url)}"`,
+          `     target="_blank" rel="noopener">${esc(link.label)}</a>`
+        );
       }
-
-      html.push(
-        '  <a class="race-link"',
-
-        '     style="display:inline-block;font-weight:bold;color:inherit;margin-right:8px"',
-
-        `     href="${esc(link.url)}"`,
-
-        '     target="_blank" rel="noopener noreferrer">',
-
-        `    ${linkIcon} ${esc(link.label)}`,
-
-        '  </a>'
-      );
-    });
-
+    } else {
+      // Tags einfügen
+  
+      tags.forEach((tag) => {
+        html.push(
+          '  <span class="race-tag"',
+  
+          '        style="display:inline-block;background:#f5f5f5;border:1px solid #ccc;',
+  
+          '               border-radius:4px;padding:6px 10px;text-transform:uppercase;',
+  
+          '               font-size:12px;font-weight:bold;margin-right:8px">',
+  
+          `    ${esc(tag)}`,
+  
+          '  </span>'
+        );
+      });
+  
+      // Ergebnislink mit Linksymbol einfügen
+  
+      links.forEach((link, i) => {
+        if (i > 0) {
+          html.push('  ·');
+        }
+  
+        html.push(
+          '  <a class="race-link"',
+  
+          '     style="display:inline-block;font-weight:bold;color:inherit;margin-right:8px"',
+  
+          `     href="${esc(link.url)}"`,
+  
+          '     target="_blank" rel="noopener noreferrer">',
+  
+          `    ${linkIcon} ${esc(link.label)}`,
+  
+          '  </a>'
+        );
+      });
+  
+    }
     html.push('</p>');
   }
 
@@ -1431,6 +1493,7 @@ $('reset').onclick = () => {
   // Laufenden Import ungültig machen
 
   importVersion++;
+  batch=[]; selected=0; draw();
 
   $('import').disabled = false;
 
@@ -1484,3 +1547,282 @@ window.addEventListener('race-language-change', () => {
 
 // Translation is loaded before this module, so initialise the status here.
 log(lastLog);
+
+// Layout suggestions are kept separate from the established report parser.
+// Horizontal coordinates are PDF points, measured from the left page edge.
+const roles = {
+ skip:['Ignorieren','Ignore'],name:['Name','Name'],first:['Vorname','First name'],last:['Nachname','Surname'],
+ club:['Verein','Club'],bib:['Startnummer','Bib'],year:['Jahrgang','Birth year'],overall:['Gesamtplatz','Overall rank'],
+ gender:['M/W-Platz','Sex rank'],sex:['Geschlecht','Sex'],ak:['AK','Age class'],akrank:['AK-Platz','Age rank'],
+ rankAge:['Platz + AK','Rank + age class'],ageRank:['AK + Platz','Age class + rank'],
+ time:['Zeit','Time'],net:['Netto','Net'],gross:['Brutto','Gross'],distance:['Strecke','Distance']
+};
+const labels={
+ name:'athlete name namevorname teilnehmer athlet participant runner',first:'vorname firstname vornam',last:'nachname surname lastname',
+ club:'squad verein vereinteam vereinort vereinwohnort club team organisation',bib:'start startnr startnummer bib snr stnr stn startn',
+ year:'jahrg jg jahrgang year geburtsjahr jahr',overall:'pos gespl platz pl rang rank gesamt gesamtplatz gesp overall',
+ gender:'mwpl mwplatz geschlechtsplatz',sex:'mw geschlecht sex gender',ak:'ak altersklasse agegroup klasse',
+ akrank:'akplatz akpl plak akrng',time:'elapsed zeit endzeit ziel zeitnahme time finish ergebnis',net:'netto nettozeit net nettime',
+ gross:'brutto bruttozeit gross guntime',distance:'strecke distanz distance'
+};
+const clockRE=/^\d{1,3}:[0-5]\d(?::[0-5]\d)?(?:[.,]\d+)?$/;
+const keyOf=s=>s.toLowerCase().replace(/[^\p{L}\d]/gu,'');
+const identify=s=>Object.keys(labels).find(k=>labels[k].split(' ').includes(keyOf(s)))||'skip';
+function tokensOf(line){
+ return line.items.flatMap(i=>Array.from(i.str.matchAll(/\S+/g),m=>({v:m[0],x:i.x+i.width*m.index/i.str.length}))).sort((a,b)=>a.x-b.x);
+}
+function cellsOf(words,cols){
+ let cells=cols.map(()=>''),j=0;
+ for(const {v,x} of words){
+  if(x<cols[0].x)continue;
+  while(j+1<cols.length&&cols[j+1].x<=x)j++;
+  cells[j]+=(cells[j]?' ':'')+v;
+ }
+ return cells;
+}
+function infer(lineSet,header){
+ const head=header<0?[]:lineSet[header].words;
+ const timed=lineSet.filter(x=>x.timed);
+ const sample=timed.slice(0,120);
+ let starts=head.map(t=>({x:t.x,role:identify(t.v)}));
+ // Recurrent left edges and aligned time fields are useful even with no header.
+ if(starts.length<2){
+  let bins=[];
+  for(const row of sample)for(const w of row.words){
+   let b=bins.find(t=>Math.abs(t.x-w.x)<5);
+   if(!b)bins.push(b={x:w.x,n:0});
+   b.n++;
+  }
+  starts=[];
+  for(const b of bins.sort((a,b)=>b.n-a.n)){
+   if(b.n>=sample.length*.45&&!starts.some(c=>Math.abs(c.x-b.x)<19))
+    starts.push({x:b.x,role:'skip'});
+  }
+  starts.sort((a,b)=>a.x-b.x);
+ }
+ if(!starts.length)starts=[{x:0,role:'name'},{x:300,role:'time'}];
+ let cols=starts.slice(0,40).map((c,i)=>({x:i?Math.max(1,Math.round(c.x-Math.min(9,(c.x-starts[i-1].x)*.36))):0,role:c.role}));
+ cols=cols.filter((c,i)=>!i||c.x>cols[i-1].x);
+ const grid=sample.map(r=>cellsOf(r.words,cols));
+ for(const [j,col] of cols.entries()){
+  const vs=grid.map(r=>r[j]).filter(Boolean);
+  if(!vs.length)continue;
+  const most=re=>vs.filter(v=>re.test(v)).length/vs.length>=.72;
+  if(col.role==='ak'&&most(/^\d+\.?$/))col.role='akrank';
+  else if(col.role==='akrank'&&most(/^[MW]/i))col.role='ak';
+  else if(most(clockRE)&&!['net','gross'].includes(col.role))col.role='time';
+  else if(most(/^\d+\.?\s*[mw]\S*/i))col.role='rankAge';
+  else if(most(/^[mw]\S*\s+\d+\.$/i))col.role='ageRank';
+  else if(most(/^[mw]$/i)&&col.role==='skip')col.role='sex';
+  else if(most(/^[mw](?:\d{2}|[jk]u?\d+|hk)$/i)&&col.role==='skip')col.role='ak';
+  else if(most(/^(19|20)\d\d$/)&&col.role==='skip')col.role='year';
+  else if(most(/^\d+\.?$/)&&col.role==='skip'&&j===0&&vs.every((v,i)=>!i||parseInt(v)>=parseInt(vs[i-1])))col.role='overall';
+  else if(most(/^\p{L}.*[, ]\s*\p{L}/u)&&col.role==='skip'&&!cols.some(c=>['name','last','first'].includes(c.role)))col.role='name';
+ }
+ return cols;
+}
+function analyse(lines,base,file){
+ const data=lines.map((l,i)=>{const words=tokensOf(l);return {i,words,timed:words.some(w=>clockRE.test(w.v)),text:l.text}});
+ let header=-1,best=1;
+ for(const r of data){
+  if(r.timed)continue;
+  let hints=r.words.map(w=>identify(w.v)).filter(k=>k!=='skip');
+  const score=new Set(hints).size+(hints.includes('name')?2:0)+(hints.some(k=>['net','time','gross'].includes(k))?2:0);
+  if(score>best&&r.words.length>=2){best=score;header=r.i}
+ }
+ const timed=data.filter(r=>r.timed);
+ if(header<0&&timed.length){
+  // Fallback for headings in other languages, aligned with data columns.
+  const row=timed[0];
+  const candidate=data.slice(Math.max(0,row.i-5),row.i).reverse().find(r=>
+   r.words.length>=2&&r.words.filter(w=>row.words.some(v=>Math.abs(v.x-w.x)<14)).length>=2);
+  if(candidate)header=candidate.i;
+ }
+ const cols=infer(data,header);
+ const shape=header<0?[]:data[header].words.map(w=>[keyOf(w.v),Math.round(w.x/4)]);
+ // Store a structural identifier only. Never persist raw PDF content.
+ let hash=2166136261;
+ for(const ch of JSON.stringify(shape))hash=Math.imul(hash^ch.charCodeAt(0),16777619);
+ const id=header<0?'':('v1-'+(hash>>>0).toString(16));
+ return {data,timed,header,cols,id,file,base,active:base,mode:'base',offset:0};
+}
+function mapped(doc,cols){
+ const seen=new Set(),dupes=[];
+ for(const c of cols)if(c.role!=='skip'){
+  if(seen.has(c.role))dupes.push(c.role);
+  seen.add(c.role);
+ }
+ if(dupes.length||!['name','first','last'].some(k=>seen.has(k))||!['net','gross','time'].some(k=>seen.has(k)))return null;
+ let result=[];
+ // Preserve distances and derived M/W placings only for unique, unchanged rows.
+ const previous=new Map();
+ for(const r of doc.base||[]){
+  const k=JSON.stringify([r.name,r.time,r.overall]);
+  previous.set(k,previous.has(k)?null:r);
+ }
+ for(const line of doc.timed){
+  let v={},cells=cellsOf(line.words,cols);
+  cols.forEach((c,j)=>v[c.role]=cells[j]);
+  const name=v.name?nameFix(v.name):[v.first,v.last].filter(Boolean).join(' ');
+  const raw=v.net||v.time||v.gross;
+  if(!clockRE.test(raw)||!/[\p{L}]/u.test(name)||/^(?:DNF|DNS|DSQ|DQ)\b/i.test(line.text))continue;
+  const rank=s=>s?.match(/^(\d+)\.?(?:\s*[mw])?$/i)?.[1]||'';
+  const pair=v.rankAge?.match(/^(\d+)\.?\s*(.+)$/),rev=v.ageRank?.match(/^(.+?)\s+(\d+)\.?$/);
+  let r={name,club:v.club||'',overall:rank(v.overall),gender:rank(v.gender),ak:v.ak||pair?.[2]||rev?.[1]||'',
+    akrank:rank(v.akrank)||pair?.[1]||rev?.[2]||'',distance:v.distance||'',time:time(raw)};
+  const old=previous.get(JSON.stringify([name,r.time,r.overall]));
+  if(old&&!seen.has('distance'))r.distance=old.distance;
+  if(old&&r.overall&&r.ak===old.ak&&!seen.has('gender'))r.gender=old.gender;
+  r.reason=match(name,r.club);result.push(r);
+ }
+ return result;
+}
+const storageKey='rr-confirmed-layouts-v1';
+function cleanRules(list){
+ if(!Array.isArray(list)||list.length>500)throw Error();
+ return list.map(r=>{
+  if(!/^v1-[a-f0-9]{1,8}$/.test(r.id)||!Array.isArray(r.cols)||r.cols.length<2||r.cols.length>40)throw Error();
+  const cols=r.cols.map(({x,role},j)=>{
+   if(!Number.isInteger(x)||x<0||x>5000||(j&&x<=r.cols[j-1].x)||!Object.hasOwn(roles,role))throw Error();
+   return {x,role};
+  });
+  if(!mapped({timed:[]},cols))throw Error();
+  return {id:r.id,cols};
+ });
+}
+let library=[],batch=[],selected=0;
+try{library=cleanRules(JSON.parse(localStorage.getItem(storageKey)||'[]'))}catch{}
+function prepare(lines,base,file){
+ const d=analyse(lines,base,file);
+ const saved=library.find(r=>r.id===d.id);
+ if(saved){
+  d.cols=structuredClone(saved.cols);
+  const a=mapped(d,d.cols);
+  if(a?.length && a.length>=base.length){d.active=a;d.mode='saved'}
+  else d.warning=true;
+ }
+ return d;
+}
+const panel=document.createElement('section');
+panel.id='rrmap';
+$('log').closest('.top-grid').after(panel);
+
+const lang=()=>window.RaceLang?.language==='en'?1:0;
+const tr=(a,b)=>[a,b][lang()];
+const roleLabel=k=>roles[k][lang()];
+const button=(id,a,b)=>`<button type="button" id="rr-${id}">${tr(a,b)}</button>`;
+const el=k=>$('rr-'+k);
+function persist(list){
+ try{const clean=cleanRules(list);localStorage.setItem(storageKey,JSON.stringify(clean));library=clean;return true}
+ catch{alert(tr('Ungültiges Format oder Speicher nicht verfügbar.','Invalid format or browser storage unavailable.'));return false}
+}
+function stats(d){
+ const ranks=d.active.map(r=>+r.overall).filter(Boolean);
+ let gaps=ranks.filter((n,i)=>i&&n>ranks[i-1]+1).length;
+ return [d.timed.length,d.active.length,d.active.filter(r=>r.reason).length,d.active.filter(r=>r.ak).length,d.active.filter(r=>r.gender).length,ranks.length?gaps:'–'];
+}
+function draw(open=false,manage=false){
+ const d=batch[selected];
+ const counts=d?stats(d):[];
+ const review=d&&(d.warning||!counts[1]||counts[0]!==counts[1]||counts[5]>0);
+ const caption=tr('Erkennung prüfen','Check recognition');
+ panel.innerHTML=`<h3>${caption}</h3>
+ ${d?`<select class="file" id="rr-file" aria-label="PDF">${batch.map((p,i)=>`<option value="${i}" ${i===selected?'selected':''}>${esc(p.file)} · ${p.active.length} / ${p.timed.length}</option>`).join('')}</select>
+ <div class="grid">${tr(['Zeitzeilen','Ergebnisse','Treffer','Mit AK','Mit M/W-Platz','Ranglücken'],['Timed lines','Results','Matches','Age classes','Sex ranks','Rank gaps']).map((s,i)=>`<div><b>${counts[i]}</b>${s}</div>`).join('')}</div>
+ <div class="${review?'alert':'good'}">${({base:tr('Standardimport','Standard import'),saved:tr('Gespeicherte Zuordnung','Saved mapping'),manual:tr('Manuelle Zuordnung','Manual mapping')})[d.mode]} · ${review?tr('Bitte prüfen','Review required'):tr('Zeilenzahl stimmt überein','Line counts agree')}</div>
+ <p class="hint">${tr('Zwischenzeiten, Kopfzeilen und mehrere Wertungen können die Zählung beeinflussen. Die Zahlen prüfen keine einzelnen Zuordnungen.','Splits, headers and multiple rankings can affect counts. Counts do not verify individual fields.')}</p>
+ <details id="rr-editor" ${open?'open':''}><summary>${tr('Spaltenzuordnung','Column mapping')}</summary>
+ <p class="hint">${tr('Vorschau vor dem Vereinsfilter. Die Zahl unter jedem Feld ist der linke Spaltenrand in PDF-Punkten. Kleinere Werte verschieben ihn nach links. Die Zuordnung gilt für die gesamte Datei.','Preview before club filtering. Each number is the left boundary in PDF points. Lower values move it left. Mapping applies to the whole file.')}</p>
+ <div class="tools">${button('prev','Zurück','Back')}${button('next','Weiter','Next')}${button('guess','Neu erkennen','Detect again')}<span id="rr-page"></span></div>
+ <div class="rail" id="rr-rail"></div>
+ <div id="rr-preview" aria-live="polite"></div>
+ <div class="tools">${button('apply','Übernehmen','Apply')}${button('learn','Übernehmen und speichern','Apply and save')}${button('original','Standardimport','Standard import')}</div>
+ <p class="hint">${tr('Nur bestätigte Regeln werden lokal gespeichert. Beim erneuten Import werden sie anhand von Überschriften und Positionen erkannt. Bei gemischten Tabellen den Standardimport bevorzugen.','Only confirmed rules are stored locally. Headings and positions identify them on reimport. Use standard import for mixed layouts.')}</p></details>`:tr('<p>Nach dem PDF-Import können Sie die Spalten hier prüfen.</p>','<p>Import a PDF to review its columns here.</p>')}
+ <details ${manage?'open':''}><summary>${tr('Konfigurationen verwalten','Manage layouts')} (${library.length})</summary>
+ <p class="hint">${tr('Nur Spaltenrollen, Positionen und Strukturkennungen. Keine Namen oder Ergebniszeilen. Import ergänzt die Liste.','Only column roles, positions and layout IDs. No names or result rows. Import merges saved rules.')}</p>
+ ${library.map((r,j)=>`<div class="tools"><b>${r.id===d?.id?'● ':''}${r.id}</b> ${r.cols.map(c=>roleLabel(c.role)).join(' · ')} <button type="button" data-del="${j}">${tr('Löschen','Delete')}</button></div>`).join('')}
+ <div class="tools">${button('export','JSON exportieren','Export JSON')}${button('import','JSON importieren','Import JSON')}<input hidden type="file" id="rr-json" accept=".json"></div></details>`;
+ panel.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
+  if(confirm(tr('Regel löschen?','Delete rule?'))&&persist(library.filter((_,i)=>i!==+b.dataset.del)))draw(false,true);
+ });
+ el('export').onclick=()=>{
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(library,null,2)],{type:'application/json'}));a.download='layouts.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ };
+ el('import').onclick=()=>el('json').click();
+ el('json').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+   if(f.size>2000000)throw Error();
+   const add=cleanRules(JSON.parse(await f.text()));
+   const m=new Map(library.map(r=>[r.id,r]));
+   if(add.some(r=>m.has(r.id))&&!confirm(tr('Gleichnamige Regeln ersetzen?','Replace matching rules?')))return;
+   add.forEach(r=>m.set(r.id,r));if(persist([...m.values()]))draw(false,true);
+  }catch{alert(tr('Ungültige Konfigurationsdatei.','Invalid configuration file.'))}
+ };
+ if(!d)return;
+ el('file').onchange=e=>{selected=+e.target.value;draw(true)};
+ el('prev').onclick=()=>{d.offset=Math.max(0,d.offset-8);preview(d)};
+ el('next').onclick=()=>{if(d.offset+8<d.timed.length)d.offset+=8;preview(d)};
+ el('guess').onclick=()=>{d.cols=infer(d.data,d.header);preview(d)};
+ el('apply').onclick=()=>commit(d,false);
+ el('learn').onclick=()=>commit(d,true);
+ el('original').onclick=()=>commit(d,false,true);
+ preview(d);
+}
+function preview(d){
+ const scroll=el('rail').scrollLeft;
+ let sample=d.timed.slice(d.offset,d.offset+8);
+ const header=d.header<0?[]:cellsOf(d.data[d.header].words,d.cols);
+ el('page').textContent=(sample.length?d.offset+1:0)+'–'+(d.offset+sample.length)+' / '+d.timed.length;
+ el('rail').innerHTML=`<table><thead><tr>${d.cols.map((c,i)=>`<th>${esc(header[i]||'#'+(i+1))}<br>
+ <select aria-label="${tr('Spalte','Column')} ${i+1}" data-role="${i}">${Object.keys(roles).map(k=>`<option value="${k}" ${c.role===k?'selected':''}>${roleLabel(k)}</option>`).join('')}</select><br>
+ <input aria-label="x ${i+1}" type="number" min="0" max="5000" data-x="${i}" value="${c.x}">
+ <button type="button" title="${tr('Spalte einfügen','Insert column')}" data-add="${i}">+</button>
+ <button type="button" title="${tr('Spalte entfernen','Remove column')}" data-cut="${i}">−</button></th>`).join('')}</tr></thead><tbody>
+ ${sample.map(r=>'<tr>'+cellsOf(r.words,d.cols).map(s=>'<td>'+esc(s)+'</td>').join('')+'</tr>').join('')}</tbody></table>`;
+ el('rail').scrollLeft=scroll;
+ el('rail').onchange=e=>{
+  const t=e.target.dataset;
+  if('role' in t)d.cols[t.role].role=e.target.value;
+  if('x' in t){
+   const i=+t.x,n=Math.round(+e.target.value);
+   if(n>(d.cols[i-1]?.x??-1)&&n<(d.cols[i+1]?.x??5001))d.cols[i].x=n;
+  }
+  preview(d);
+ };
+ el('rail').onclick=e=>{
+  const t=e.target.dataset;
+  if('add' in t&&d.cols.length<40){
+   const i=+t.add,x=d.cols[i].x,y=d.cols[i+1]?.x??Math.min(5001,x+100);
+   if(y>x+1)d.cols.splice(i+1,0,{x:Math.floor((x+y)/2),role:'skip'});
+  }else if('cut' in t&&d.cols.length>2)d.cols.splice(+t.cut,1);
+  else return;
+  preview(d);
+ };
+ const a=mapped(d,d.cols);
+ el('preview').textContent=!d.timed.length?tr('Keine Zeitwerte im PDF-Text gefunden.','No timed text found.'):!a?tr('Name und Zeit wählen. Jede Rolle außer „Ignorieren“ nur einmal verwenden.','Select name and time. Assign each role only once except Ignore.'):
+ tr('Vorschau','Preview')+' · '+a.length+' '+tr('Ergebnisse','results')+' · '+a.filter(r=>r.reason).length+' '+tr('Treffer','matches')+' · '+(d.id||tr('Keine Kopfzeile','No header'));
+ if(a?.length){
+  const example=a.find(r=>r.reason)||a[0];
+  const note=document.createElement('p');note.className='hint';
+  note.textContent=tr('Beispiel','Example')+' · '+['name','club','time','distance','ak','akrank','gender','overall'].map(k=>roleLabel(k)+' '+(example[k]||'–')).join(' · ');
+  el('preview').append(note);
+ }
+ el('apply').disabled=!a?.length;el('learn').disabled=!a?.length||!d.id;
+}
+function commit(d,save,original=false){
+ const a=original?d.base:mapped(d,d.cols);
+ if(!a)return;
+ if(rows.some(r=>r.source===d)&&!confirm(tr('Die bisherigen Zeilen dieser PDF einschließlich Bearbeitungen ersetzen?','Replace existing rows for this PDF including edits?')))return;
+ if(save&&!persist([...library.filter(r=>r.id!==d.id),{id:d.id,cols:d.cols}]))return;
+ d.active=a;d.mode=original?'base':save?'saved':'manual';d.warning=false;
+ const index=rows.findIndex(r=>r.source===d);
+ rows=rows.filter(r=>r.source!==d);
+ a.forEach(r=>r.reason=match(r.name,r.club));
+ const fresh=a.filter(r=>r.reason).map(r=>({...r,source:d}));
+ rows.splice(index<0?rows.length:index,0,...fresh);
+ supplementRows();render();draw(true);
+ log(batch.reduce((n,r)=>n+r.active.length,0)+' erkannte Ergebniszeilen; '+rows.length+' Treffer.\nPDF-Format und berechnete M-F-Plätze prüfen.');
+}
+window.addEventListener('race-language-change',()=>draw(!!el('editor')?.open));
+draw();

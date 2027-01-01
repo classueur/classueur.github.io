@@ -740,3 +740,62 @@ body.extractor-page {
   }
   body.extractor-page { padding-top: 100px; }
 }
+
+
+/* Ausgabeformat und TSG-Vorschau */
+#preview .ergebnis-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1px solid #bdbdbd;
+  border-radius: 4px;
+  background: #f5f5f5;
+  color: #555;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+#preview a.laufcups-link {
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: black;
+  text-decoration: none;
+}
+
+#preview a.laufcups-link:hover,
+#preview a.laufcups-link:focus-visible {
+  color: red;
+}
+#rr-format{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+#rr-format .rr-switch{display:inline-flex;border:1px solid #777;border-radius:6px;overflow:hidden}
+#rr-format button{margin:0;padding:9px 16px;font-size:14px}
+#rr-format .rr-switch button{border:0;border-radius:0;background:#292929;color:#eee}
+#rr-format button[aria-pressed=true]{background:#b51d2b;color:white}
+#rr-format button:focus-visible{outline:2px solid white;outline-offset:-3px}
+#rr-format-note,#rr-css-message{font-size:14px;color:#ccc}
+#rr-css{flex-basis:100%}
+#rr-css summary{cursor:pointer;font-size:14px;font-weight:bold}
+#rr-css textarea{height:210px;font:13px/1.45 monospace;margin:10px 0}
+
+
+/* PDF-Spalten und Konfigurationen */
+#rrmap summary{cursor:pointer;font-weight:650;padding:9px 0}
+#rrmap details{border-top:1px solid #666;padding:5px 0}
+#rrmap select,#rrmap input[type=number]{background:#222;color:white;border:1px solid #888;border-radius:4px;padding:7px;max-width:100%;margin:3px 0}
+#rrmap .rail{overflow:auto;max-height:430px;margin:12px 0}
+#rrmap table{width:max-content;min-width:100%;border-collapse:collapse;font-size:14px}
+#rrmap th,#rrmap td{padding:7px 10px;text-align:left;white-space:nowrap;border:1px solid #666}
+#rrmap th{background:#282828;color:white;position:sticky;top:0}
+#rrmap td{background:#f7f7f7;color:#181818}
+#rrmap .tools{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:10px 0}
+#rrmap button{margin:0;padding:7px 11px;font-size:14px}
+#rrmap .hint{font-size:14px;color:#ccc;margin:9px 0}
+#rrmap .alert{color:#ffd390}#rrmap .good{color:#9fe0c6}
+#rrmap input[type=number]{width:75px;display:inline}
+#rrmap .file{max-width:100%;width:100%}
+#rrmap .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:7px;margin:12px 0}
+#rrmap .grid div{background:#292929;border-radius:5px;padding:10px;font-size:13px;color:#ddd}
+#rrmap .grid b{display:block;color:white;font-size:22px}
+#rrmap [hidden]{display:none!important}
