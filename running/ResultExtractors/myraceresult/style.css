@@ -799,3 +799,21 @@ body.extractor-page {
 #rrmap .grid div{background:#292929;border-radius:5px;padding:10px;font-size:13px;color:#ddd}
 #rrmap .grid b{display:block;color:white;font-size:22px}
 #rrmap [hidden]{display:none!important}
+
+/* PDF language notice */
+#pdf-language-note {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0;
+  padding: 13px 15px;
+  border-left: 3px solid #e8ad49;
+  border-radius: 4px;
+  background: #30291f;
+  color: #f2e9db;
+  font-size: 14px;
+  line-height: 1.5;
+}
+#pdf-language-note i { margin-top: 4px; color: #ffcb71; }
+#pdf-language-note strong { display: block; color: #ffcb71; margin-bottom: 4px; }
+html:lang(en) #pdf-language-note [lang="de"],
+html:not(:lang(en)) #pdf-language-note [lang="en"] { display: none; }

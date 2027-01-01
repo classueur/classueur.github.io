@@ -83,8 +83,23 @@
       <span data-i18n="pdf_label">
        PDF-Ergebnislisten aus my.raceresult.com
       </span>
-      <input accept="application/pdf" id="pdf" multiple="" type="file"/>
+      <input accept="application/pdf" id="pdf" aria-describedby="pdf-language-note" multiple="" type="file"/>
      </label>
+     <aside id="pdf-language-note" role="note">
+      <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+      <div lang="de">
+       <strong>Hinweis zur Sprache der PDF-Dateien</strong>
+       Der Extraktor ist für deutschsprachige Ergebnislisten optimiert.
+       Englische, französische und italienische Listen werden nur eingeschränkt unterstützt.
+       Bitte prüfen Sie nach dem Import die Spaltenzuordnung.
+      </div>
+      <div lang="en">
+       <strong>PDF language support</strong>
+       The extractor is optimised for German results lists.
+       Support for English, French and Italian is limited.
+       Please check the column mapping after import.
+      </div>
+     </aside>
      <button id="import">
       <i class="fa-solid fa-file-import">
       </i>

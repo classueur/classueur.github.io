@@ -301,6 +301,70 @@ $('supplement').onclick = () => {
 // ERKENNUNG VON ERGEBNISZEILEN
 // ==================================================
 
+// Shared by automatic imports and the editable column preview.
+// Match whole headings, collapsing multiword labels at their first anchor.
+const intlFields = {
+ place:'place pos position overall overallrank overallplace overallpos overallposition generalrank classement clt clas scratch ranggeneral classementgeneral plgen posgen posizione posass classifica classificagenerale assoluta',
+ bib:'bib bibnumber bibno number racebib dossard doss dos ndossard ndoss pettorale pett pet npettorale',
+ name:'athlete runner fullname competitor nom nomcomplet coureur concorrente atleta nominativo',
+ last:'surname lastname familyname cognome',
+ first:'firstname givenname prenom nome',
+ club:'club team runningclub equipe association licenceclub societa squadra gruppo',
+ year:'year birthyear yearofbirth yob annee anneenaissance anneedenaissance neen anno annodinascita nascita',
+ nationality:'country nationality pays nationalite nazione nazionalita',
+ gender:'sex gender mf hf sexe genre sesso',
+ sexRank:'genderrank genderplace sexrank sexplace genderpos genderposition mfplace mfrank rangsexe plsexe cltsexe cltgen ranghf plhf possex possesso classificasesso',
+ age:'agegroup category agecategory division class categorie cat categoria fascia',
+ ageRank:'categoryrank categoryplace agegrouprank agegroupplace agplace agrank divisionrank catrank catplace catpos rankcat rangcat rangcategorie placecat plcat cltcat classementcategorie poscat classificacategoria posizionecategoria',
+ net:'net nettime chiptime chip realtime tempsnet tempsreel tempspuce tpsreel tpsnet temponetto temporeale',
+ gross:'gross grosstime guntime officialtime tempsbrut tempsofficiel tpsbrut tempolordo tempoufficiale',
+ time:'time finishtime elapsed elapsedtime result finish temps tps tempsfinal chrono duree tempo tempofinale tempoimpiegato arrivo',
+ distance:'distance parcours distanza percorso',
+ splits:'split splits intermediate intermediaire intermedio passaggio',
+ diff:'gap difference ecart distacco'
+};
+const internationalKey=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const intlIndex=new Map(Object.entries(intlFields).flatMap(([k,v])=>v.split(' ').map(s=>[s,k])));
+function internationalHeader(words){
+ const word=t=>t.text??t.v;
+ const line=words.map(word).join(' ');
+ if(!/\b(?:time|net|gross|finish|elapsed|chip|temps|tps|chrono|tempo|arrivo|duree|real|reel|netto|zeit|brutto|nettozeit)\b|(?:time|tempo|temps|zeit)\b/i.test(line) ||
+ !/\b(?:name|nom|cognome|nome|nominativo|atleta|participant|runner|athlete|surname|competitor|concorrente|coureur|lastname)\b/i.test(line) ||
+ !/\b(?:bib|place|rank|position|overall|runner|athlete|surname|nom|dossard|temps|tps|chrono|cognome|nome|pettorale|atleta|tempo|classifica|nominativo|time|finishtime|nettime|chiptime|guntime|category|categorie|sexe|sesso|sex|gender|agegroup|competitor|coureur|arrivo|concorrente|firstname|lastname)\b/i.test(internationalKeyWords(line)))return words;
+ const out=[];
+ for(let i=0;i<words.length;){
+  let n=1,field;
+  for(let size=Math.min(3,words.length-i);size>=1;size--){
+   const key=internationalKey(words.slice(i,i+size).map(word).join(''));
+   if(size>1&&words.slice(i,i+size).some(t=>!internationalKey(word(t))))continue;
+   if(size>1&&words[i+size-1].x-words[i].x>85*(size-1))continue;
+   // Do not join adjacent independent columns such as "Gender Rank".
+   if(size>1&&words[i+1].x-words[i].x>Math.max(46,word(words[i]).length*9+10))continue;
+   if(intlIndex.has(key)){field=intlIndex.get(key);n=size;break}
+  }
+  out.push({...words[i],field});i+=n;
+ }
+ const separate=out.some(w=>w.field==='first')&&out.some(w=>w.field==='last'||w.field==='name');
+ if(separate)for(const w of out)if(w.field==='name')w.field='last';
+ if(!separate)for(const w of out)if(w.field==='first')w.field='name';
+ if(!out.some(w=>w.field==='place'||/^(platz|rank|rang|gespl|pl)\.?$/i.test(word(w)))&&['ageRank','sexRank'].includes(out[0]?.field)){
+  out[0].scope=out[0].field==='ageRank'?'age':'gender';out[0].field='place';
+ }
+ return out;
+}
+function internationalKeyWords(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function raceSex(value,age){
+ const s=internationalKey(value||'');
+ if(/^(f|w|female|women|woman|femme|femmes|feminin|femminile|donna|donne)$/.test(s))return 'W';
+ if(/^(m|h|male|men|man|homme|hommes|masculin|maschile|uomo|uomini)$/.test(s))return 'M';
+ const code=(age||'').trim().toUpperCase();
+ const tail=code.match(/^(?:[MVE]\d+|SE|ES|JU|CA|MI|BE|MA|VE|U\d+)\s*([FHM])$/);
+ if(tail)return tail[1]==='F'?'W':'M';
+ if(/^(?:F(?:$|\d|EM|HK)|SF\d*\b|W|FRAUEN|WOMEN|DONNE)/.test(code))return 'W';
+ if(/^(?:M|H(?:$|\d|OMMES)|SM\d*\b|UOMINI)/.test(code))return 'M';
+ return '';
+}
+
 function parseLines(lines) {
   const all = [];
   let ranking = 'overall', group = '', race = '';
@@ -418,6 +482,8 @@ function parseLines(lines) {
   // ==================================================
 
   function readHeader(tokens) {
+    if (tokens.some(t=>clock.test(t.text))) return null;
+    tokens=internationalHeader(tokens);
     const cols = [];
     // Preserve the distinct overall columns before regional classifications.
     const labels = tokens.map(t => t.text).join(' ');
@@ -437,7 +503,7 @@ function parseLines(lines) {
 
 
     for (const token of tokens) {
-      let type = headerType(token.text);
+      let type = token.field==='last' ? 'name' : token.field || headerType(token.text);
       const label = token.text;
       if (token === tokens[0] && (sexHeading.test(labels) || ageHeading.test(labels) ||
           /^(Rng|GesamtPlatzier)\s/i.test(labels))) type = 'place';
@@ -486,6 +552,7 @@ function parseLines(lines) {
       return null;
     }
 
+    if(tokens[0]?.scope) cols.scope=tokens[0].scope;
     if (split) cols.push({type:'secondLine', x:10000});
     return cols.sort((a, b) => a.x - b.x);
   }
@@ -531,7 +598,12 @@ function parseLines(lines) {
   for (const line of lines) {
     const tokens = words(line.items);
 
-    const text = tokens.map((t) => t.text).join(' ');
+    let text = tokens.map((t) => t.text).join(' ');
+    if(!tokens.some(t=>clock.test(t.text))){
+      text=text.replace(/(\d(?:[.,]\d+)?)\s*(?:kilometres?|kilometers?|kilomètres?|chilometri|kms?\b|k\b)/gi,'$1 km')
+        .replace(/(\d)\s*(?:mètres?|metres?|meters?|metri)\b/gi,'$1 m')
+        .replace(/^(?:results|résultats|risultati)?\s*(\d+(?:[.,]\d+)?)\s*(?:miles?|miglia)\b/i,'$1-Meilen-');
+    }
 
     if (!text) {
       continue;
@@ -556,6 +628,20 @@ function parseLines(lines) {
       contest = text;
       continue;
     }
+    if (!tokens.some(t=>clock.test(t.text))) {
+      const phrase=internationalKeyWords(text).trim();
+      const kind=phrase.match(/^(overall results|general classification|classement general|classement scratch|classifica generale|classifica assoluta|age group results|results by age group|classement par categorie|resultats par categorie|classifica per categoria|classifica di categoria|gender results|results by gender|classement par sexe|classifica per sesso)\b/i);
+      if(kind&&!header){
+        ranking=/age group|categorie|categoria/i.test(kind[1])?'age':/gender|sexe|sesso/i.test(kind[1])?'gender':'overall';
+        if(!/\d/.test(text))continue;
+      }
+      if(/^(men|women|male|female|hommes|femmes|masculin|feminin|uomini|donne|maschile|femminile)$/i.test(phrase)&&ranking!=='age'){
+        ranking='gender';continue;
+      }
+      if(ranking==='age'&&/^(?:[FMWHS]\d{1,2}(?:[-–]\d{2}|[FHM])?|(?:SE|ES|JU|CA|MI|BE|MA|VE)[FHM]|S[FM]\d*)$/i.test(phrase)){
+        group=text;continue;
+      }
+    }
     const title = text.match(/^Ergebnisliste\s+(AK|M\/?W)\b\s*(.*)/i);
     if (/^Ergebnisliste .*Durchschnitt\s+\d+:/i.test(text)) {
       columns = null;
@@ -578,6 +664,7 @@ function parseLines(lines) {
       if (/^MWP\b/i.test(text)) ranking = 'gender';
       if (/^AK-?Pl\.?\s/i.test(text) && !/\b(?:GesPl|Platz)\b/i.test(text)) ranking = 'age';
       twoLine = header.some(c=>c.type==='secondLine');
+      if(header.scope) ranking=header.scope;
       columns = header;
 
       continue;
@@ -675,7 +762,8 @@ function parseLines(lines) {
     if (c.year === '' && c.name) c.name = c.name.replace(/\s+(?:19|20)\d{0,2}$/, '');
     if (c.first) c.first = c.first.replace(/(\D)(?:19|20)\d{2}$/, '$1');
     if (c.first) c.name = (c.first + ' ' + (c.name || '')).trim();
-    if (c.ageRank) c.age = c.ageRank + ' ' + c.age;
+    if(c.ageRank && /^\d+\.?$/.test(c.ageRank)) c.age = c.ageRank + ' ' + (c.age || '');
+
 
     // ==================================================
     // OVERALL PLACE
@@ -790,24 +878,19 @@ function parseLines(lines) {
     // Normalise class-first results (e.g. "W40 11.") to rank first.
     c.age = (c.age || '').replace(/^([MW]\S*)\s+(\d+)\.?$/i, '$2. $1');
 
-    const ageMatch = (c.age || '').match(/^\s*(\d+)\.?\s*(.*?)\s*$/);
+    const ageMatch = /^\d{2}[-–]\d{2}$/.test(c.age||'') ? null : (c.age || '').match(/^\s*(\d+)\.?\s*(.*?)\s*$/);
 
     if (/^\d+\.$/.test(c.gender || '') && /^[MW]\s/i.test(c.net || '')) {
       c.gender += ' ' + c.net[0];
     }
-    const genderMatch = (c.gender || '').replace(/f$/i, 'W').match(/^\s*(\d+)\.?\s*([MW])\s*$/i);
+    const genderMatch = (c.gender || '').replace(/^([MWFH])\s*(\d+)\.?$/i,'$2 $1').replace(/f$/i, 'W').replace(/h$/i,'M').match(/^\s*(\d+)\.?\s*([MW])\s*$/i);
 
     const ak = (ranking === 'age' ? c.age || group : ageMatch ? ageMatch[2] : c.age || '')
       .replace(/^Senior(?:en|innen)\s+(?=[MW])/i, '');
 
     const sex = genderMatch
       ? genderMatch[2].toUpperCase()
-      : /^[MW]$/i.test(c.gender || '') ? c.gender.toUpperCase()
-      : /^M/i.test(ak)
-      ? 'M'
-      : /^(W|Frauen)/i.test(ak)
-      ? 'W'
-      : '';
+      : raceSex(c.gender,ak);
 
     let gender = '';
 
@@ -874,7 +957,8 @@ function parseLines(lines) {
 
     r.reason = match(r.name, r.club);
 
-    if (c.sexRank) r.gender = c.sexRank.replace(/\.$/,'');
+    if (c.sexRank && /^\d+\.?$/.test(c.sexRank)) r.gender = c.sexRank.replace(/\.$/,'');
+    if(c.distance)r.distance=c.distance;
     if (ranking !== 'overall') {
       r.overall = '';
       r.gender = ranking === 'gender' ? place[1] : '';
@@ -1581,10 +1665,10 @@ function cellsOf(words,cols){
  return cells;
 }
 function infer(lineSet,header){
- const head=header<0?[]:lineSet[header].words;
+ const head=header<0?[]:internationalHeader(lineSet[header].words);
  const timed=lineSet.filter(x=>x.timed);
  const sample=timed.slice(0,120);
- let starts=head.map(t=>({x:t.x,role:identify(t.v)}));
+ let starts=head.map(t=>({x:t.x,role:({place:'overall',last:'last',gender:'sex',sexRank:'gender',age:'ak',ageRank:'akrank',nationality:'skip',diff:'skip',splits:'skip'})[t.field]||t.field||identify(t.v)}));
  // Recurrent left edges and aligned time fields are useful even with no header.
  if(starts.length<2){
   let bins=[];
@@ -1626,7 +1710,7 @@ function analyse(lines,base,file){
  let header=-1,best=1;
  for(const r of data){
   if(r.timed)continue;
-  let hints=r.words.map(w=>identify(w.v)).filter(k=>k!=='skip');
+  let hints=internationalHeader(r.words).map(w=>w.field||identify(w.v)).filter(k=>k!=='skip');
   const score=new Set(hints).size+(hints.includes('name')?2:0)+(hints.some(k=>['net','time','gross'].includes(k))?2:0);
   if(score>best&&r.words.length>=2){best=score;header=r.i}
  }
@@ -1663,10 +1747,10 @@ function mapped(doc,cols){
  for(const line of doc.timed){
   let v={},cells=cellsOf(line.words,cols);
   cols.forEach((c,j)=>v[c.role]=cells[j]);
-  const name=v.name?nameFix(v.name):[v.first,v.last].filter(Boolean).join(' ');
+  const name=v.name?(v.first?[v.first,v.name].join(' '):nameFix(v.name)):[v.first,v.last].filter(Boolean).join(' ');
   const raw=v.net||v.time||v.gross;
   if(!clockRE.test(raw)||!/[\p{L}]/u.test(name)||/^(?:DNF|DNS|DSQ|DQ)\b/i.test(line.text))continue;
-  const rank=s=>s?.match(/^(\d+)\.?(?:\s*[mw])?$/i)?.[1]||'';
+  const rank=s=>s?.match(/^(\d+)\.?(?:\s*[mwfh])?$/i)?.[1]||'';
   const pair=v.rankAge?.match(/^(\d+)\.?\s*(.+)$/),rev=v.ageRank?.match(/^(.+?)\s+(\d+)\.?$/);
   let r={name,club:v.club||'',overall:rank(v.overall),gender:rank(v.gender),ak:v.ak||pair?.[2]||rev?.[1]||'',
     akrank:rank(v.akrank)||pair?.[1]||rev?.[2]||'',distance:v.distance||'',time:time(raw)};
