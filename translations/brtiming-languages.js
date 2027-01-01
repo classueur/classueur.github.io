@@ -1,5 +1,5 @@
 
-/* German and English for the runtix / BR-timing extractor. */
+/* German and English for the runtix / BR-timing extractor. */ 
 (() => {
   const de = {
     nav_home: "STARTSEITE",
